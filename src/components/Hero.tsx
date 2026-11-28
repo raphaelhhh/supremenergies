@@ -3,6 +3,7 @@ import { ArrowRight, Check, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useGoogleRating, formatRating } from "@/hooks/useGoogleRating";
 interface HeroProps {
   title: string;
   subtitle: string;
@@ -29,6 +30,7 @@ const Hero = ({
   overlay = true,
   className
 }: HeroProps) => {
+  const { rating, totalReviews } = useGoogleRating();
   return <div className={cn("relative overflow-hidden bg-gradient-to-b from-supreme-light to-white", className)}>
       <div className="container-custom relative z-10 py-20 md:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -74,8 +76,8 @@ const Hero = ({
               <span className="flex text-supreme-accent" aria-hidden="true">
                 {[0,1,2,3,4].map((i) => <Star key={i} size={16} className="fill-current" />)}
               </span>
-              <span className="text-sm font-semibold text-foreground">5/5</span>
-              <span className="text-sm text-muted-foreground">· 19 avis Google</span>
+              <span className="text-sm font-semibold text-foreground">{formatRating(rating)}</span>
+              <span className="text-sm text-muted-foreground">· {totalReviews} avis Google</span>
             </a>
           </div>
 

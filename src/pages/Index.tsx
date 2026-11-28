@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useGoogleRating, formatRating } from "@/hooks/useGoogleRating";
 import Hero from "@/components/Hero";
 import SectionHeader from "@/components/SectionHeader";
 import ServiceCard from "@/components/ServiceCard";
@@ -36,6 +37,7 @@ const faqItems = [
 ];
 
 const Index = () => {
+  const { rating, totalReviews } = useGoogleRating();
   const services = [
     {
       title: "Isolation Thermique",
@@ -265,7 +267,7 @@ const Index = () => {
       <section className="border-y border-border bg-card">
         <div className="container-custom py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <a href="https://www.google.com/maps/place/?q=place_id:ChIJ9z-FH6XlRkARdJA1ALkFU38" target="_blank" rel="noopener noreferrer" className="group">
-            <p className="font-display text-2xl text-foreground">19 avis Google</p>
+            <p className="font-display text-2xl text-foreground">{totalReviews} avis Google</p>
             <p className="text-sm text-muted-foreground group-hover:underline">Lire les avis clients</p>
           </a>
           <div>
@@ -434,10 +436,10 @@ const Index = () => {
             <div className="flex justify-center items-center gap-1 text-supreme-accent mb-2" aria-label="Note 5 sur 5">
               {[0,1,2,3,4].map((i) => <Star key={i} className="h-7 w-7 fill-current" />)}
             </div>
-            <p className="text-2xl font-bold text-foreground mb-6">5/5 <span className="text-base font-normal text-muted-foreground">· 19 avis vérifiés sur Google</span></p>
+            <p className="text-2xl font-bold text-foreground mb-6">{formatRating(rating)} <span className="text-base font-normal text-muted-foreground">· {totalReviews} avis vérifiés sur Google</span></p>
             <h2 className="text-3xl md:text-4xl mb-4">Ce que nos clients disent de nous</h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Plutôt que des témoignages choisis par nos soins, consultez directement les 19 avis laissés par nos clients sur notre fiche Google.
+              Plutôt que des témoignages choisis par nos soins, consultez directement les {totalReviews} avis laissés par nos clients sur notre fiche Google.
             </p>
             <Button asChild size="lg">
               <a href="https://www.google.com/maps/place/?q=place_id:ChIJ9z-FH6XlRkARdJA1ALkFU38" target="_blank" rel="noopener noreferrer">Lire les avis sur Google</a>

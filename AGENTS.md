@@ -10,3 +10,4 @@
 - Carry explicit guide context through allowlisted internal links and simulation answers through validated navigation state only; export submitted journey context in separate lead-detail columns, never correlate anonymous audience counters with leads.
 - Shared lead-sheet serialization exports explicit form metadata into detail columns after the team's status/comment columns, so simulation answers remain available without inferring missing information.
 - Anonymous audience tracking uses explicit consent, batched write-only daily counters and hourly server-side Sheets exports; never collect visitor identifiers or join these totals to leads, and never rewrite the Leads tab during audience sync.
+- Google rating and review count come live from the linked Google Business Profile via the `google-reviews` edge function (`useGoogleRating` hook); never hardcode review counts in pages.

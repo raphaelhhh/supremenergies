@@ -3,6 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import { Mail, MapPin, Clock, Phone, Star, CheckCircle2 } from "lucide-react";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useGoogleRating, formatRating } from "@/hooks/useGoogleRating";
 
 const faqItems = [
   { question: "Comment obtenir un devis ?", answer: "Vous pouvez obtenir un devis gratuit en remplissant notre formulaire de contact ou en nous contactant par mail. Un conseiller prendra contact avec vous pour organiser une visite technique si nécessaire." },
@@ -14,6 +15,7 @@ const faqItems = [
 ];
 
 const Contact = () => {
+  const { rating, totalReviews } = useGoogleRating();
   const location = useLocation();
 
   useEffect(() => {
@@ -106,7 +108,7 @@ const Contact = () => {
               </div>
               <a href="https://www.google.com/maps/place/?q=place_id:ChIJ9z-FH6XlRkARdJA1ALkFU38" target="_blank" rel="noopener noreferrer" className="block rounded-2xl bg-card border border-border p-6 hover:shadow-md transition-shadow">
                 <div className="flex text-supreme-accent mb-2" aria-hidden="true">{[0,1,2,3,4].map((i) => <Star key={i} className="h-5 w-5 fill-current" />)}</div>
-                <p className="font-bold text-foreground">5/5 · 19 avis Google</p>
+                <p className="font-bold text-foreground">{formatRating(rating)} · {totalReviews} avis Google</p>
                 <p className="text-sm text-muted-foreground">Lire les avis de nos clients</p>
               </a>
               <ul className="space-y-2 px-1">
