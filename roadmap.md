@@ -14,4 +14,4 @@
 - [ ] Étape 3 : photos réelles de chantiers et de l'équipe — en attente des photos du propriétaire.
 - [ ] Étape 4 : SIRET, RCS, assurance décennale dans les mentions — en attente des informations du propriétaire.
 - [x] Adapter la page pompe à chaleur à la couverture nationale par nos équipes, en bleu et orange sans effet luxe.
-- Publicités Google et Meta différées à la demande du propriétaire ; aucun lancement autorisé.
+- [x] Test Google Search PAC créé après confirmation : budget indépendant 10 €/jour, suivi devis et réception Sheet vérifiés ; aucune campagne préexistante modifiée. Diffusion effective à contrôler sur demande. Meta reste différée.
