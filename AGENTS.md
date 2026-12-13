@@ -1,4 +1,5 @@
 # Project rules
+- Keep the Services dropdown connected to its trigger by a padded wrapper, not a margin gap; clicking the trigger opens the submenu and the overview remains a submenu link, so pointer and touch navigation stay reliable.
 - Keep consolidated blog URL mappings in shared data consumed by both React routing and static prerendering, so old links resolve to one retained canonical article even without JavaScript; hosting does not support HTTP redirect configuration files.
 - Use local public article photos as guarded fallbacks when remote article images fail, so cards never loop on another unavailable remote image.
 - Keep the public contact section focused on remote contact and administrative address information, without embedding a visitor-location map.

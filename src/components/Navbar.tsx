@@ -80,10 +80,13 @@ const Navbar = () => {
                 onMouseLeave={() => setServicesOpen(false)}
                 onFocus={() => setServicesOpen(true)}
                 onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setServicesOpen(false); }}
-                onKeyDown={e => { if (e.key === "Escape") { setServicesOpen(false); servicesRef.current?.querySelector("a")?.focus(); } }}
+                onKeyDown={e => { if (e.key === "Escape") { servicesRef.current?.querySelector("button")?.focus(); setServicesOpen(false); } }}
               >
-                <Link
-                  to={link.path}
+                <button
+                  type="button"
+                  aria-expanded={servicesOpen}
+                  aria-controls="desktop-services"
+                  onClick={() => setServicesOpen(true)}
                   className={`font-medium transition-colors hover:text-supreme-primary inline-flex items-center gap-1 ${
                     isServicesActive
                       ? "text-supreme-primary"
@@ -94,9 +97,13 @@ const Navbar = () => {
                 >
                   {link.name}
                   <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180" : ""}`} />
-                </Link>
+                </button>
                 {servicesOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-100 py-2 animate-fade-in">
+                  <div id="desktop-services" className="absolute top-full left-0 w-56 pt-1">
+                    <div className="bg-white rounded-lg shadow-lg border border-gray-100 py-2">
+                      <Link to={link.path} className="block px-4 py-2.5 text-sm font-medium text-supreme-primary hover:bg-supreme-light">
+                        Tous les services
+                      </Link>
                     {serviceSubLinks.map((sub) => (
                       <Link
                         key={sub.path}
@@ -110,6 +117,7 @@ const Navbar = () => {
                         {sub.name}
                       </Link>
                     ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -160,6 +168,9 @@ const Navbar = () => {
               link.name === "Services" ? (
                 <div key={link.name}>
                   <button
+                    type="button"
+                    aria-expanded={mobileServicesOpen}
+                    aria-controls="mobile-services"
                     onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
                     className={`font-medium transition-colors hover:text-supreme-primary inline-flex items-center gap-1 w-full ${
                       isServicesActive ? "text-supreme-primary" : "text-gray-800"
@@ -169,7 +180,7 @@ const Navbar = () => {
                     <ChevronDown className={`h-4 w-4 transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
                   </button>
                   {mobileServicesOpen && (
-                    <div className="ml-4 mt-2 flex flex-col space-y-2">
+                    <div id="mobile-services" className="ml-4 mt-2 flex flex-col space-y-2">
                       <Link
                         to="/services"
                         className={`text-sm font-medium transition-colors hover:text-supreme-primary ${
