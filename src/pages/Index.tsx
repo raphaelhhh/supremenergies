@@ -7,7 +7,7 @@ import FeatureBox from "@/components/FeatureBox";
 import CTA from "@/components/CTA";
 import InternalLinksHub from "@/components/InternalLinksHub";
 import LeadMagnetForm from "@/components/LeadMagnetForm";
-import { Home, ThermometerSun, Droplets, Building, Clock, Award, Users, Shield, Star, FileText, MapPin, Phone, ArrowRight } from "lucide-react";
+import { Home, ThermometerSun, Droplets, Building, Clock, Award, Users, Shield, Star, FileText, MapPin, Phone, ArrowRight, Briefcase } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/energy-label.png";
@@ -268,6 +268,21 @@ const Index = () => {
               <Link to="/services">Voir toutes nos solutions</Link>
             </Button>
           </div>
+
+          <div className="mx-auto mt-12 max-w-3xl rounded-lg border border-border bg-card p-6 text-center">
+            <h3 className="text-lg font-semibold text-foreground">Les marques que nous installons</h3>
+            <dl className="mt-4 grid gap-6 sm:grid-cols-2">
+              <div>
+                <dt className="text-sm text-muted-foreground">Pompes à chaleur et climatisation</dt>
+                <dd className="mt-1 font-display text-xl text-foreground">Atlantic · Chappée · Airwell</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted-foreground">Isolation</dt>
+                <dd className="mt-1 font-display text-xl text-foreground">Knauf</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-xs text-muted-foreground">Le matériel proposé dépend de l'étude de votre logement et figure sur votre devis.</p>
+          </div>
         </div>
       </section>
 
@@ -415,10 +430,10 @@ const Index = () => {
             </div>
             <div className="order-1 md:order-2">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Propriétaires d'immeubles et <span className="text-supreme-primary">entreprises</span>
+                Immeubles loués et <span className="text-supreme-primary">locaux tertiaires</span>
               </h2>
               <p className="text-lg mb-6 text-gray-700">
-                Vous possédez un immeuble loué ou des locaux professionnels chauffés au gaz ou au fioul ? Nous étudions le remplacement des chaudières par des pompes à chaleur, logement par logement ou pour l'ensemble du bâtiment.
+                Vous possédez un immeuble loué, ou vous gérez des locaux tertiaires chauffés au gaz ou au fioul : établissement de santé, bureaux, commerces ? Nous étudions le remplacement des chaudières par des pompes à chaleur, logement par logement ou pour l'ensemble du bâtiment.
               </p>
               <p className="text-lg mb-8 text-gray-700">
                 Les primes CEE peuvent financer une partie des travaux, sous conditions d'éligibilité. Nous faisons le point avec vous avant tout engagement.
@@ -429,8 +444,8 @@ const Index = () => {
                   <span className="font-medium">Immeubles locatifs</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Home className="h-10 w-10 text-supreme-secondary p-2 bg-supreme-secondary/10 rounded-full" />
-                  <span className="font-medium">Locaux professionnels</span>
+                  <Briefcase className="h-10 w-10 text-supreme-secondary p-2 bg-supreme-secondary/10 rounded-full" />
+                  <span className="font-medium">Santé, bureaux, commerces</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <Award className="h-10 w-10 text-supreme-secondary p-2 bg-supreme-secondary/10 rounded-full" />
