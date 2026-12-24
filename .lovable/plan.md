@@ -21,7 +21,8 @@ Rendre l’accueil, la page pompe à chaleur et le formulaire plus clairs et con
 - Ajouter les avis Google actualisés près de la décision, sans inventer d’avis ni de résultats.
 - Rendre les accès « devis » et « aides » distincts et faciles à utiliser sur téléphone ; si un accès fixe est ajouté, vérifier qu’il ne masque ni contenu ni bandeau cookies.
 - Garder les informations utiles au référencement et les réserves sur les aides et les économies.
-- Choix du visuel à confirmer : conserver la photo illustrative ou préparer une courte vidéo en boucle. Aucun visuel ne sera présenté comme un chantier réel sans preuve.
+- Remplacer la photo en haut de la page pompe à chaleur par une courte vidéo illustrative en boucle, conformément à votre choix. Prévoir un mouvement discret, sans son ni texte intégré, qui laisse le titre et les boutons parfaitement lisibles. Aucun visuel ne sera présenté comme un chantier réel sans preuve.
+- Prévoir une image de remplacement si la vidéo ne se charge pas, un bouton pause accessible et une image fixe pour les personnes qui limitent les animations. Optimiser le poids de la vidéo pour ne pas ralentir l’accès au devis sur téléphone.
 
 ## 3. Simplifier le formulaire sans perdre les informations
 - Conserver les quatre étapes et les champs utiles à l’équipe ; ne pas ajouter de formulaire concurrent.
@@ -36,6 +37,7 @@ Rendre l’accueil, la page pompe à chaleur et le formulaire plus clairs et con
 ## 4. Vérifications
 - Tester l’accueil → devis PAC, la page PAC → devis et la modification de la présélection.
 - Tester les quatre étapes, les erreurs de coordonnées, les retours et le récapitulatif sur ordinateur et téléphone, ainsi qu’au clavier.
+- Vérifier la lecture de la vidéo, la pause, l’image de remplacement, le respect de la réduction des animations et la lisibilité des boutons sur ordinateur et téléphone.
 - Ajouter des tests ciblés pour les règles de validation et la présélection si elles sont modifiées.
 - Vérifier une soumission de test clairement identifiée dans Lovable Cloud et dans le Sheet avec statut « Nouveau », puis supprimer uniquement les données de ce test.
 - Vérifier que les réponses utiles et le contexte du parcours restent transmis, et que les traceurs restent soumis au consentement.
@@ -46,6 +48,7 @@ Rendre l’accueil, la page pompe à chaleur et le formulaire plus clairs et con
 - Réutiliser les données d’offre, le parcours partagé et `useGoogleRating` plutôt que dupliquer les informations.
 - Conserver `/devis-gratuit`, les URLs canoniques, le stockage existant des leads et leur export vers le Sheet. Aucune nouvelle table ni modification des campagnes publicitaires.
 - Employer les couleurs sémantiques de la palette existante pour les parties modifiées.
+- Préparer la vidéo illustrative avec les outils média Lovable après approbation du plan ; conserver le média optimisé sur Lovable Assets avec son fichier de référence dans le projet.
 
 ## Hors périmètre et éléments à fournir
 - Aucune activation ni modification des campagnes Google ou Meta.
