@@ -11,6 +11,13 @@ import { Home, ThermometerSun, Droplets, Building, Clock, Award, Users, Shield, 
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/energy-label.png";
+import atlanticLogo from "@/assets/brands/atlantic.svg";
+import chappeeLogo from "@/assets/brands/chappee.svg";
+import airwellLogo from "@/assets/brands/airwell.svg";
+import domusaLogo from "@/assets/brands/domusa.png";
+import knaufLogo from "@/assets/brands/knauf.svg";
+import rockwoolLogo from "@/assets/brands/rockwool.svg";
+import ursaLogo from "@/assets/brands/ursa.svg";
 import { heatPumpCoverage } from "@/data/pompe-a-chaleur";
 import { heatPumpQuotePath } from "@/lib/heat-pump-journey";
 
@@ -34,6 +41,26 @@ const faqItems = [
     question: "Combien coûte l'isolation des combles ?",
     answer: "Le prix dépend de la surface, de l'accès aux combles, de la technique et des matériaux. Un devis détaillé permet de connaître le budget des travaux. Les aides éventuelles et le reste à charge doivent être étudiés séparément selon votre situation."
   }
+];
+
+const brandGroups = [
+  {
+    label: "Pompes à chaleur et climatisation",
+    brands: [
+      { name: "Atlantic", logo: atlanticLogo, width: 210, height: 40, className: "h-7" },
+      { name: "Chappée", logo: chappeeLogo, width: 167, height: 38, className: "h-7" },
+      { name: "Airwell", logo: airwellLogo, width: 157, height: 38, className: "h-7" },
+      { name: "Domusa Teknik", logo: domusaLogo, width: 229, height: 68, className: "h-9" },
+    ],
+  },
+  {
+    label: "Isolation",
+    brands: [
+      { name: "Knauf", logo: knaufLogo, width: 189, height: 121, className: "h-12" },
+      { name: "Rockwool", logo: rockwoolLogo, width: 837, height: 153, className: "h-6" },
+      { name: "URSA", logo: ursaLogo, width: 40, height: 28, className: "h-14" },
+    ],
+  },
 ];
 
 const Index = () => {
@@ -271,17 +298,29 @@ const Index = () => {
 
           <div className="mx-auto mt-12 max-w-3xl rounded-lg border border-border bg-card p-6 text-center">
             <h3 className="text-lg font-semibold text-foreground">Les marques que nous installons</h3>
-            <dl className="mt-4 grid gap-6 sm:grid-cols-2">
-              <div>
-                <dt className="text-sm text-muted-foreground">Pompes à chaleur et climatisation</dt>
-                <dd className="mt-1 font-display text-xl text-foreground">Atlantic · Chappée · Airwell</dd>
-              </div>
-              <div>
-                <dt className="text-sm text-muted-foreground">Isolation</dt>
-                <dd className="mt-1 font-display text-xl text-foreground">Knauf</dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-xs text-muted-foreground">Le matériel proposé dépend de l'étude de votre logement et figure sur votre devis.</p>
+            <div className="mt-6 space-y-8">
+              {brandGroups.map((group) => (
+                <div key={group.label}>
+                  <p className="text-sm text-muted-foreground">{group.label}</p>
+                  <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+                    {group.brands.map((brand) => (
+                      <li key={brand.name}>
+                        <img
+                          src={brand.logo}
+                          alt={brand.name}
+                          width={brand.width}
+                          height={brand.height}
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-auto ${brand.className}`}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-xs text-muted-foreground">Le matériel proposé dépend de l'étude de votre logement et figure sur votre devis.</p>
           </div>
         </div>
       </section>
