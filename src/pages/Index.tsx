@@ -232,7 +232,7 @@ const Index = () => {
 
 
       <Hero 
-        title="Pompe à chaleur et rénovation énergétique, de A à Z"
+        title={"Pompe à chaleur et rénovation énergétique, de\u00a0A\u00a0à\u00a0Z"}
         subtitle="Pompe à chaleur air/eau ou air/air installée partout en France par nos équipes. Isolation et solaire en Île-de-France. Un devis détaillé et le point sur vos aides à la rénovation énergétique en 2026."
         features={["Devis gratuit et sans engagement", "Garantie décennale sur nos travaux", "Montage des dossiers MaPrimeRénov' et CEE"]}
         buttonText="Demander un devis"
@@ -425,7 +425,7 @@ const Index = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {processSteps.map((process, index) => (
               <div key={index} className="bg-white p-8 rounded-lg shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
-                <div className="absolute -right-4 -top-4 text-8xl font-bold text-supreme-light/70 group-hover:text-supreme-light transition-colors">
+                <div className="mb-4 text-4xl font-bold leading-none text-supreme-gold" aria-hidden="true">
                   {process.step}
                 </div>
                 <h3 className="text-xl font-semibold mb-3 relative z-10">{process.title}</h3>
