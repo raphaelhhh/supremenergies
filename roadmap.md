@@ -15,3 +15,8 @@
 - [ ] Étape 4 : SIRET, RCS, assurance décennale dans les mentions — en attente des informations du propriétaire.
 - [x] Adapter la page pompe à chaleur à la couverture nationale par nos équipes, en bleu et orange sans effet luxe.
 - [x] Test Google Search PAC créé après confirmation : budget indépendant 10 €/jour, suivi devis et réception Sheet vérifiés ; aucune campagne préexistante modifiée. Diffusion effective à contrôler sur demande. Meta reste différée.
+
+## Parcours devis PAC — 24 décembre 2026
+- [x] Clarifier l’accueil et la page PAC, ajouter la vidéo illustrative accessible ; lecture, pause, réduction des animations et secours vérifiés.
+- [x] Améliorer les quatre étapes et les erreurs de coordonnées ; 17 tests réussis et parcours ordinateur/mobile vérifié.
+- [x] Demande de test confirmée dans Lovable Cloud et le Sheet avec statut Nouveau ; données de test supprimées des deux destinations. Publication nécessaire.

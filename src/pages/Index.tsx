@@ -96,8 +96,8 @@ const Index = () => {
       icon: <FileText size={36} />
     },
     {
-      title: "Garantie décennale",
-      description: "Nos travaux sont couverts par une assurance décennale pendant dix ans.",
+      title: "Une installation adaptée",
+      description: "Nous étudions votre logement et votre chauffage actuel avant de vous proposer une solution.",
       icon: <Shield size={36} />
     },
     {
@@ -232,13 +232,14 @@ const Index = () => {
 
 
       <Hero 
-        title={"Pompe à chaleur et rénovation énergétique, de\u00a0A\u00a0à\u00a0Z"}
-        subtitle="Pompe à chaleur air/eau ou air/air installée partout en France par nos équipes. Isolation et solaire en Île-de-France. Un devis détaillé et le point sur vos aides à la rénovation énergétique en 2026."
-        features={["Devis gratuit et sans engagement", "Garantie décennale sur nos travaux", "Montage des dossiers MaPrimeRénov' et CEE"]}
-        buttonText="Demander un devis"
-        buttonLink="/devis-gratuit"
-        secondaryButtonText="Découvrir la pompe à chaleur"
-        secondaryButtonLink="/services/pompe-a-chaleur"
+        title="Votre projet de pompe à chaleur commence ici"
+        subtitle="Un chauffage adapté à votre logement, installé par nos équipes partout en France. Décrivez votre projet : nous étudions votre installation et les aides possibles, sous conditions."
+        features={["Devis gratuit et sans engagement", "Installation par nos équipes", "Étude des aides selon votre situation"]}
+        reassurance="Devis gratuit · Sans engagement"
+        buttonText="Demander mon devis pompe à chaleur"
+        buttonLink={heatPumpQuotePath("accueil")}
+        secondaryButtonText="Estimer mes aides"
+        secondaryButtonLink="/simulateur-aides?project=pompe-a-chaleur"
         imageSrc={heroImage}
         imageAlt="Étiquette énergie d'un logement, de A à G"
       />
@@ -251,8 +252,8 @@ const Index = () => {
             <p className="text-sm text-muted-foreground group-hover:underline">Lire les avis clients</p>
           </a>
           <div>
-            <p className="font-display text-2xl text-foreground">Décennale</p>
-            <p className="text-sm text-muted-foreground">Travaux assurés 10 ans</p>
+            <p className="font-display text-2xl text-foreground">Devis gratuit</p>
+            <p className="text-sm text-muted-foreground">Sans engagement</p>
           </div>
           <div>
             <p className="font-display text-2xl text-foreground">1 interlocuteur</p>

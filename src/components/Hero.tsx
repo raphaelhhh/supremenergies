@@ -12,6 +12,7 @@ interface HeroProps {
   buttonLink?: string;
   secondaryButtonText?: string;
   secondaryButtonLink?: string;
+  reassurance?: string;
   imageSrc?: string;
   imageAlt?: string;
   overlay?: boolean;
@@ -25,21 +26,22 @@ const Hero = ({
   buttonLink = "/services",
   secondaryButtonText = "Demander un devis",
   secondaryButtonLink = "/devis-gratuit",
+  reassurance = "Réponse sous 24h",
   imageSrc = "/images/energy-label.png",
   imageAlt = "Rénovation énergétique et isolation thermique",
   overlay = true,
   className
 }: HeroProps) => {
   const { rating, totalReviews } = useGoogleRating();
-  return <div className={cn("relative overflow-hidden bg-gradient-to-b from-supreme-light to-white", className)}>
+  return <div className={cn("relative overflow-hidden bg-gradient-to-b from-supreme-light to-background", className)}>
       <div className="container-custom relative z-10 py-20 md:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
-          <div className="animate-fade-in">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-800 mb-6 leading-tight text-balance">
+          <div className="motion-reduce:animate-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight text-balance">
               {title}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-600 mb-8">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8">
               {subtitle}
             </p>
 
@@ -47,23 +49,23 @@ const Hero = ({
             <div className="space-y-4 mb-8">
               {features.map((feature, index) => <div key={index} className="flex items-center">
                   <div className="rounded-full bg-supreme-primary p-1 mr-3">
-                    <Check className="h-4 w-4 text-white" />
+                    <Check className="h-4 w-4 text-primary-foreground" />
                   </div>
-                  <span className="text-gray-700">{feature}</span>
+                  <span className="text-foreground">{feature}</span>
                 </div>)}
             </div>
 
             <div className="flex flex-wrap items-start gap-4">
               <div className="flex flex-col items-center">
-                <Button asChild className="bg-supreme-primary hover:bg-supreme-primary/90 text-white px-6 py-6 rounded-md text-lg">
-                  <Link to={buttonLink} className="flex items-center gap-2">
+                <Button asChild className="h-auto min-h-12 whitespace-normal bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark px-6 py-4 rounded-md text-base md:text-lg">
+                  <Link to={buttonLink} className="flex items-center justify-center gap-2 text-center">
                     {buttonText}
                     <ArrowRight size={18} />
                   </Link>
                 </Button>
-                <span className="mt-2 text-sm text-muted-foreground">Réponse sous 24h</span>
+                <span className="mt-2 text-sm text-muted-foreground">{reassurance}</span>
               </div>
-              <Button asChild variant="outline" className="bg-white hover:bg-gray-100 text-supreme-primary border-supreme-primary px-6 py-6 rounded-md text-lg">
+              <Button asChild variant="outline" className="bg-card hover:bg-muted text-supreme-primary border-supreme-primary h-auto min-h-12 whitespace-normal px-6 py-4 rounded-md text-base md:text-lg">
                 {secondaryButtonLink.startsWith('http') ? (
                   <a href={secondaryButtonLink} target="_blank" rel="noopener noreferrer">{secondaryButtonText}</a>
                 ) : (
@@ -86,7 +88,7 @@ const Hero = ({
             <div className="absolute -right-16 -top-16 w-48 h-48 bg-supreme-primary/10 rounded-full blur-3xl"></div>
             <div className="absolute -left-8 bottom-0 w-64 h-64 bg-supreme-secondary/10 rounded-full blur-3xl"></div>
             
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-8 border-white">
+            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-8 border-background">
               {(() => {
                 // Match optimized hero variants in /images/hero/{name}-{w}.{ext}
                 const HERO_BASES = [
@@ -120,7 +122,7 @@ const Hero = ({
                         alt={imageAlt}
                         width={1200}
                         height={750}
-                        fetchPriority="high"
+                        {...{ fetchpriority: "high" }}
                         loading="eager"
                         decoding="async"
                         className="w-full h-[500px] object-cover"
@@ -134,14 +136,14 @@ const Hero = ({
                     alt={imageAlt}
                     width={800}
                     height={500}
-                    fetchPriority="high"
+                    {...{ fetchpriority: "high" }}
                     loading="eager"
                     decoding="async"
                     className="w-full h-[500px] object-cover"
                   />
                 );
               })()}
-              {overlay && <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>}
+              {overlay && <div className="absolute inset-0 bg-gradient-to-t from-supreme-dark/30 to-transparent"></div>}
             </div>
             
             <div className="absolute -right-8 -bottom-8 w-48 h-48 bg-supreme-accent/10 rounded-full blur-xl"></div>

@@ -4,8 +4,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import { z } from "zod";
+import { quoteContactSchema } from "@/lib/quote-validation";
+import { useGoogleRating, formatRating } from "@/hooks/useGoogleRating";
 import { supabase } from "@/integrations/supabase/client";
 import {
   ArrowLeft,
@@ -66,18 +66,10 @@ const trackEvent = (event: string, data: Record<string, unknown> = {}) => {
   void trackAnalyticsEvent(event, { step: data.step, form: data.form });
 };
 
-const step3Schema = z.object({
-  first_name: z.string().trim().min(1, "Prénom requis").max(80),
-  email: z.string().trim().email("Email invalide").max(255),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}$/, "Téléphone invalide")
-    .max(32),
-  consent: z.boolean(),
-});
 
 const DevisGratuit = () => {
+  const { rating, totalReviews } = useGoogleRating();
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const { search, state: navigationState } = useLocation();
   const simulation = useMemo(() => {
     if (new URLSearchParams(search).get("from") !== "simulateur_resultat") return null;
@@ -143,21 +135,35 @@ const DevisGratuit = () => {
 
   const next = () => {
     if (!canNext) return;
+    setError(null);
+    if (step === 3 && !validateContact()) return;
     trackEvent("form_step_complete", { step });
     setStep((s) => Math.min(4, s + 1));
   };
-  const back = () => setStep((s) => Math.max(1, s - 1));
+  const back = () => { setError(null); setFieldErrors({}); setStep((s) => Math.max(1, s - 1)); };
+
+  const validateContact = () => {
+    const parsed = quoteContactSchema.safeParse(state);
+    const errors: Record<string, string> = {};
+    if (!parsed.success) parsed.error.issues.forEach(issue => { errors[String(issue.path[0])] = issue.message; });
+    setFieldErrors(errors);
+    if (!parsed.success) {
+      requestAnimationFrame(() => document.getElementById(({ first_name: "first", email: "em", phone: "ph" } as Record<string, string>)[Object.keys(errors)[0]])?.focus());
+    }
+    return parsed.success;
+  };
 
   const submit = async () => {
     setError(null);
-    const parsed = step3Schema.safeParse({
+    const parsed = quoteContactSchema.safeParse({
       first_name: state.first_name,
       email: state.email,
       phone: state.phone,
       consent: state.consent,
     });
     if (!parsed.success) {
-      setError(parsed.error.errors[0]?.message ?? "Formulaire invalide");
+      setStep(3);
+      validateContact();
       return;
     }
 
@@ -174,7 +180,7 @@ const DevisGratuit = () => {
           consent: true,
           marketing_consent: state.consent,
           website,
-          message: `Travaux: ${state.work_types.join(", ")} | Logement: ${state.housing_type} | Surface: ${state.surface || "n/a"} | Tél: ${parsed.data.phone}`,
+          message: `Travaux: ${state.work_types.join(", ")} | Logement: ${state.housing_type} | Surface: ${state.surface || "n/a"}`,
           metadata: {
             ...(simulation ? {
               income_category: simulation.income_category, housing_age: simulation.housing_age,
@@ -236,29 +242,29 @@ const DevisGratuit = () => {
         <meta name="robots" content="index, follow" />
       </Helmet>
 
-      <section className="bg-gradient-to-br from-supreme-light via-white to-supreme-light/40 py-8 md:py-12">
+      <section className="bg-gradient-to-br from-supreme-light via-background to-supreme-light/40 py-8 md:py-12">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             {/* Form column */}
-            <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8">
+            <div className="bg-card rounded-2xl shadow-xl border border-border p-6 md:p-8">
               <div className="inline-flex items-center gap-2 bg-supreme-primary/10 text-supreme-primary px-3 py-1 rounded-full text-sm font-semibold mb-3">
-                <Clock className="h-4 w-4" /> Réponse sous 48h
+                <Clock className="h-4 w-4" /> Devis gratuit · Sans engagement
               </div>
               <h1 className="text-2xl md:text-3xl font-bold mb-2">
-                Votre devis personnalisé en <span className="text-supreme-primary">2 min</span>
+                {state.work_types.includes("Pompe à chaleur") ? "Votre devis pompe à chaleur" : "Votre devis rénovation énergétique"}
               </h1>
-              <p className="text-sm text-gray-600 mb-5">
-                4 questions rapides pour estimer vos aides et préparer votre devis.
+              <p className="text-sm text-muted-foreground mb-5">
+                Décrivez votre projet en 4 étapes. Nous vous recontactons pour étudier votre logement et préparer un devis adapté.
               </p>
               {simulation && !done && <p className="mb-5 border-l-2 border-supreme-primary pl-3 text-sm text-muted-foreground">Votre simulation est reprise : profil {simulation.income_category}, aides estimées {simulation.estimated_aid.toLocaleString("fr-FR")} €. Vous pouvez modifier votre logement et vos travaux ; les aides restent à confirmer.</p>}
 
               {/* Progress */}
               <div className="mb-6">
-                <div className="flex justify-between text-xs text-gray-500 mb-2">
-                  <span>Étape {step} sur 4</span>
+                <div className="flex justify-between text-xs text-muted-foreground mb-2">
+                  <span>Étape {step} sur 4 · {["Vos travaux", "Votre logement", "Vos coordonnées", "Vérification"][step - 1]}</span>
                   <span>{Math.round(progress)} %</span>
                 </div>
-                <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted rounded-full overflow-hidden">
                   <div
                     className="h-full bg-supreme-primary transition-all duration-300"
                     style={{ width: `${progress}%` }}
@@ -271,14 +277,14 @@ const DevisGratuit = () => {
                   <CheckCircle2 className="h-14 w-14 text-supreme-primary mx-auto mb-3" />
                   <h2 className="text-xl font-bold mb-2">Merci {state.first_name} !</h2>
                   <p className="text-muted-foreground mb-4">
-                    Nous vous recontactons sous 48h au {state.phone}. Une question urgente ?
+                    Votre demande a bien été reçue. Notre équipe vous recontactera au {state.phone} pour étudier votre projet.
                   </p>
                   <Button asChild variant="outline" className="mr-2">
                     <a href="tel:0186046889">
                       <Phone className="h-4 w-4 mr-2" /> 01 86 04 68 89
                     </a>
                   </Button>
-                  <Button asChild className="bg-supreme-primary hover:bg-supreme-primary/90">
+                  <Button asChild className="bg-supreme-accent text-supreme-dark hover:bg-supreme-accent/90">
                     <Link to="/simulateur-aides">Estimer mes aides</Link>
                   </Button>
                 </div>
@@ -296,11 +302,12 @@ const DevisGratuit = () => {
                             <button
                               key={w}
                               type="button"
+                              aria-pressed={active}
                               onClick={() => toggleWork(w)}
                               className={`text-left text-sm border rounded-lg px-3 py-3 transition ${
                                 active
                                   ? "border-supreme-primary bg-supreme-primary/10 text-supreme-primary font-semibold"
-                                  : "border-gray-200 hover:border-supreme-primary/50"
+                                  : "border-input hover:border-supreme-primary/50"
                               }`}
                             >
                               {active && <CheckCircle2 className="inline h-4 w-4 mr-1" />} {w}
@@ -321,11 +328,12 @@ const DevisGratuit = () => {
                             <button
                               key={h}
                               type="button"
+                              aria-pressed={state.housing_type === h}
                               onClick={() => setState((s) => ({ ...s, housing_type: h }))}
                               className={`text-left text-sm border rounded-lg px-3 py-2.5 transition ${
                                 state.housing_type === h
                                   ? "border-supreme-primary bg-supreme-primary/10 text-supreme-primary font-semibold"
-                                  : "border-gray-200 hover:border-supreme-primary/50"
+                                  : "border-input hover:border-supreme-primary/50"
                               }`}
                             >
                               {h}
@@ -335,7 +343,7 @@ const DevisGratuit = () => {
                       </div>
                       <div className="grid sm:grid-cols-2 gap-3">
                         <div>
-                          <Label htmlFor="surface">Surface (m²)</Label>
+                          <Label htmlFor="surface">Surface (m²) — facultatif</Label>
                           <Input
                             id="surface"
                             type="text"
@@ -374,31 +382,43 @@ const DevisGratuit = () => {
                         <Label htmlFor="first">Prénom *</Label>
                         <Input
                           id="first"
+                          autoComplete="given-name"
+                          aria-invalid={!!fieldErrors.first_name}
+                          aria-describedby={fieldErrors.first_name ? "first-error" : undefined}
                           value={state.first_name}
                           onChange={(e) => setState((s) => ({ ...s, first_name: e.target.value }))}
                           maxLength={80}
                         />
+                        {fieldErrors.first_name && <p id="first-error" role="alert" className="mt-1 text-sm text-destructive">{fieldErrors.first_name}</p>}
                       </div>
                       <div>
                         <Label htmlFor="em">Email *</Label>
                         <Input
                           id="em"
+                          autoComplete="email"
+                          aria-invalid={!!fieldErrors.email}
+                          aria-describedby={fieldErrors.email ? "em-error" : undefined}
                           type="email"
                           value={state.email}
                           onChange={(e) => setState((s) => ({ ...s, email: e.target.value }))}
                           maxLength={255}
                         />
+                        {fieldErrors.email && <p id="em-error" role="alert" className="mt-1 text-sm text-destructive">{fieldErrors.email}</p>}
                       </div>
                       <div>
                         <Label htmlFor="ph">Téléphone *</Label>
                         <Input
                           id="ph"
+                          autoComplete="tel"
+                          aria-invalid={!!fieldErrors.phone}
+                          aria-describedby={fieldErrors.phone ? "ph-error" : undefined}
                           type="tel"
                           placeholder="06 12 34 56 78"
                           value={state.phone}
                           onChange={(e) => setState((s) => ({ ...s, phone: e.target.value }))}
                           maxLength={32}
                         />
+                        {fieldErrors.phone && <p id="ph-error" role="alert" className="mt-1 text-sm text-destructive">{fieldErrors.phone}</p>}
                       </div>
                       <FormPrivacy marketing={state.consent} onMarketingChange={v => setState(s => ({ ...s, consent: v }))} />
                     </div>
@@ -408,20 +428,20 @@ const DevisGratuit = () => {
                   {step === 4 && (
                     <div className="space-y-3">
                       <h2 className="font-semibold">Récapitulatif</h2>
-                      <ul className="text-sm text-gray-700 space-y-1.5 bg-supreme-light/40 p-4 rounded-lg">
+                      <ul className="text-sm text-foreground space-y-1.5 bg-supreme-light/40 p-4 rounded-lg">
                         <li><strong>Travaux :</strong> {state.work_types.join(", ") || "—"}</li>
                         <li><strong>Logement :</strong> {state.housing_type || "—"} {state.surface ? `(${state.surface} m²)` : ""}</li>
                         <li><strong>Code postal :</strong> {state.postal_code || "—"}</li>
                         <li><strong>Contact :</strong> {state.first_name} · {state.email} · {state.phone}</li>
                       </ul>
                       <p className="text-xs text-muted-foreground">
-                        Un conseiller vous rappelle sous 48h pour affiner votre projet et chiffrer les aides.
+                        Après l’envoi, notre équipe étudie votre demande et vous recontacte pour préciser les travaux. Les aides éventuelles restent à vérifier.
                       </p>
                     </div>
                   )}
 
                   {error && (
-                    <p className="text-sm text-red-600 mt-3" role="alert">
+                    <p className="text-sm text-destructive mt-3" role="alert">
                       {error}
                     </p>
                   )}
@@ -439,7 +459,7 @@ const DevisGratuit = () => {
                         type="button"
                         onClick={next}
                         disabled={!canNext}
-                        className="bg-supreme-primary hover:bg-supreme-primary/90"
+                        className="bg-supreme-accent text-supreme-dark hover:bg-supreme-accent/90"
                       >
                         Continuer <ArrowRight className="h-4 w-4 ml-1" />
                       </Button>
@@ -448,7 +468,7 @@ const DevisGratuit = () => {
                         type="button"
                         onClick={submit}
                         disabled={loading}
-                        className="bg-supreme-primary hover:bg-supreme-primary/90"
+                        className="bg-supreme-accent text-supreme-dark hover:bg-supreme-accent/90"
                       >
                         {loading ? (
                           <>
@@ -463,12 +483,12 @@ const DevisGratuit = () => {
                 </>
               )}
 
-              <p className="text-xs text-gray-500 mt-6 text-center">
+              <p className="text-xs text-muted-foreground mt-6 text-center">
                 Vous préférez nous parler ? Appelez le{" "}
                 <a href="tel:+33186046889" className="text-supreme-primary underline">
                   01 86 04 68 89
                 </a>{" "}
-                — réponse immédiate.
+                pendant nos horaires d’ouverture.
               </p>
             </div>
 
@@ -481,29 +501,29 @@ const DevisGratuit = () => {
               />
               <ul className="space-y-3 mb-6">
                 {[
-                  "Devis détaillé personnalisé sous 48h",
+                  "Devis gratuit et sans engagement",
                   "Estimation des aides (MaPrimeRénov', CEE, éco-PTZ)",
                   "Conseiller dédié à votre projet",
-                  "Garantie décennale sur tous les travaux",
+                  "Installation PAC par nos équipes partout en France",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <CheckCircle2 className="h-5 w-5 text-supreme-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">{item}</span>
+                    <span className="text-foreground">{item}</span>
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-600">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className="h-4 w-4 text-yellow-500 fill-yellow-500" />
+                    <Star key={s} className="h-4 w-4 text-supreme-accent fill-current" />
                   ))}
-                  <Link to="/temoignages" className="ml-1 font-semibold underline">Consulter les avis Google</Link>
+                  <Link to="/temoignages" className="ml-1 font-semibold underline">{formatRating(rating)} · {totalReviews} avis Google</Link>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-supreme-primary" /> Garantie décennale
+                  <ShieldCheck className="h-4 w-4 text-supreme-primary" /> Sans engagement
                 </div>
                 <div className="flex items-center gap-2">
-                  <Award className="h-4 w-4 text-supreme-primary" /> +1000 projets
+                  <Award className="h-4 w-4 text-supreme-primary" /> Nos équipes partout en France
                 </div>
               </div>
             </div>

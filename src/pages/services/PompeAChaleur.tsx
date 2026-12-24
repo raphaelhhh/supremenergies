@@ -1,3 +1,6 @@
+import HeatPumpBackdrop from "@/components/HeatPumpBackdrop";
+import videoAsset from "@/assets/pompe-chaleur-boucle.mp4.asset.json";
+import posterAsset from "@/assets/pompe-chaleur-poster.jpg.asset.json";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Check, CheckCircle2, Home, MapPin, Phone, Thermometer, Users, Wind } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -8,6 +11,8 @@ import SeoBreadcrumb from "@/components/SeoBreadcrumb";
 import RelatedServices from "@/components/RelatedServices";
 import RelatedZones from "@/components/RelatedZones";
 import installationPhoto from "../gettyimages-2160605901-612x612.jpg";
+import { useGoogleRating, formatRating } from "@/hooks/useGoogleRating";
+import { heatPumpQuotePath } from "@/lib/heat-pump-journey";
 import { heatPumpCoverage } from "@/data/pompe-a-chaleur";
 
 const faqItems = [
@@ -33,6 +38,8 @@ const title = "Pompe à chaleur : installation & aides 2026 | SupremEnergies";
 const description = "Installation de pompe à chaleur partout en France par nos équipes. PAC air/eau ou air/air, devis gratuit et étude des aides 2026 selon votre éligibilité.";
 
 const PompeAChaleur = () => {
+  const { rating, totalReviews } = useGoogleRating();
+  const quotePath = heatPumpQuotePath("page_pompe_a_chaleur");
   const ownTeams = heatPumpCoverage.installationTeam === "internal";
   const serviceSchema = {
     "@context": "https://schema.org", "@type": "Service", name: "Installation de pompes à chaleur",
@@ -53,23 +60,26 @@ const PompeAChaleur = () => {
     </Helmet>
 
     <section className="relative isolate overflow-hidden bg-supreme-primary pt-24 pb-12 md:pt-28 md:pb-16">
-      <img src={installationPhoto} alt="Installation d’une unité extérieure de pompe à chaleur sur une maison" width={612} height={408} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-right" />
-      <div className="absolute inset-0 -z-10 bg-supreme-primary/90 md:bg-supreme-primary/80" />
       <div className="container-custom">
         <div className="[&_nav]:py-0 [&_a]:text-primary-foreground/80 [&_span]:text-primary-foreground [&_svg]:text-primary-foreground/80"><Breadcrumb items={[{ label: "Services", href: "/services" }, { label: "Pompe à chaleur" }]} /></div>
         <div className="mt-6 max-w-2xl">
           <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-primary-foreground"><MapPin size={18} className="text-supreme-accent" /> Installation partout en France</p>
           <h1 className="text-3xl font-bold leading-tight text-primary-foreground md:text-5xl">Installation de pompe à chaleur<br className="hidden sm:block" /> par nos équipes</h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/90">Une pompe à chaleur air/eau ou air/air adaptée à votre maison, partout en France. SupremEnergies vous accompagne de l’étude du logement à la mise en service et fait le point sur les aides 2026 sous conditions.</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-primary-foreground/90">Votre chauffage actuel ne vous convient plus ? Nos équipes étudient votre logement et installent une PAC air/eau ou air/air adaptée à vos besoins, partout en France. Nous faisons aussi le point sur les aides possibles, sous conditions.</p>
           <ul className="my-6 space-y-2 text-sm text-primary-foreground">
             {["Devis gratuit et sans engagement", ownTeams ? "Installation par les équipes SupremEnergies" : "Installation accompagnée par SupremEnergies", "Étude des aides selon votre situation"].map(feature => <li key={feature} className="flex items-start gap-2"><Check size={18} className="shrink-0 text-supreme-accent" />{feature}</li>)}
           </ul>
           <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal bg-supreme-accent px-5 text-supreme-dark hover:bg-supreme-accent/90"><Link to={heatPumpCoverage.quotePath}>Demander un devis gratuit <ArrowRight /></Link></Button>
+            <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal bg-supreme-accent px-5 text-supreme-dark hover:bg-supreme-accent/90"><Link to={quotePath}>Demander un devis gratuit <ArrowRight /></Link></Button>
             <Button asChild variant="outline" size="lg" className="h-auto min-h-12 border-primary-foreground/50 bg-transparent px-5 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href="tel:0186046889"><Phone />01 86 04 68 89</a></Button>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-primary-foreground">
+            <Link to="/simulateur-aides?project=pompe-a-chaleur" className="underline underline-offset-4">Pas encore décidé ? Estimer mes aides</Link>
+            <Link to="/temoignages" className="underline underline-offset-4">{formatRating(rating)} · {totalReviews} avis Google</Link>
           </div>
         </div>
       </div>
+      <HeatPumpBackdrop src={videoAsset.url} poster={posterAsset.url} />
     </section>
 
     <section className="section-padding bg-background">
@@ -119,7 +129,7 @@ const PompeAChaleur = () => {
     </section>
 
     <section className="bg-supreme-primary py-12">
-      <div className="container-custom flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="text-2xl font-bold text-primary-foreground">Parlons de votre projet de chauffage</h2><p className="mt-3 max-w-xl text-primary-foreground/90">Indiquez votre commune et votre chauffage actuel. Nos équipes étudient votre projet partout en France.</p></div><Button asChild size="lg" className="h-auto min-h-12 shrink-0 whitespace-normal bg-supreme-accent text-supreme-dark hover:bg-supreme-accent/90"><Link to={heatPumpCoverage.quotePath}>Demander un devis <ArrowRight /></Link></Button></div>
+      <div className="container-custom flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><h2 className="text-2xl font-bold text-primary-foreground">Parlons de votre projet de chauffage</h2><p className="mt-3 max-w-xl text-primary-foreground/90">Indiquez votre commune et votre chauffage actuel. Nos équipes étudient votre projet partout en France.</p></div><Button asChild size="lg" className="h-auto min-h-12 shrink-0 whitespace-normal bg-supreme-accent text-supreme-dark hover:bg-supreme-accent/90"><Link to={quotePath}>Demander un devis <ArrowRight /></Link></Button></div>
     </section>
     <RelatedArticles keywords={["pompe à chaleur", "PAC", "chauffage", "MaPrimeRénov"]} title="Nos conseils pour préparer votre projet" />
     <RelatedServices excludeSlug="pompe-a-chaleur" title="Découvrez aussi" />
