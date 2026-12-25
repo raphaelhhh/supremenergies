@@ -19,7 +19,7 @@ const RegionHautsDeFrance = () => {
 
   const title = "Rénovation énergétique Hauts-de-France | Aides 2026";
   const description =
-    "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' + aides régionales.";
+    "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis gratuit sous 48h, étude de vos aides MaPrimeRénov', CEE et régionales.";
 
   const schema = {
     "@context": "https://schema.org",
@@ -73,7 +73,7 @@ const RegionHautsDeFrance = () => {
           <p className="text-lg md:text-xl text-white/95 max-w-3xl mb-8">
             Pompe à chaleur, isolation, panneaux solaires et rénovation globale dans toute la
             région. Climat océanique, parc bâti ancien : nos solutions sont calibrées pour le Nord.
-            <strong> Devis gratuit en 48h, jusqu'à 11 000 € d'aides 2026.</strong>
+            <strong> Devis gratuit sous 48h, étude de vos aides selon vos revenus.</strong>
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild className="bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark px-6 py-6 text-lg">
@@ -195,7 +195,7 @@ const RegionHautsDeFrance = () => {
             </div>
             <ul className="space-y-3 text-gray-700">
               {[
-                "MaPrimeRénov' (national) — jusqu'à 11 000 € selon revenus",
+                "MaPrimeRénov' (national) — montant selon vos revenus et vos travaux",
                 "Pass Rénovation Hauts-de-France — accompagnement + tiers-financement",
                 "Aides Métropole Européenne de Lille (MEL) pour les propriétaires occupants",
                 "CEE Coup de pouce chauffage et isolation — bonifiés pour le Nord",

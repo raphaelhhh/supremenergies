@@ -395,7 +395,7 @@ const SimulateurAides = () => {
                 <h2 className="text-xl font-bold mb-2">Recevez votre estimation détaillée</h2>
                 <FormHoneypot value={website} onChange={setWebsite} />
                 <p className="text-sm text-gray-600 mb-6">
-                  Un conseiller SupremEnergies vous rappelle sous 24h pour affiner votre projet et confirmer votre éligibilité.
+                  Un conseiller SupremEnergies vous rappelle sous 48h pour affiner votre projet et confirmer votre éligibilité.
                 </p>
                 <div className="space-y-4">
                   <div>
@@ -527,7 +527,7 @@ const SimulateurAides = () => {
           { to: "/services/panneaux-solaires", label: "Panneaux solaires avec prime à l'autoconsommation", desc: "Photovoltaïque résidentiel 3 à 9 kWc" },
           { to: "/services/renovation-globale", label: "Rénovation globale avec Parcours Accompagné", desc: "Aides bonifiées jusqu'à 70 000 €" },
           { to: "/blog", label: "Guides MaPrimeRénov' et CEE 2026", desc: "Conseils et actualités sur les aides" },
-          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Réponse personnalisée sous 24h" },
+          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Devis personnalisé sous 48h" },
         ]}
       />
 

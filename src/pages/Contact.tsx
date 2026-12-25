@@ -64,10 +64,10 @@ const Contact = () => {
     <div>
       <Helmet>
         <title>Contact | SupremEnergies – Rénovation énergétique</title>
-        <meta name="description" content="✓ Devis gratuit en 48h ✓ Conseiller dédié. Pompe à chaleur, isolation, solaire en Île-de-France. Jusqu'à 11 000€ d'aides MaPrimeRénov' 2026." />
+        <meta name="description" content="✓ Devis gratuit en 48h ✓ Conseiller dédié. Pompe à chaleur partout en France, isolation et solaire en Île-de-France. Étude de vos aides, sous conditions." />
         <link rel="canonical" href="https://supremenergies.com/contact" />
         <meta property="og:title" content="Devis Gratuit Rénovation Énergétique 48h ★ SupremEnergies" />
-        <meta property="og:description" content="Devis gratuit pour vos travaux de rénovation énergétique. Réponse sous 48h." />
+        <meta property="og:description" content="Devis gratuit pour vos travaux de rénovation énergétique. Devis sous 48h." />
         <meta property="og:url" content="https://supremenergies.com/contact" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(contactSchema)}</script>
@@ -78,7 +78,7 @@ const Contact = () => {
         <div className="container-custom">
           <div className="max-w-3xl mx-auto text-center mb-10">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-supreme-primary">Parlons de votre projet</h1>
-            <p className="text-lg text-muted-foreground">Un conseiller vous rappelle sous 24h, du lundi au vendredi. Devis gratuit et sans engagement.</p>
+            <p className="text-lg text-muted-foreground">Un conseiller vous rappelle sous 48h, du lundi au vendredi. Devis gratuit et sans engagement.</p>
           </div>
           <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             <div id="formulaire" className="lg:col-span-2 bg-card rounded-2xl shadow-md p-6 md:p-8 border border-border">
@@ -112,7 +112,7 @@ const Contact = () => {
                 <p className="text-sm text-muted-foreground">Lire les avis de nos clients</p>
               </a>
               <ul className="space-y-2 px-1">
-                {["Réponse sous 24h", "Devis gratuit et sans engagement", "Aide pour vos dossiers d'aides"].map((t) => (
+                {["Devis gratuit sous 48h", "Devis gratuit et sans engagement", "Aide pour vos dossiers d'aides"].map((t) => (
                   <li key={t} className="flex items-center gap-2 text-foreground"><CheckCircle2 className="h-5 w-5 text-supreme-primary" />{t}</li>
                 ))}
               </ul>

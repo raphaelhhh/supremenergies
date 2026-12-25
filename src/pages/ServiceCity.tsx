@@ -33,7 +33,7 @@ const ServiceCity = () => {
 
   const regionLabel = zone.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France";
   const title = `${meta.name} à ${zone.name} (${zone.postalCode})`;
-  const description = `${meta.name} à ${zone.name} (${zone.postalCode}) : devis gratuit 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' 2026. Experts en ${regionLabel}.`;
+  const description = `${meta.name} à ${zone.name} (${zone.postalCode}) : devis gratuit sous 48h, étude de vos aides selon vos revenus. Intervention en ${regionLabel}.`;
   const canonical = `${SITE}/services/${meta.slug}/${zone.slug}`;
   const [pMin, pMax] = meta.priceRange.split("-");
 
@@ -174,7 +174,7 @@ const ServiceCity = () => {
                 </Button>
               </div>
               <p className="text-white/80 text-sm mt-4">
-                💰 {meta.priceLabel} · Réponse sous 48h
+                💰 {meta.priceLabel} · Devis sous 48h
               </p>
             </div>
 

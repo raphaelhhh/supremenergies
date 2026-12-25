@@ -215,7 +215,7 @@ const Blog = () => {
           { to: "/services/panneaux-solaires", label: "Installation de panneaux solaires en 2026", desc: "Autoconsommation, revente, rentabilité" },
           { to: "/services/renovation-globale", label: "Rénovation énergétique globale & MaPrimeRénov'", desc: "Bouquet de travaux et Parcours Accompagné" },
           { to: "/simulateur-aides", label: "Calculer mes aides à la rénovation 2026", desc: "MaPrimeRénov', CEE, Éco-PTZ" },
-          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Réponse personnalisée sous 24h" },
+          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Devis personnalisé sous 48h" },
         ]}
       />
 

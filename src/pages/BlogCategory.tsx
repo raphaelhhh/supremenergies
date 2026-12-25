@@ -162,7 +162,7 @@ const BlogCategoryPage = () => {
           { to: "/services/isolation-thermique", label: "Service isolation thermique", desc: "Combles, murs, planchers" },
           { to: "/services/panneaux-solaires", label: "Service panneaux solaires", desc: "Autoconsommation et revente" },
           { to: "/simulateur-aides", label: "Simulateur d'aides 2026", desc: "Estimez vos primes en 2 min" },
-          { to: "/devis-gratuit", label: "Demander un devis gratuit", desc: "Réponse sous 48h" },
+          { to: "/devis-gratuit", label: "Demander un devis gratuit", desc: "Devis gratuit sous 48h" },
         ]}
       />
 

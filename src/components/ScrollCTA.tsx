@@ -97,7 +97,7 @@ const ScrollCTA = () => {
       <div>
         <div className="text-sm font-semibold text-supreme-dark">{variant.title}</div>
         <div className="text-xs text-muted-foreground">
-          Jusqu'à 11 000€ d'aides • Sans engagement
+          Gratuit • Sans engagement
         </div>
       </div>
       {variant.external ? (

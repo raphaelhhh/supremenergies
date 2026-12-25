@@ -82,7 +82,7 @@ const PompeAChaleur2026 = () => (
       <title>Pompe à chaleur 2026 : prix, aides & installation</title>
       <meta
         name="description"
-        content="Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air, installation en 48h. Devis gratuit."
+        content="Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air. Devis gratuit sous 48h."
       />
       <link rel="canonical" href={CANONICAL} />
       <meta name="robots" content="index, follow" />
@@ -145,7 +145,7 @@ const PompeAChaleur2026 = () => (
         <article className="prose prose-lg max-w-none prose-headings:text-supreme-dark prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-strong:text-supreme-dark prose-a:text-supreme-primary">
           <p>
             La pompe à chaleur (PAC) est devenue en 2026 <strong>le système de chauffage le plus subventionné en France</strong>,
-            avec jusqu'à <strong>11 000 € d'aides cumulées</strong> en rénovation globale. Encore faut-il choisir
+            avec des aides dont le montant dépend de vos revenus et de votre projet. Encore faut-il choisir
             la bonne technologie, le bon installateur et tirer parti de toutes les primes disponibles.
           </p>
 
@@ -305,9 +305,9 @@ const PompeAChaleur2026 = () => (
 
         <div className="mt-12 grid md:grid-cols-3 gap-4 not-prose">
           {[
-            { icon: <Wrench className="h-6 w-6" />, t: "Pose en 48h" },
+            { icon: <Wrench className="h-6 w-6" />, t: "Devis gratuit sous 48h" },
             { icon: <ShieldCheck className="h-6 w-6" />, t: "Garantie décennale" },
-            { icon: <CheckCircle2 className="h-6 w-6" />, t: "Aides garanties" },
+            { icon: <CheckCircle2 className="h-6 w-6" />, t: "Étude de vos aides" },
           ].map((b) => (
             <div key={b.t} className="flex items-center gap-3 bg-supreme-light/40 border border-gray-200 rounded-xl p-4">
               <div className="text-supreme-primary">{b.icon}</div>

@@ -42,7 +42,7 @@ const CTA = ({
               <ArrowRight size={18} />
             </a>
           </Button>
-          <span className="mt-2 text-sm text-white/85">Réponse sous 24h</span>
+          <span className="mt-2 text-sm text-white/85">Devis gratuit sous 48h</span>
           </div>
           <Button 
             asChild 

@@ -660,7 +660,7 @@ const Services = () => {
           { to: "/temoignages", label: "Avis clients sur nos chantiers", desc: "Témoignages vérifiés de particuliers" },
           { to: "/blog", label: "Guides experts en économies d'énergie", desc: "Articles & études de cas" },
           { to: "/about", label: "Notre équipe et nos qualifications", desc: "Garanties et savoir-faire" },
-          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Réponse sous 24h" },
+          { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Devis gratuit sous 48h" },
         ]}
       />
 

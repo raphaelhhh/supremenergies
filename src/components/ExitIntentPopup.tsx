@@ -100,7 +100,7 @@ const ExitIntentPopup = () => {
             le barème officiel ANAH — sans engagement.
           </p>
           <ul className="space-y-1.5 mb-5 text-sm text-gray-700">
-            <li>✓ Jusqu'à <strong>11 000 €</strong> d'aides</li>
+            <li>✓ Montant calculé selon vos revenus et vos travaux</li>
             <li>✓ Résultat immédiat</li>
             <li>✓ Aucune carte bancaire requise</li>
           </ul>

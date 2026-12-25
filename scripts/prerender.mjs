@@ -164,7 +164,7 @@ const routes = [
     path: "/contact",
     title: "Devis Gratuit Rénovation Énergétique 48h ★ SupremEnergies",
     description:
-      "✓ Devis gratuit en 48h ✓ Conseiller dédié. Pompe à chaleur, isolation, solaire en Île-de-France. Jusqu'à 11 000€ d'aides MaPrimeRénov' 2026.",
+      "✓ Devis gratuit en 48h ✓ Conseiller dédié. Pompe à chaleur partout en France, isolation et solaire en Île-de-France. Étude de vos aides, sous conditions.",
     h1: "Contactez SupremEnergies",
     intro:
       "Demandez votre devis gratuit en 48h. Téléphone : 01 86 04 68 89. Email : contact@supremenergies.com. Intervention dans toute l'Île-de-France.",
@@ -203,7 +203,7 @@ const routes = [
     path: "/region/hauts-de-france",
     title: "Rénovation énergétique Hauts-de-France | Aides 2026",
     description:
-      "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' + aides régionales.",
+      "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis gratuit sous 48h, étude de vos aides MaPrimeRénov', CEE et régionales.",
     h1: "Rénovation énergétique en Hauts-de-France",
     intro:
       "SupremEnergies intervient dans le Nord, le Pas-de-Calais, la Somme, l'Aisne et l'Oise : pompe à chaleur, isolation thermique, panneaux solaires et rénovation globale.",
@@ -221,7 +221,7 @@ const routes = [
     path: "/pompe-a-chaleur-2026",
     title: "Pompe à chaleur 2026 : prix, aides & installation",
     description:
-      "Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air, installation en 48h. Devis gratuit.",
+      "Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air. Devis gratuit sous 48h.",
     h1: "Pompe à chaleur 2026 : prix, aides et installation",
     intro:
       "Prix, aides, performances et étapes d'installation d'une pompe à chaleur air/eau ou air/air en 2026. Le prix dépend du logement, du type de PAC et des travaux nécessaires.",
@@ -249,7 +249,7 @@ const routes = [
     siteData.zones.map((z) => ({
       path: `/services/${service.slug}/${z.slug}`,
       title: `${service.name} à ${z.name} (${z.postalCode})`,
-      description: `${service.name} à ${z.name} (${z.postalCode}) : devis gratuit 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' 2026. Experts en ${z.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France"}.`,
+      description: `${service.name} à ${z.name} (${z.postalCode}) : devis gratuit sous 48h, étude de vos aides selon vos revenus. Intervention en ${z.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France"}.`,
       h1: `${service.name} à ${z.name}`,
       intro: service.intro,
     })),

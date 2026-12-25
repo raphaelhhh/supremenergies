@@ -28,7 +28,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "À Paris, 65% du parc est constitué d'immeubles collectifs anciens. Les enjeux : remplacement des chaudières gaz/fioul vieillissantes, isolation thermique sans perte de surface, et gestion des copropriétés. Nous proposons des solutions sur-mesure : PAC air/eau haute température, ITI mince, ventilation double flux compacte.",
     localAids: [
-      "MaPrimeRénov' (jusqu'à 11 000 €) - cumulable",
+      "MaPrimeRénov' (montant selon vos revenus) - cumulable",
       "Éco-PTZ jusqu'à 50 000 € sans intérêts",
       "CEE Coup de pouce chauffage et isolation",
       "Aide Ville de Paris « Éco-rénovons Paris+ » pour les copropriétés",
@@ -53,7 +53,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "Versailles compte une majorité de maisons individuelles et de petits immeubles. Les besoins typiques : remplacement de chaudières au fioul, isolation des combles perdus, pose de PAC air/eau pour grandes surfaces. Nos solutions sont adaptées aux pavillons des années 1960-1980 très énergivores.",
     localAids: [
-      "MaPrimeRénov' (jusqu'à 11 000 €)",
+      "MaPrimeRénov' (montant selon vos revenus)",
       "Éco-PTZ jusqu'à 50 000 €",
       "CEE Coup de pouce - bonus zone Île-de-France",
       "Aides du Département des Yvelines pour les ménages modestes",
@@ -78,7 +78,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "Boulogne mêle immeubles haussmanniens, résidences des années 70 et constructions récentes. Nos interventions courantes : remplacement de chaudières collectives, isolation thermique des copropriétés, installation de PAC air/eau ou air/air pour appartements traversants.",
     localAids: [
-      "MaPrimeRénov' (jusqu'à 11 000 €)",
+      "MaPrimeRénov' (montant selon vos revenus)",
       "MaPrimeRénov' Copropriété (jusqu'à 25% du montant)",
       "Éco-PTZ collectif pour copropriétés",
       "CEE Coup de pouce isolation et chauffage",
@@ -103,7 +103,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "La Seine-Saint-Denis a un parc immobilier hétérogène : pavillons anciens, résidences collectives, maisons rénovées. Nos interventions visent en priorité les passoires thermiques (étiquettes F et G) avec des bouquets de travaux complets.",
     localAids: [
-      "MaPrimeRénov' bonifiée pour ménages modestes (jusqu'à 11 000 €)",
+      "MaPrimeRénov' bonifiée pour les ménages modestes",
       "Coup de pouce chauffage (jusqu'à 5 000 € pour PAC)",
       "Éco-PTZ jusqu'à 50 000 €",
       "Aides Action Logement pour les salariés",
@@ -128,7 +128,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "Nanterre combine zones pavillonnaires, immeubles des années 60-80 et nouveaux quartiers. Les enjeux principaux : isolation des passoires thermiques, remplacement de chauffage électrique par PAC air/air ou air/eau, autoconsommation solaire pour maisons individuelles.",
     localAids: [
-      "MaPrimeRénov' (jusqu'à 11 000 €)",
+      "MaPrimeRénov' (montant selon vos revenus)",
       "Coup de pouce chauffage et isolation",
       "Éco-PTZ jusqu'à 50 000 €",
       "Aides du Département 92",
@@ -153,7 +153,7 @@ export const zones: Record<string, ZoneData> = {
     housingContext:
       "Montreuil compte beaucoup de maisons de ville, ateliers réhabilités et petites copropriétés. Les besoins typiques : ITE sur pavillons mitoyens, remplacement de chaudières gaz par PAC, isolation des combles. Une part importante du parc est ancienne et nécessite des bouquets de travaux.",
     localAids: [
-      "MaPrimeRénov' (jusqu'à 11 000 €)",
+      "MaPrimeRénov' (montant selon vos revenus)",
       "Coup de pouce chauffage",
       "Éco-PTZ jusqu'à 50 000 €",
       "Aides Est Ensemble pour la rénovation",
@@ -245,14 +245,14 @@ for (const z of liteZones) {
     housingContext: `Le parc immobilier à ${z.name} se compose principalement de ${z.context}. Nos solutions sont adaptées à chaque typologie : remplacement des chaudières fioul/gaz par pompes à chaleur, isolation des combles perdus, ITE des pavillons et installation de panneaux solaires en autoconsommation${isHdF ? ". Dans les Hauts-de-France, l'isolation des murs et combles est particulièrement rentable compte tenu du climat océanique froid et humide" : ""}.`,
     localAids: isHdF
       ? [
-          "MaPrimeRénov' (jusqu'à 11 000 €) selon revenus",
+          "MaPrimeRénov' (montant selon vos revenus)",
           "Coup de pouce chauffage et isolation",
           "Éco-PTZ jusqu'à 50 000 € sans intérêts",
           "Aides Région Hauts-de-France (Pass Rénovation, chèque énergie régional)",
           "TVA réduite à 5,5%",
         ]
       : [
-          "MaPrimeRénov' (jusqu'à 11 000 €) selon revenus",
+          "MaPrimeRénov' (montant selon vos revenus)",
           "Coup de pouce chauffage et isolation",
           "Éco-PTZ jusqu'à 50 000 € sans intérêts",
           "CEE bonifiés pour les travaux énergétiques",
