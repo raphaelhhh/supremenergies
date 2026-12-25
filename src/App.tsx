@@ -47,6 +47,7 @@ import { loadGoogleAds } from "./lib/google-ads";
 import { loadMetaPixel } from "./lib/meta-pixel";
 import { onConsentChange } from "./lib/consent";
 import AudienceTracker from "./components/AudienceTracker";
+import ScrollToTop from "@/components/ScrollToTop";
 import blogConsolidation from "./data/blog-consolidation.json";
 const queryClient = new QueryClient();
 
@@ -64,6 +65,7 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <AudienceTracker />
           <div className="flex flex-col min-h-screen">
             <Navbar />
