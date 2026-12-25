@@ -21,8 +21,8 @@ import ursaLogo from "@/assets/brands/ursa.svg";
 import { heatPumpCoverage } from "@/data/pompe-a-chaleur";
 import { heatPumpQuotePath } from "@/lib/heat-pump-journey";
 
-const homeTitle = "Rénovation énergétique & aides 2026 | SupremEnergies";
-const homeDescription = "Pompe à chaleur installée partout en France par nos équipes, isolation et solaire en Île-de-France. Aides 2026 sous conditions. Devis gratuit.";
+const homeTitle = "Pompe à chaleur et rénovation énergétique | SupremEnergies";
+const homeDescription = "Pompe à chaleur installée partout en France par nos équipes, isolation et solaire en Île-de-France. Étude des aides sous conditions. Devis gratuit.";
 
 const faqItems = [
   {

@@ -9,46 +9,68 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FranceRenovBanner from "./components/FranceRenovBanner";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import Blog from "./pages/Blog";
-import BlogCategoryPage from "./pages/BlogCategory";
-import Contact from "./pages/Contact";
-import BlogPost from "./pages/BlogPost";
-import NotFound from "./pages/NotFound";
-import TermsOfService from "./pages/TermsOfService";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import LegalNotices from "./pages/LegalNotices";
-import Withdrawal from "./pages/Withdrawal";
-import DataRights from "./pages/DataRights";
-import CookiePolicy from "./pages/CookiePolicy";
-import IsolationThermique from "./pages/services/IsolationThermique";
-import PompeAChaleur from "./pages/services/PompeAChaleur";
-import PanneauxSolaires from "./pages/services/PanneauxSolaires";
-import RenovationGlobale from "./pages/services/RenovationGlobale";
-import ZoneLocale from "./pages/ZoneLocale";
-import ServiceCity from "./pages/ServiceCity";
-import SimulateurAides from "./pages/SimulateurAides";
-import Temoignages from "./pages/Temoignages";
-import DevisGratuit from "./pages/DevisGratuit";
-import RegionHautsDeFrance from "./pages/RegionHautsDeFrance";
-import AidesRenovation2026 from "./pages/AidesRenovation2026";
-import PompeAChaleur2026 from "./pages/PompeAChaleur2026";
-import Auth from "./pages/Auth";
-import AdminLeads from "./pages/AdminLeads";
-import OAuthConsent from "./pages/OAuthConsent";
-import PlanDuSite from "./pages/PlanDuSite";
 import StickyMobileCTA from "./components/StickyMobileCTA";
 import ExitIntentPopup from "./components/ExitIntentPopup";
 import ScrollCTA from "./components/ScrollCTA";
 import CookieBanner from "./components/CookieBanner";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect, type ComponentType } from "react";
 import { loadGoogleAds } from "./lib/google-ads";
 import { loadMetaPixel } from "./lib/meta-pixel";
 import { onConsentChange } from "./lib/consent";
 import AudienceTracker from "./components/AudienceTracker";
 import ScrollToTop from "@/components/ScrollToTop";
 import blogConsolidation from "./data/blog-consolidation.json";
+
+// Chaque page est chargée seulement quand on l'ouvre : la page d'accueil n'embarque plus
+// le code de toutes les autres pages. Si un fichier manque après une mise à jour du site
+// (onglet resté ouvert), on recharge la page une fois pour récupérer la nouvelle version.
+const RELOAD_FLAG = "supremenergies:page-reload";
+function lazyPage<T extends ComponentType<any>>(load: () => Promise<{ default: T }>) { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return lazy(async () => {
+    try {
+      const page = await load();
+      sessionStorage.removeItem(RELOAD_FLAG);
+      return page;
+    } catch (error) {
+      if (!sessionStorage.getItem(RELOAD_FLAG)) {
+        sessionStorage.setItem(RELOAD_FLAG, "1");
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      throw error;
+    }
+  });
+}
+
+const About = lazyPage(() => import("./pages/About"));
+const Services = lazyPage(() => import("./pages/Services"));
+const Blog = lazyPage(() => import("./pages/Blog"));
+const BlogCategoryPage = lazyPage(() => import("./pages/BlogCategory"));
+const Contact = lazyPage(() => import("./pages/Contact"));
+const BlogPost = lazyPage(() => import("./pages/BlogPost"));
+const NotFound = lazyPage(() => import("./pages/NotFound"));
+const TermsOfService = lazyPage(() => import("./pages/TermsOfService"));
+const PrivacyPolicy = lazyPage(() => import("./pages/PrivacyPolicy"));
+const LegalNotices = lazyPage(() => import("./pages/LegalNotices"));
+const Withdrawal = lazyPage(() => import("./pages/Withdrawal"));
+const DataRights = lazyPage(() => import("./pages/DataRights"));
+const CookiePolicy = lazyPage(() => import("./pages/CookiePolicy"));
+const IsolationThermique = lazyPage(() => import("./pages/services/IsolationThermique"));
+const PompeAChaleur = lazyPage(() => import("./pages/services/PompeAChaleur"));
+const PanneauxSolaires = lazyPage(() => import("./pages/services/PanneauxSolaires"));
+const RenovationGlobale = lazyPage(() => import("./pages/services/RenovationGlobale"));
+const ZoneLocale = lazyPage(() => import("./pages/ZoneLocale"));
+const ServiceCity = lazyPage(() => import("./pages/ServiceCity"));
+const SimulateurAides = lazyPage(() => import("./pages/SimulateurAides"));
+const Temoignages = lazyPage(() => import("./pages/Temoignages"));
+const DevisGratuit = lazyPage(() => import("./pages/DevisGratuit"));
+const RegionHautsDeFrance = lazyPage(() => import("./pages/RegionHautsDeFrance"));
+const AidesRenovation2026 = lazyPage(() => import("./pages/AidesRenovation2026"));
+const PompeAChaleur2026 = lazyPage(() => import("./pages/PompeAChaleur2026"));
+const Auth = lazyPage(() => import("./pages/Auth"));
+const AdminLeads = lazyPage(() => import("./pages/AdminLeads"));
+const OAuthConsent = lazyPage(() => import("./pages/OAuthConsent"));
+const PlanDuSite = lazyPage(() => import("./pages/PlanDuSite"));
 const queryClient = new QueryClient();
 
 const App = () => {
@@ -71,6 +93,7 @@ const App = () => {
             <Navbar />
             <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-background focus:p-3 focus:text-foreground">Aller au contenu</a>
             <main id="main-content" tabIndex={-1} className="flex-grow">
+              <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/about" element={<About />} />
@@ -112,6 +135,7 @@ const App = () => {
                 <Route path="*" element={<NotFound />} />
 
               </Routes>
+              </Suspense>
             </main>
             <FranceRenovBanner />
             <Footer />

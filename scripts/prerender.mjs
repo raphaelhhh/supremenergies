@@ -72,9 +72,9 @@ const siteData = await loadSiteData();
 const routes = [
   {
     path: "/",
-    title: "Rénovation énergétique & aides 2026 | SupremEnergies",
+    title: "Pompe à chaleur et rénovation énergétique | SupremEnergies",
     description:
-      "Pompe à chaleur installée partout en France par nos équipes, isolation et solaire en Île-de-France. Aides 2026 sous conditions. Devis gratuit.",
+      "Pompe à chaleur installée partout en France par nos équipes, isolation et solaire en Île-de-France. Étude des aides sous conditions. Devis gratuit.",
     h1: "Votre projet de pompe à chaleur commence ici",
     intro:
       "Un chauffage adapté à votre logement, installé par nos équipes partout en France. Décrivez votre projet : nous étudions votre installation et les aides possibles, sous conditions. Isolation et solaire en Île-de-France. MaPrimeRénov', CEE et financements sont étudiés sous conditions, sans garantie d'attribution.",
