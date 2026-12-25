@@ -13,7 +13,9 @@ import CTA from "@/components/CTA";
 import RelatedArticles from "@/components/RelatedArticles";
 import RelatedServices from "@/components/RelatedServices";
 import RelatedZones from "@/components/RelatedZones";
+import ZoneHousingStats from "@/components/ZoneHousingStats";
 import { zones } from "@/data/zones";
+import { formatNumber, getZoneStats } from "@/lib/zone-stats";
 
 const QUOTE_FORM = "/devis-gratuit";
 
@@ -30,6 +32,9 @@ const ZoneLocale = () => {
 
   if (!zone) return <Navigate to="/services" replace />;
 
+  const stats = getZoneStats(zone.slug);
+  const populationLabel = stats ? `${formatNumber(stats.population)} habitants` : zone.population;
+
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -42,10 +47,12 @@ const ZoneLocale = () => {
       name: zone.name,
       containedInPlace: { "@type": "AdministrativeArea", name: zone.department },
     },
+    // Adresse réelle du siège : l'entreprise n'a pas de local dans chaque ville, elle s'y déplace.
     address: {
       "@type": "PostalAddress",
-      addressLocality: zone.name,
-      postalCode: zone.postalCode,
+      streetAddress: "55 rue Cartier Bresson",
+      addressLocality: "Pantin",
+      postalCode: "93500",
       addressRegion: "Île-de-France",
       addressCountry: "FR",
     },
@@ -62,7 +69,9 @@ const ZoneLocale = () => {
   };
 
   const title = `Rénovation énergétique à ${zone.name} (${zone.postalCode})`;
-  const description = `Rénovation énergétique à ${zone.name} (${zone.postalCode}) : pompe à chaleur, isolation, solaire. Devis gratuit, aides MaPrimeRénov' 2026.`;
+  const description = stats
+    ? `Rénovation énergétique à ${zone.name} (${zone.postalCode}) : ${stats.pctEfg} % des logements diagnostiqués sont classés E, F ou G. Pompe à chaleur, isolation, solaire. Devis gratuit sous 48h.`
+    : `Rénovation énergétique à ${zone.name} (${zone.postalCode}) : pompe à chaleur, isolation, solaire. Devis gratuit sous 48h.`;
 
   return (
     <div>
@@ -91,7 +100,7 @@ const ZoneLocale = () => {
           <div className="flex items-center gap-2 text-white/80 mb-3 mt-4">
             <MapPin size={20} />
             <span className="text-sm">
-              {zone.fullName} · {zone.population}
+              {zone.fullName} · {populationLabel}
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 max-w-3xl text-white leading-tight">
@@ -123,8 +132,10 @@ const ZoneLocale = () => {
         </div>
       </section>
 
+      <ZoneHousingStats slug={zone.slug} name={zone.name} />
+
       {/* Services dispo dans la ville */}
-      <section className="py-16 bg-gray-50">
+      <section className={stats ? "py-16 bg-white" : "py-16 bg-gray-50"}>
         <div className="container-custom">
           <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
             Nos services à {zone.name}
@@ -148,7 +159,7 @@ const ZoneLocale = () => {
       </section>
 
       {/* Aides locales */}
-      <section className="py-16 bg-white">
+      <section className={stats ? "py-16 bg-gray-50" : "py-16 bg-white"}>
         <div className="container-custom max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">
             Aides à la rénovation disponibles à {zone.name}
@@ -174,7 +185,7 @@ const ZoneLocale = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 bg-gray-50">
+      <section className={stats ? "py-16 bg-white" : "py-16 bg-gray-50"}>
         <div className="container-custom max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
             Questions fréquentes à {zone.name}

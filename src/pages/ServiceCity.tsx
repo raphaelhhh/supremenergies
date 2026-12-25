@@ -14,6 +14,7 @@ import CTA from "@/components/CTA";
 import LeadForm from "@/components/LeadForm";
 import { zones } from "@/data/zones";
 import { serviceCatalog } from "@/data/services";
+import { getZoneStats, serviceCityHighlight, zoneStatsSource } from "@/lib/zone-stats";
 
 const QUOTE_FORM =
   "/devis-gratuit";
@@ -30,6 +31,8 @@ const ServiceCity = () => {
   const zone = ville ? zones[ville] : undefined;
 
   if (!meta || !zone) return <Navigate to="/services" replace />;
+
+  const stats = getZoneStats(zone.slug);
 
   const regionLabel = zone.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France";
   const title = `${meta.name} à ${zone.name} (${zone.postalCode})`;
@@ -197,6 +200,12 @@ const ServiceCity = () => {
             {meta.name} à {zone.name} : nos solutions adaptées
           </h2>
           <p className="text-gray-700 leading-relaxed text-lg mb-6">{zone.housingContext}</p>
+          {stats && (
+            <div className="mb-6 border-l-4 border-supreme-gold bg-supreme-primary/5 p-5 rounded-r-lg">
+              <p className="text-gray-800 leading-relaxed text-lg">{serviceCityHighlight(meta.slug, zone.name, stats)}</p>
+              <p className="mt-3 text-sm text-gray-500">{zoneStatsSource}</p>
+            </div>
+          )}
           <p className="text-gray-700 leading-relaxed text-lg">
             SupremEnergies réalise l'installation complète : diagnostic gratuit, dimensionnement,
             pose, mise en service et accompagnement administratif (MaPrimeRénov', CEE).

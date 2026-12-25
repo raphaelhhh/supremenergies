@@ -44,6 +44,7 @@ async function loadSiteData() {
           'export { zones } from "./src/data/zones.ts";',
           'export { serviceCatalog } from "./src/data/services.ts";',
           'export { BLOG_CATEGORIES } from "./src/lib/blog-categories.ts";',
+          'export { getZoneStats, zoneHighlights, serviceCityHighlight } from "./src/lib/zone-stats.ts";',
         ].join("\n"),
         resolveDir: resolve(__dirname, ".."),
         loader: "ts",
@@ -60,14 +61,21 @@ async function loadSiteData() {
       zones: Object.values(data.zones),
       services: Object.values(data.serviceCatalog),
       categories: data.BLOG_CATEGORIES,
+      // Chiffres publics par ville (INSEE, ADEME) : mêmes phrases que sur les pages.
+      zoneStats: {
+        get: data.getZoneStats,
+        highlights: data.zoneHighlights,
+        serviceHighlight: data.serviceCityHighlight,
+      },
     };
   } catch (error) {
     console.warn(`[prerender] données du site non chargées (${error.message}) : villes principales seulement`);
-    return { zones: FALLBACK_ZONES, services: [], categories: [] };
+    return { zones: FALLBACK_ZONES, services: [], categories: [], zoneStats: null };
   }
 }
 
 const siteData = await loadSiteData();
+const statsOf = (zone) => siteData.zoneStats?.get(zone.slug) ?? null;
 
 const routes = [
   {
@@ -238,11 +246,15 @@ const routes = [
   ...siteData.zones.map((z) => ({
     path: `/zones/${z.slug}`,
     title: `Rénovation énergétique à ${z.name} (${z.postalCode})`,
-    description: `Rénovation énergétique à ${z.name} (${z.postalCode}) : pompe à chaleur, isolation, solaire. Devis gratuit, aides MaPrimeRénov' 2026.`,
+    description: statsOf(z)
+      ? `Rénovation énergétique à ${z.name} (${z.postalCode}) : ${statsOf(z).pctEfg} % des logements diagnostiqués sont classés E, F ou G. Pompe à chaleur, isolation, solaire. Devis gratuit sous 48h.`
+      : `Rénovation énergétique à ${z.name} (${z.postalCode}) : pompe à chaleur, isolation, solaire. Devis gratuit sous 48h.`,
     h1: `Rénovation énergétique à ${z.name}`,
-    intro:
+    intro: [
       z.intro ??
-      `SupremEnergies intervient à ${z.name} pour vos travaux de rénovation énergétique : pompe à chaleur, isolation thermique, panneaux solaires, rénovation globale.`,
+        `SupremEnergies intervient à ${z.name} pour vos travaux de rénovation énergétique : pompe à chaleur, isolation thermique, panneaux solaires, rénovation globale.`,
+      ...(statsOf(z) ? siteData.zoneStats.highlights(z.name, statsOf(z)) : []),
+    ].join(" "),
   })),
   // Mêmes titres et descriptions que src/pages/ServiceCity.tsx
   ...siteData.services.flatMap((service) =>
@@ -251,7 +263,12 @@ const routes = [
       title: `${service.name} à ${z.name} (${z.postalCode})`,
       description: `${service.name} à ${z.name} (${z.postalCode}) : devis gratuit sous 48h, étude de vos aides selon vos revenus. Intervention en ${z.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France"}.`,
       h1: `${service.name} à ${z.name}`,
-      intro: service.intro,
+      intro: [
+        service.intro,
+        statsOf(z) ? siteData.zoneStats.serviceHighlight(service.slug, z.name, statsOf(z)) : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
     })),
   ),
   // Mêmes titres et descriptions que src/pages/BlogCategory.tsx

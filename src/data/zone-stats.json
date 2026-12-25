@@ -1,0 +1,941 @@
+{
+  "generatedAt": "2026-12-25",
+  "dpeDataUpdatedAt": "2026-12-23",
+  "sources": {
+    "population": "INSEE, population légale (API Géo)",
+    "dpe": "ADEME, DPE Logements existants (depuis juillet 2021), Licence Ouverte 2.0"
+  },
+  "zones": {
+    "paris": {
+      "insee": "75056",
+      "population": 2103778,
+      "dpe": {
+        "total": 876684,
+        "efg": 397651,
+        "fg": 159989,
+        "before1975": 696499,
+        "gas": 329472,
+        "electricity": 373081,
+        "heatNetwork": 163300,
+        "oil": 9303,
+        "houses": 4497,
+        "housesGas": 2062,
+        "housesOil": 105,
+        "housesElectricity": 2059,
+        "housesEfg": 2335
+      }
+    },
+    "versailles": {
+      "insee": "78646",
+      "population": 84095,
+      "dpe": {
+        "total": 28113,
+        "efg": 11741,
+        "fg": 4589,
+        "before1975": 23365,
+        "gas": 15190,
+        "electricity": 8504,
+        "heatNetwork": 3826,
+        "oil": 510,
+        "houses": 1624,
+        "housesGas": 1022,
+        "housesOil": 87,
+        "housesElectricity": 490,
+        "housesEfg": 862
+      }
+    },
+    "boulogne-billancourt": {
+      "insee": "92012",
+      "population": 119019,
+      "dpe": {
+        "total": 41822,
+        "efg": 17542,
+        "fg": 6488,
+        "before1975": 27131,
+        "gas": 21162,
+        "electricity": 12307,
+        "heatNetwork": 7292,
+        "oil": 1000,
+        "houses": 584,
+        "housesGas": 335,
+        "housesOil": 17,
+        "housesElectricity": 212,
+        "housesEfg": 265
+      }
+    },
+    "saint-denis": {
+      "insee": "93066",
+      "population": 149077,
+      "dpe": {
+        "total": 35593,
+        "efg": 6990,
+        "fg": 2059,
+        "before1975": 21039,
+        "gas": 9804,
+        "electricity": 8984,
+        "heatNetwork": 16655,
+        "oil": 79,
+        "houses": 1091,
+        "housesGas": 559,
+        "housesOil": 27,
+        "housesElectricity": 467,
+        "housesEfg": 538
+      }
+    },
+    "nanterre": {
+      "insee": "92050",
+      "population": 97783,
+      "dpe": {
+        "total": 32527,
+        "efg": 5766,
+        "fg": 2494,
+        "before1975": 19078,
+        "gas": 20768,
+        "electricity": 4664,
+        "heatNetwork": 6690,
+        "oil": 261,
+        "houses": 1648,
+        "housesGas": 1106,
+        "housesOil": 67,
+        "housesElectricity": 450,
+        "housesEfg": 715
+      }
+    },
+    "montreuil": {
+      "insee": "93048",
+      "population": 111934,
+      "dpe": {
+        "total": 36321,
+        "efg": 9269,
+        "fg": 3982,
+        "before1975": 21646,
+        "gas": 16387,
+        "electricity": 12169,
+        "heatNetwork": 6882,
+        "oil": 535,
+        "houses": 2308,
+        "housesGas": 1414,
+        "housesOil": 92,
+        "housesElectricity": 724,
+        "housesEfg": 1179
+      }
+    },
+    "argenteuil": {
+      "insee": "95018",
+      "population": 106130,
+      "dpe": {
+        "total": 23116,
+        "efg": 7964,
+        "fg": 2924,
+        "before1975": 15653,
+        "gas": 10056,
+        "electricity": 6897,
+        "heatNetwork": 5483,
+        "oil": 531,
+        "houses": 4142,
+        "housesGas": 2337,
+        "housesOil": 329,
+        "housesElectricity": 1376,
+        "housesEfg": 2216
+      }
+    },
+    "creteil": {
+      "insee": "94028",
+      "population": 93397,
+      "dpe": {
+        "total": 29776,
+        "efg": 4564,
+        "fg": 1593,
+        "before1975": 15353,
+        "gas": 7468,
+        "electricity": 2847,
+        "heatNetwork": 18923,
+        "oil": 517,
+        "houses": 735,
+        "housesGas": 423,
+        "housesOil": 79,
+        "housesElectricity": 219,
+        "housesEfg": 398
+      }
+    },
+    "vitry-sur-seine": {
+      "insee": "94081",
+      "population": 93963,
+      "dpe": {
+        "total": 27632,
+        "efg": 6711,
+        "fg": 2755,
+        "before1975": 18850,
+        "gas": 9815,
+        "electricity": 4263,
+        "heatNetwork": 13184,
+        "oil": 320,
+        "houses": 2096,
+        "housesGas": 1397,
+        "housesOil": 137,
+        "housesElectricity": 511,
+        "housesEfg": 1381
+      }
+    },
+    "aulnay-sous-bois": {
+      "insee": "93005",
+      "population": 87599,
+      "dpe": {
+        "total": 14244,
+        "efg": 3421,
+        "fg": 1595,
+        "before1975": 10475,
+        "gas": 5002,
+        "electricity": 2469,
+        "heatNetwork": 6486,
+        "oil": 247,
+        "houses": 2512,
+        "housesGas": 1683,
+        "housesOil": 140,
+        "housesElectricity": 653,
+        "housesEfg": 1481
+      }
+    },
+    "courbevoie": {
+      "insee": "92026",
+      "population": 82902,
+      "dpe": {
+        "total": 25428,
+        "efg": 8484,
+        "fg": 3178,
+        "before1975": 12782,
+        "gas": 9491,
+        "electricity": 9630,
+        "heatNetwork": 5791,
+        "oil": 494,
+        "houses": 459,
+        "housesGas": 274,
+        "housesOil": 24,
+        "housesElectricity": 151,
+        "housesEfg": 257
+      }
+    },
+    "asnieres-sur-seine": {
+      "insee": "92004",
+      "population": 93941,
+      "dpe": {
+        "total": 28218,
+        "efg": 11205,
+        "fg": 4930,
+        "before1975": 19078,
+        "gas": 14620,
+        "electricity": 10828,
+        "heatNetwork": 2031,
+        "oil": 700,
+        "houses": 1116,
+        "housesGas": 788,
+        "housesOil": 47,
+        "housesElectricity": 259,
+        "housesEfg": 662
+      }
+    },
+    "colombes": {
+      "insee": "92025",
+      "population": 91053,
+      "dpe": {
+        "total": 15804,
+        "efg": 7493,
+        "fg": 3844,
+        "before1975": 11972,
+        "gas": 9648,
+        "electricity": 4128,
+        "heatNetwork": 1093,
+        "oil": 802,
+        "houses": 2680,
+        "housesGas": 1821,
+        "housesOil": 149,
+        "housesElectricity": 667,
+        "housesEfg": 1552
+      }
+    },
+    "rueil-malmaison": {
+      "insee": "92063",
+      "population": 82874,
+      "dpe": {
+        "total": 22065,
+        "efg": 5912,
+        "fg": 2103,
+        "before1975": 12080,
+        "gas": 9985,
+        "electricity": 7129,
+        "heatNetwork": 4322,
+        "oil": 568,
+        "houses": 2284,
+        "housesGas": 1187,
+        "housesOil": 195,
+        "housesElectricity": 858,
+        "housesEfg": 1015
+      }
+    },
+    "issy-les-moulineaux": {
+      "insee": "92040",
+      "population": 67669,
+      "dpe": {
+        "total": 25716,
+        "efg": 6348,
+        "fg": 2192,
+        "before1975": 13641,
+        "gas": 11386,
+        "electricity": 11489,
+        "heatNetwork": 2350,
+        "oil": 461,
+        "houses": 560,
+        "housesGas": 348,
+        "housesOil": 37,
+        "housesElectricity": 166,
+        "housesEfg": 291
+      }
+    },
+    "levallois-perret": {
+      "insee": "92044",
+      "population": 68092,
+      "dpe": {
+        "total": 22316,
+        "efg": 8544,
+        "fg": 3710,
+        "before1975": 14123,
+        "gas": 5488,
+        "electricity": 10097,
+        "heatNetwork": 6404,
+        "oil": 317,
+        "houses": 117,
+        "housesGas": 55,
+        "housesOil": 3,
+        "housesElectricity": 56,
+        "housesEfg": 56
+      }
+    },
+    "neuilly-sur-seine": {
+      "insee": "92051",
+      "population": 59538,
+      "dpe": {
+        "total": 18939,
+        "efg": 10973,
+        "fg": 4282,
+        "before1975": 16163,
+        "gas": 11862,
+        "electricity": 5741,
+        "heatNetwork": 164,
+        "oil": 1151,
+        "houses": 308,
+        "housesGas": 213,
+        "housesOil": 27,
+        "housesElectricity": 64,
+        "housesEfg": 139
+      }
+    },
+    "vincennes": {
+      "insee": "94080",
+      "population": 48193,
+      "dpe": {
+        "total": 15256,
+        "efg": 8165,
+        "fg": 3451,
+        "before1975": 12188,
+        "gas": 7744,
+        "electricity": 6769,
+        "heatNetwork": 286,
+        "oil": 447,
+        "houses": 374,
+        "housesGas": 228,
+        "housesOil": 12,
+        "housesElectricity": 132,
+        "housesEfg": 229
+      }
+    },
+    "saint-maur-des-fosses": {
+      "insee": "94068",
+      "population": 76572,
+      "dpe": {
+        "total": 17945,
+        "efg": 8200,
+        "fg": 3938,
+        "before1975": 14017,
+        "gas": 9475,
+        "electricity": 5898,
+        "heatNetwork": 683,
+        "oil": 1835,
+        "houses": 3138,
+        "housesGas": 1947,
+        "housesOil": 318,
+        "housesElectricity": 830,
+        "housesEfg": 1755
+      }
+    },
+    "noisy-le-grand": {
+      "insee": "93051",
+      "population": 72978,
+      "dpe": {
+        "total": 17951,
+        "efg": 2476,
+        "fg": 630,
+        "before1975": 3382,
+        "gas": 8231,
+        "electricity": 8174,
+        "heatNetwork": 1236,
+        "oil": 143,
+        "houses": 1446,
+        "housesGas": 715,
+        "housesOil": 115,
+        "housesElectricity": 594,
+        "housesEfg": 693
+      }
+    },
+    "lille": {
+      "insee": "59350",
+      "population": 238246,
+      "dpe": {
+        "total": 96376,
+        "efg": 24708,
+        "fg": 8211,
+        "before1975": 62361,
+        "gas": 40279,
+        "electricity": 48188,
+        "heatNetwork": 6932,
+        "oil": 578,
+        "houses": 10362,
+        "housesGas": 6814,
+        "housesOil": 177,
+        "housesElectricity": 3146,
+        "housesEfg": 3550
+      }
+    },
+    "roubaix": {
+      "insee": "59512",
+      "population": 98286,
+      "dpe": {
+        "total": 28069,
+        "efg": 6524,
+        "fg": 1891,
+        "before1975": 19687,
+        "gas": 13120,
+        "electricity": 8148,
+        "heatNetwork": 6475,
+        "oil": 120,
+        "houses": 7076,
+        "housesGas": 5025,
+        "housesOil": 73,
+        "housesElectricity": 1788,
+        "housesEfg": 2106
+      }
+    },
+    "tourcoing": {
+      "insee": "59599",
+      "population": 98772,
+      "dpe": {
+        "total": 23047,
+        "efg": 5883,
+        "fg": 1496,
+        "before1975": 15993,
+        "gas": 15978,
+        "electricity": 6176,
+        "heatNetwork": 120,
+        "oil": 191,
+        "houses": 8223,
+        "housesGas": 6422,
+        "housesOil": 89,
+        "housesElectricity": 1444,
+        "housesEfg": 2505
+      }
+    },
+    "dunkerque": {
+      "insee": "59183",
+      "population": 86263,
+      "dpe": {
+        "total": 23301,
+        "efg": 7235,
+        "fg": 1934,
+        "before1975": 16637,
+        "gas": 13852,
+        "electricity": 5348,
+        "heatNetwork": 3574,
+        "oil": 301,
+        "houses": 5480,
+        "housesGas": 3944,
+        "housesOil": 228,
+        "housesElectricity": 1083,
+        "housesEfg": 1978
+      }
+    },
+    "villeneuve-d-ascq": {
+      "insee": "59009",
+      "population": 62868,
+      "dpe": {
+        "total": 20508,
+        "efg": 3880,
+        "fg": 823,
+        "before1975": 8801,
+        "gas": 10385,
+        "electricity": 3313,
+        "heatNetwork": 6647,
+        "oil": 63,
+        "houses": 3637,
+        "housesGas": 2494,
+        "housesOil": 47,
+        "housesElectricity": 992,
+        "housesEfg": 1125
+      }
+    },
+    "calais": {
+      "insee": "62193",
+      "population": 67571,
+      "dpe": {
+        "total": 13913,
+        "efg": 4200,
+        "fg": 1212,
+        "before1975": 9465,
+        "gas": 6727,
+        "electricity": 4785,
+        "heatNetwork": 2001,
+        "oil": 144,
+        "houses": 4761,
+        "housesGas": 3205,
+        "housesOil": 109,
+        "housesElectricity": 1205,
+        "housesEfg": 1743
+      }
+    },
+    "arras": {
+      "insee": "62041",
+      "population": 42875,
+      "dpe": {
+        "total": 18570,
+        "efg": 6055,
+        "fg": 2237,
+        "before1975": 12229,
+        "gas": 8540,
+        "electricity": 5022,
+        "heatNetwork": 4793,
+        "oil": 149,
+        "houses": 3173,
+        "housesGas": 2452,
+        "housesOil": 99,
+        "housesElectricity": 523,
+        "housesEfg": 1418
+      }
+    },
+    "valenciennes": {
+      "insee": "59606",
+      "population": 43468,
+      "dpe": {
+        "total": 18917,
+        "efg": 4455,
+        "fg": 1582,
+        "before1975": 12166,
+        "gas": 10915,
+        "electricity": 7689,
+        "heatNetwork": 116,
+        "oil": 105,
+        "houses": 4619,
+        "housesGas": 3623,
+        "housesOil": 57,
+        "housesElectricity": 856,
+        "housesEfg": 1541
+      }
+    },
+    "douai": {
+      "insee": "59178",
+      "population": 40250,
+      "dpe": {
+        "total": 15966,
+        "efg": 3970,
+        "fg": 1426,
+        "before1975": 10693,
+        "gas": 10696,
+        "electricity": 4885,
+        "heatNetwork": 113,
+        "oil": 122,
+        "houses": 5339,
+        "housesGas": 4446,
+        "housesOil": 84,
+        "housesElectricity": 665,
+        "housesEfg": 1651
+      }
+    },
+    "lens": {
+      "insee": "62498",
+      "population": 32920,
+      "dpe": {
+        "total": 15053,
+        "efg": 4316,
+        "fg": 1575,
+        "before1975": 10224,
+        "gas": 9736,
+        "electricity": 3433,
+        "heatNetwork": 1675,
+        "oil": 129,
+        "houses": 7614,
+        "housesGas": 6656,
+        "housesOil": 94,
+        "housesElectricity": 786,
+        "housesEfg": 2543
+      }
+    },
+    "boulogne-sur-mer": {
+      "insee": "62160",
+      "population": 40539,
+      "dpe": {
+        "total": 15589,
+        "efg": 4683,
+        "fg": 1548,
+        "before1975": 10889,
+        "gas": 7640,
+        "electricity": 5412,
+        "heatNetwork": 2332,
+        "oil": 81,
+        "houses": 2417,
+        "housesGas": 1694,
+        "housesOil": 55,
+        "housesElectricity": 539,
+        "housesEfg": 814
+      }
+    },
+    "amiens": {
+      "insee": "80021",
+      "population": 136449,
+      "dpe": {
+        "total": 50547,
+        "efg": 10795,
+        "fg": 3525,
+        "before1975": 31417,
+        "gas": 21704,
+        "electricity": 16442,
+        "heatNetwork": 11323,
+        "oil": 685,
+        "houses": 9438,
+        "housesGas": 6648,
+        "housesOil": 295,
+        "housesElectricity": 2275,
+        "housesEfg": 3188
+      }
+    },
+    "bethune": {
+      "insee": "62119",
+      "population": 25224,
+      "dpe": {
+        "total": 9486,
+        "efg": 2144,
+        "fg": 704,
+        "before1975": 6127,
+        "gas": 3700,
+        "electricity": 3331,
+        "heatNetwork": 2257,
+        "oil": 103,
+        "houses": 2843,
+        "housesGas": 1885,
+        "housesOil": 87,
+        "housesElectricity": 772,
+        "housesEfg": 1016
+      }
+    },
+    "cambrai": {
+      "insee": "59122",
+      "population": 31134,
+      "dpe": {
+        "total": 10458,
+        "efg": 3824,
+        "fg": 1485,
+        "before1975": 8209,
+        "gas": 5430,
+        "electricity": 4126,
+        "heatNetwork": 609,
+        "oil": 172,
+        "houses": 3323,
+        "housesGas": 2347,
+        "housesOil": 108,
+        "housesElectricity": 758,
+        "housesEfg": 1673
+      }
+    },
+    "maubeuge": {
+      "insee": "59392",
+      "population": 28767,
+      "dpe": {
+        "total": 8150,
+        "efg": 2426,
+        "fg": 734,
+        "before1975": 5312,
+        "gas": 4613,
+        "electricity": 1949,
+        "heatNetwork": 1441,
+        "oil": 70,
+        "houses": 2755,
+        "housesGas": 2152,
+        "housesOil": 54,
+        "housesElectricity": 473,
+        "housesEfg": 1137
+      }
+    },
+    "beauvais": {
+      "insee": "60057",
+      "population": 55550,
+      "dpe": {
+        "total": 16260,
+        "efg": 3834,
+        "fg": 1268,
+        "before1975": 9512,
+        "gas": 9334,
+        "electricity": 5148,
+        "heatNetwork": 1403,
+        "oil": 195,
+        "houses": 3154,
+        "housesGas": 1851,
+        "housesOil": 160,
+        "housesElectricity": 1082,
+        "housesEfg": 1151
+      }
+    },
+    "compiegne": {
+      "insee": "60159",
+      "population": 40761,
+      "dpe": {
+        "total": 12737,
+        "efg": 3846,
+        "fg": 1120,
+        "before1975": 8381,
+        "gas": 5380,
+        "electricity": 3426,
+        "heatNetwork": 3723,
+        "oil": 141,
+        "houses": 1565,
+        "housesGas": 1098,
+        "housesOil": 97,
+        "housesElectricity": 339,
+        "housesEfg": 653
+      }
+    },
+    "creil": {
+      "insee": "60175",
+      "population": 36301,
+      "dpe": {
+        "total": 11008,
+        "efg": 2652,
+        "fg": 624,
+        "before1975": 6857,
+        "gas": 2611,
+        "electricity": 1743,
+        "heatNetwork": 6364,
+        "oil": 147,
+        "houses": 581,
+        "housesGas": 374,
+        "housesOil": 22,
+        "housesElectricity": 158,
+        "housesEfg": 234
+      }
+    },
+    "saint-quentin": {
+      "insee": "02691",
+      "population": 52813,
+      "dpe": {
+        "total": 17355,
+        "efg": 6625,
+        "fg": 1815,
+        "before1975": 12687,
+        "gas": 9052,
+        "electricity": 5523,
+        "heatNetwork": 2392,
+        "oil": 198,
+        "houses": 5059,
+        "housesGas": 3325,
+        "housesOil": 161,
+        "housesElectricity": 1464,
+        "housesEfg": 2382
+      }
+    },
+    "soissons": {
+      "insee": "02722",
+      "population": 28046,
+      "dpe": {
+        "total": 9334,
+        "efg": 2734,
+        "fg": 1080,
+        "before1975": 5763,
+        "gas": 3329,
+        "electricity": 2632,
+        "heatNetwork": 3208,
+        "oil": 136,
+        "houses": 1594,
+        "housesGas": 987,
+        "housesOil": 129,
+        "housesElectricity": 433,
+        "housesEfg": 760
+      }
+    },
+    "laon": {
+      "insee": "02408",
+      "population": 24220,
+      "dpe": {
+        "total": 8876,
+        "efg": 2569,
+        "fg": 791,
+        "before1975": 5928,
+        "gas": 5486,
+        "electricity": 2996,
+        "heatNetwork": 173,
+        "oil": 140,
+        "houses": 2338,
+        "housesGas": 1344,
+        "housesOil": 134,
+        "housesElectricity": 807,
+        "housesEfg": 855
+      }
+    },
+    "abbeville": {
+      "insee": "80001",
+      "population": 22395,
+      "dpe": {
+        "total": 5708,
+        "efg": 1556,
+        "fg": 580,
+        "before1975": 4185,
+        "gas": 2293,
+        "electricity": 2026,
+        "heatNetwork": 1177,
+        "oil": 126,
+        "houses": 1983,
+        "housesGas": 1176,
+        "housesOil": 95,
+        "housesElectricity": 633,
+        "housesEfg": 884
+      }
+    },
+    "hazebrouck": {
+      "insee": "59295",
+      "population": 21912,
+      "dpe": {
+        "total": 4371,
+        "efg": 1269,
+        "fg": 506,
+        "before1975": 3117,
+        "gas": 2403,
+        "electricity": 1542,
+        "heatNetwork": 142,
+        "oil": 126,
+        "houses": 2336,
+        "housesGas": 1471,
+        "housesOil": 87,
+        "housesElectricity": 627,
+        "housesEfg": 834
+      }
+    },
+    "cergy": {
+      "insee": "95127",
+      "population": 70906,
+      "dpe": {
+        "total": 22252,
+        "efg": 1602,
+        "fg": 312,
+        "before1975": 2672,
+        "gas": 4296,
+        "electricity": 5186,
+        "heatNetwork": 12670,
+        "oil": 43,
+        "houses": 1368,
+        "housesGas": 569,
+        "housesOil": 27,
+        "housesElectricity": 681,
+        "housesEfg": 361
+      }
+    },
+    "evry-courcouronnes": {
+      "insee": "91228",
+      "population": 66919,
+      "dpe": {
+        "total": 17186,
+        "efg": 2006,
+        "fg": 315,
+        "before1975": 4482,
+        "gas": 3878,
+        "electricity": 1474,
+        "heatNetwork": 11783,
+        "oil": 28,
+        "houses": 796,
+        "housesGas": 489,
+        "housesOil": 7,
+        "housesElectricity": 253,
+        "housesEfg": 232
+      }
+    },
+    "meaux": {
+      "insee": "77284",
+      "population": 56905,
+      "dpe": {
+        "total": 16564,
+        "efg": 3499,
+        "fg": 1043,
+        "before1975": 8556,
+        "gas": 2693,
+        "electricity": 4992,
+        "heatNetwork": 8762,
+        "oil": 70,
+        "houses": 1351,
+        "housesGas": 654,
+        "housesOil": 40,
+        "housesElectricity": 543,
+        "housesEfg": 488
+      }
+    },
+    "melun": {
+      "insee": "77288",
+      "population": 45995,
+      "dpe": {
+        "total": 10664,
+        "efg": 3425,
+        "fg": 1368,
+        "before1975": 6162,
+        "gas": 4431,
+        "electricity": 4602,
+        "heatNetwork": 1486,
+        "oil": 104,
+        "houses": 757,
+        "housesGas": 418,
+        "housesOil": 45,
+        "housesElectricity": 274,
+        "housesEfg": 396
+      }
+    },
+    "mantes-la-jolie": {
+      "insee": "78361",
+      "population": 43526,
+      "dpe": {
+        "total": 13762,
+        "efg": 4437,
+        "fg": 1931,
+        "before1975": 9668,
+        "gas": 3395,
+        "electricity": 3698,
+        "heatNetwork": 6461,
+        "oil": 195,
+        "houses": 953,
+        "housesGas": 523,
+        "housesOil": 81,
+        "housesElectricity": 339,
+        "housesEfg": 556
+      }
+    },
+    "pontoise": {
+      "insee": "95500",
+      "population": 31970,
+      "dpe": {
+        "total": 11061,
+        "efg": 2506,
+        "fg": 948,
+        "before1975": 7357,
+        "gas": 4526,
+        "electricity": 3078,
+        "heatNetwork": 3302,
+        "oil": 80,
+        "houses": 962,
+        "housesGas": 585,
+        "housesOil": 28,
+        "housesElectricity": 311,
+        "housesEfg": 507
+      }
+    }
+  }
+}
