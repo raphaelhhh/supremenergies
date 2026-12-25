@@ -1,6 +1,6 @@
 import { useParams, Navigate, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { CheckCircle2, MapPin, Phone, ArrowRight, Quote } from "lucide-react";
+import { CheckCircle2, MapPin, Phone, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -229,21 +229,8 @@ const ServiceCity = () => {
         </div>
       </section>
 
-      {/* Témoignage local */}
-      <section className="py-14 bg-white">
-        <div className="container-custom max-w-3xl">
-          <div className="bg-supreme-light p-8 md:p-10 rounded-xl border border-gray-100">
-            <Quote className="text-supreme-primary mb-4" size={36} />
-            <p className="text-lg italic text-gray-800 mb-4 leading-relaxed">
-              « {zone.testimonialQuote} »
-            </p>
-            <div className="font-semibold text-supreme-primary">— {zone.testimonialAuthor}</div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="py-14 bg-gray-50">
+      <section className="py-14 bg-white">
         <div className="container-custom max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
             FAQ {meta.name} à {zone.name}

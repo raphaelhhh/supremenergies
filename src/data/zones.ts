@@ -10,8 +10,6 @@ export interface ZoneData {
   housingContext: string;
   localAids: string[];
   faqs: { question: string; answer: string }[];
-  testimonialQuote: string;
-  testimonialAuthor: string;
   population: string;
   region?: ZoneRegion;
 }
@@ -42,8 +40,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Quelles aides spécifiques à Paris pour la rénovation énergétique ?", answer: "Outre MaPrimeRénov' nationale, la Ville de Paris propose le dispositif « Éco-rénovons Paris+ » pour les copropriétés, avec accompagnement et subventions complémentaires." },
       { question: "Combien coûte une rénovation énergétique à Paris ?", answer: "Comptez 15 000 à 40 000 € pour une rénovation globale d'appartement. Avec les aides cumulées, le reste à charge peut être divisé par 2 ou 3." },
     ],
-    testimonialQuote: "Remplacement de chaudière fioul par PAC air/eau dans notre immeuble du 11e. SupremEnergies a tout coordonné avec le syndic.",
-    testimonialAuthor: "Famille D., Paris 11e",
   },
   versailles: {
     slug: "versailles",
@@ -69,8 +65,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Combien de temps dure une installation de PAC ?", answer: "L'installation d'une pompe à chaleur prend généralement 2 à 3 jours, raccordement compris. Notre équipe intervient à Versailles et toutes les communes des Yvelines." },
       { question: "Peut-on cumuler MaPrimeRénov' et CEE ?", answer: "Oui, MaPrimeRénov' et les Certificats d'Économies d'Énergie (CEE) sont cumulables. Nous calculons le montant total des aides dans votre devis." },
     ],
-    testimonialQuote: "Isolation des combles + PAC air/eau sur notre pavillon. Économies de 1 600 €/an. Équipe sérieuse et ponctuelle.",
-    testimonialAuthor: "M. et Mme L., Versailles",
   },
   "boulogne-billancourt": {
     slug: "boulogne-billancourt",
@@ -96,8 +90,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Délai pour démarrer un chantier à Boulogne ?", answer: "Comptez 2 à 4 semaines après acceptation du devis pour une PAC ou une isolation, et 2 à 3 mois pour une rénovation globale (instruction MaPrimeRénov')." },
       { question: "Y a-t-il des aides spécifiques aux Hauts-de-Seine ?", answer: "Le Département 92 propose des aides ponctuelles pour les ménages modestes. Nous vérifions votre éligibilité dans le devis." },
     ],
-    testimonialQuote: "Pose de panneaux solaires sur notre toit-terrasse à Boulogne. Production conforme aux estimations.",
-    testimonialAuthor: "Sophie D., Boulogne-Billancourt",
   },
   "saint-denis": {
     slug: "saint-denis",
@@ -123,8 +115,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Quelles solutions pour un pavillon mal isolé ?", answer: "Nous recommandons un bouquet : isolation des combles + ITE des murs + remplacement du chauffage. Cela permet d'obtenir un saut de 2 classes énergétiques minimum." },
       { question: "Travaillez-vous avec des bailleurs sociaux ?", answer: "Oui, nous intervenons aussi pour les bailleurs et les copropriétés mixtes. Contactez-nous pour un audit collectif." },
     ],
-    testimonialQuote: "Rénovation globale de notre pavillon : isolation, PAC, ventilation. Étiquette passée de E à B. Chantier suivi de A à Z.",
-    testimonialAuthor: "Karim B., Saint-Denis",
   },
   nanterre: {
     slug: "nanterre",
@@ -150,8 +140,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Faut-il une autorisation pour des panneaux solaires ?", answer: "Oui, déclaration préalable de travaux en mairie. Nous nous occupons de toutes les démarches administratives, y compris le raccordement Enedis." },
       { question: "Combien de temps pour amortir une PAC ?", answer: "Avec les aides actuelles, le retour sur investissement d'une PAC air/eau est de 5 à 8 ans. Au-delà, ce sont des économies nettes." },
     ],
-    testimonialQuote: "Climatisation réversible installée dans 3 pièces. Très silencieuse. Excellent conseil sur le dimensionnement.",
-    testimonialAuthor: "Isabelle R., Nanterre",
   },
   montreuil: {
     slug: "montreuil",
@@ -177,8 +165,6 @@ export const zones: Record<string, ZoneData> = {
       { question: "Quelle puissance de PAC pour 120 m² ?", answer: "Pour 120 m² bien isolés, une PAC de 8 à 11 kW suffit. Notre étude thermique précise détermine la puissance optimale selon votre logement." },
       { question: "Délais de versement de MaPrimeRénov' ?", answer: "Le versement intervient 1 à 3 mois après la fin des travaux et le dépôt des factures. Nous vous accompagnons dans toutes les démarches." },
     ],
-    testimonialQuote: "ITE complète sur notre pavillon. Chantier de 3 semaines, façade neuve, thermique au top.",
-    testimonialAuthor: "Olivier T., Montreuil",
   },
 };
 
@@ -278,8 +264,6 @@ for (const z of liteZones) {
       { question: `Combien coûte une isolation des combles à ${z.name} ?`, answer: `Comptez 20 à 60 €/m² selon la technique. Avec MaPrimeRénov' + CEE, le reste à charge peut tomber à moins de 10 €/m² pour les ménages modestes.` },
       { question: `Toutes les démarches d'aides sont-elles incluses ?`, answer: `Oui, nous nous occupons du montage de votre dossier MaPrimeRénov', des CEE${isHdF ? " et des aides régionales Hauts-de-France" : ""} et de toutes les démarches administratives.` },
     ],
-    testimonialQuote: `Pose d'une pompe à chaleur dans notre maison à ${z.name}. Conseil clair, chantier propre, économies tout de suite visibles.`,
-    testimonialAuthor: `Client SupremEnergies, ${z.name}`,
   };
 }
 

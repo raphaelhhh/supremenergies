@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useParams, Navigate, Link } from "react-router-dom";
-import { MapPin, CheckCircle2, ArrowRight, Phone, Quote } from "lucide-react";
+import { MapPin, CheckCircle2, ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -173,26 +173,8 @@ const ZoneLocale = () => {
         </div>
       </section>
 
-      {/* Témoignage local */}
-      <section className="py-16 bg-gray-50">
-        <div className="container-custom max-w-3xl">
-          <div className="bg-white p-8 md:p-10 rounded-xl shadow-sm border border-gray-100">
-            <Quote className="text-supreme-primary mb-4" size={36} />
-            <p className="text-lg md:text-xl italic text-gray-800 mb-6 leading-relaxed">
-              « {zone.testimonialQuote} »
-            </p>
-            <div className="font-semibold text-supreme-primary">— {zone.testimonialAuthor}</div>
-            <div className="mt-6">
-              <Link to="/temoignages" className="text-supreme-accent font-medium flex items-center gap-1">
-                Voir tous les témoignages <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-gray-50">
         <div className="container-custom max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
             Questions fréquentes à {zone.name}
