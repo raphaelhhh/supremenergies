@@ -78,12 +78,13 @@ const BLOG_CATEGORY_SLUGS = [
 // éditoriale de la page. Mettre `today` partout dégrade la confiance de Google.
 // Quand tu modifies réellement le contenu d'une page, mets sa date à jour ici.
 const STATIC_PAGES_LAST_REVIEW = "2026-06-08"; // dernière revue SEO globale
+const HOME_LAST_REVIEW = "2026-12-25"; // accueil : textes, marques et mise en page revus
 const ZONES_LAST_REVIEW = "2026-06-08";
 const SERVICE_CITY_LAST_REVIEW = "2026-06-08";
 const LEGAL_LAST_REVIEW = "2026-01-10";
 
 const STATIC_URLS = [
-  { loc: "/", lastmod: STATIC_PAGES_LAST_REVIEW, changefreq: "weekly", priority: "1.0" },
+  { loc: "/", lastmod: HOME_LAST_REVIEW, changefreq: "weekly", priority: "1.0" },
   { loc: "/about", lastmod: STATIC_PAGES_LAST_REVIEW, changefreq: "monthly", priority: "0.8" },
   { loc: "/services", lastmod: STATIC_PAGES_LAST_REVIEW, changefreq: "monthly", priority: "0.9" },
   { loc: "/services/isolation-thermique", lastmod: STATIC_PAGES_LAST_REVIEW, changefreq: "monthly", priority: "0.9" },

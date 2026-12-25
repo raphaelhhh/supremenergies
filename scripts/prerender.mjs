@@ -23,14 +23,51 @@ const blogConsolidation = JSON.parse(readFileSync(resolve(__dirname, "../src/dat
  * Routes à pré-rendre. Chaque entrée définit le contenu SEO injecté côté serveur
  * (Googlebot voit ce HTML statique avant que le JS hydrate la SPA).
  */
-const ZONES = [
-  { slug: "paris", name: "Paris", code: "75" },
-  { slug: "versailles", name: "Versailles", code: "78" },
-  { slug: "boulogne-billancourt", name: "Boulogne-Billancourt", code: "92" },
-  { slug: "saint-denis", name: "Saint-Denis", code: "93" },
-  { slug: "nanterre", name: "Nanterre", code: "92" },
-  { slug: "montreuil", name: "Montreuil", code: "93" },
+// Villes de secours : utilisées seulement si les données du site ne se chargent pas.
+const FALLBACK_ZONES = [
+  { slug: "paris", name: "Paris", postalCode: "75000" },
+  { slug: "versailles", name: "Versailles", postalCode: "78000" },
+  { slug: "boulogne-billancourt", name: "Boulogne-Billancourt", postalCode: "92100" },
+  { slug: "saint-denis", name: "Saint-Denis", postalCode: "93200" },
+  { slug: "nanterre", name: "Nanterre", postalCode: "92000" },
+  { slug: "montreuil", name: "Montreuil", postalCode: "93100" },
 ];
+
+// Lit les mêmes données que les pages React (villes, services, catégories du blog),
+// pour que chaque URL du sitemap ait son propre title/description/canonical.
+async function loadSiteData() {
+  try {
+    const { build } = await import("esbuild");
+    const result = await build({
+      stdin: {
+        contents: [
+          'export { zones } from "./src/data/zones.ts";',
+          'export { serviceCatalog } from "./src/data/services.ts";',
+          'export { BLOG_CATEGORIES } from "./src/lib/blog-categories.ts";',
+        ].join("\n"),
+        resolveDir: resolve(__dirname, ".."),
+        loader: "ts",
+      },
+      bundle: true,
+      write: false,
+      format: "esm",
+      platform: "node",
+      logLevel: "silent",
+    });
+    const code = result.outputFiles[0].text;
+    const data = await import(`data:text/javascript;base64,${Buffer.from(code, "utf8").toString("base64")}`);
+    return {
+      zones: Object.values(data.zones),
+      services: Object.values(data.serviceCatalog),
+      categories: data.BLOG_CATEGORIES,
+    };
+  } catch (error) {
+    console.warn(`[prerender] données du site non chargées (${error.message}) : villes principales seulement`);
+    return { zones: FALLBACK_ZONES, services: [], categories: [] };
+  }
+}
+
+const siteData = await loadSiteData();
 
 const routes = [
   {
@@ -162,12 +199,68 @@ const routes = [
     h1: "Conditions générales d'utilisation",
     intro: "Conditions encadrant l'utilisation de notre site et de nos services.",
   },
-  ...ZONES.map((z) => ({
+  {
+    path: "/region/hauts-de-france",
+    title: "Rénovation énergétique Hauts-de-France | Aides 2026",
+    description:
+      "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' + aides régionales.",
+    h1: "Rénovation énergétique en Hauts-de-France",
+    intro:
+      "SupremEnergies intervient dans le Nord, le Pas-de-Calais, la Somme, l'Aisne et l'Oise : pompe à chaleur, isolation thermique, panneaux solaires et rénovation globale.",
+  },
+  {
+    path: "/aides-renovation-2026",
+    title: "Aides Rénovation Énergétique 2026 | MaPrimeRénov' & CEE",
+    description:
+      "Toutes les aides rénovation énergétique 2026 : MaPrimeRénov' jusqu'à 11 000 €, CEE, Éco-PTZ 50 000 €, TVA 5,5 %. Barème ANAH, cumul, simulateur gratuit.",
+    h1: "Aides rénovation énergétique 2026 : le guide complet",
+    intro:
+      "MaPrimeRénov', CEE, éco-PTZ et TVA réduite : le point sur les aides à la rénovation énergétique en 2026, leurs conditions et leur cumul. Les aides sont étudiées sous conditions, sans garantie d'attribution.",
+  },
+  {
+    path: "/pompe-a-chaleur-2026",
+    title: "Pompe à chaleur 2026 : prix, aides & installation",
+    description:
+      "Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air, installation en 48h. Devis gratuit.",
+    h1: "Pompe à chaleur 2026 : prix, aides et installation",
+    intro:
+      "Prix, aides, performances et étapes d'installation d'une pompe à chaleur air/eau ou air/air en 2026. Le prix dépend du logement, du type de PAC et des travaux nécessaires.",
+  },
+  {
+    path: "/plan-du-site",
+    title: "Plan du site — SupremEnergies",
+    description:
+      "Plan complet du site SupremEnergies : services, zones d'intervention, guides et articles sur la rénovation énergétique.",
+    h1: "Plan du site",
+    intro: "Toutes les pages de SupremEnergies, classées par thème.",
+  },
+  // Mêmes titres et descriptions que src/pages/ZoneLocale.tsx
+  ...siteData.zones.map((z) => ({
     path: `/zones/${z.slug}`,
-    title: `Rénovation Énergétique ${z.name} (${z.code}) | SupremEnergies`,
-    description: `Expert en rénovation énergétique à ${z.name} : pompe à chaleur, isolation, panneaux solaires. Devis gratuit, aides MaPrimeRénov' 2026.`,
+    title: `Rénovation énergétique à ${z.name} (${z.postalCode})`,
+    description: `Rénovation énergétique à ${z.name} (${z.postalCode}) : pompe à chaleur, isolation, solaire. Devis gratuit, aides MaPrimeRénov' 2026.`,
     h1: `Rénovation énergétique à ${z.name}`,
-    intro: `SupremEnergies intervient à ${z.name} (${z.code}) pour tous vos travaux de rénovation énergétique : pompe à chaleur, isolation thermique, panneaux solaires, rénovation globale. Devis gratuit en 48h.`,
+    intro:
+      z.intro ??
+      `SupremEnergies intervient à ${z.name} pour vos travaux de rénovation énergétique : pompe à chaleur, isolation thermique, panneaux solaires, rénovation globale.`,
+  })),
+  // Mêmes titres et descriptions que src/pages/ServiceCity.tsx
+  ...siteData.services.flatMap((service) =>
+    siteData.zones.map((z) => ({
+      path: `/services/${service.slug}/${z.slug}`,
+      title: `${service.name} à ${z.name} (${z.postalCode})`,
+      description: `${service.name} à ${z.name} (${z.postalCode}) : devis gratuit 48h, jusqu'à 11 000€ d'aides MaPrimeRénov' 2026. Experts en ${z.region === "hauts-de-france" ? "Hauts-de-France" : "Île-de-France"}.`,
+      h1: `${service.name} à ${z.name}`,
+      intro: service.intro,
+    })),
+  ),
+  // Mêmes titres et descriptions que src/pages/BlogCategory.tsx
+  ...siteData.categories.map((category) => ({
+    path: `/blog/categorie/${category.slug}`,
+    title: `${category.metaTitle} | SupremEnergies`,
+    description: category.description,
+    h1: category.name,
+    intro: category.description,
   })),
 ];
 
@@ -294,5 +387,43 @@ async function prerenderGuides() {
   }
 }
 
+// Les autres articles publiés : title/description/canonical propres à chaque article
+// (sans cela, ils sont servis avec le <head> de la page d'accueil).
+async function prerenderBlogPosts() {
+  const apiUrl = "https://epeomgifqjbgzyurcnaz.supabase.co";
+  const anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVwZW9tZ2lmcWpiZ3p5dXJjbmF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5OTUyOTEsImV4cCI6MjA5MTU3MTI5MX0.7WTHMDXIKtK007D_g_z3iHRWGe-K3_RRmDkCIXJWgGQ";
+  const params = new URLSearchParams({
+    select: "slug,title,meta_description,excerpt,published_at,updated_at",
+    published: "eq.true",
+  });
+  const response = await fetch(`${apiUrl}/rest/v1/blog_posts?${params}`, {
+    headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw new Error(`Blog fetch failed: ${response.status}`);
+  const posts = await response.json();
+  for (const post of posts) {
+    const path = `/blog/${post.slug}`;
+    if (!post.slug || !post.title) continue;
+    if (blogConsolidation.guideSlugs.includes(post.slug)) continue; // rendus en entier plus bas
+    if (Object.hasOwn(blogConsolidation.redirects, path)) continue; // redirigés plus bas
+    const canonical = `${SITE_URL}${path}`;
+    const description = post.meta_description || post.excerpt || post.title;
+    let html = buildHtml({ path, title: `${post.title} | SupremEnergies`, description, h1: post.title, intro: post.excerpt || description });
+    html = html.replace('property="og:type" content="website"', 'property="og:type" content="article"');
+    const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description, datePublished: post.published_at, dateModified: post.updated_at, mainEntityOfPage: canonical, author: { "@type": "Organization", name: "SupremEnergies" } };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script></head>`);
+    const outDir = resolve(distDir, `.${path}`);
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(resolve(outDir, "index.html"), html);
+    written++;
+  }
+}
+
+try {
+  await prerenderBlogPosts();
+} catch (error) {
+  console.warn(`[prerender] articles du blog non pré-rendus : ${error.message}`);
+}
 await prerenderGuides();
 console.log(`[prerender] wrote ${written} pre-rendered HTML files`);
