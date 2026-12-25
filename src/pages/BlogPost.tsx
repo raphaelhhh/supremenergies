@@ -17,6 +17,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import HeatPumpQuoteCTA from "@/components/HeatPumpQuoteCTA";
 import { isHeatPumpGuide } from "@/lib/heat-pump-journey";
 import DOMPurify from "dompurify";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 interface Heading {
   id: string;
@@ -135,23 +136,22 @@ const BlogPost = () => {
         .select("id, title, slug, excerpt, author, image_src, published_at")
         .eq("published", true)
         .neq("slug", id as string)
-        .order("published_at", { ascending: false })
-        .limit(3);
+        .order("published_at", { ascending: false });
       const query = category ? baseQuery.eq("category", category.slug) : baseQuery;
-      const { data, error } = await query;
+      const { data: allRelated, error } = await query;
       if (error) throw error;
+      const data = withoutMergedPosts(allRelated).slice(0, 3);
       // Fallback si moins de 3 articles dans la catégorie
-      if (category && (!data || data.length < 3)) {
+      if (category && data.length < 3) {
         const { data: fallback } = await supabase
           .from("blog_posts")
           .select("id, title, slug, excerpt, author, image_src, published_at")
           .eq("published", true)
           .neq("slug", id as string)
-          .order("published_at", { ascending: false })
-          .limit(3);
-        return fallback ?? [];
+          .order("published_at", { ascending: false });
+        return withoutMergedPosts(fallback).slice(0, 3);
       }
-      return data ?? [];
+      return data;
     },
   });
 

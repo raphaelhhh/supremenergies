@@ -7,6 +7,7 @@ import InternalLinksHub from "@/components/InternalLinksHub";
 import CTA from "@/components/CTA";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_CATEGORIES, getCategory } from "@/lib/blog-categories";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 const BlogCategoryPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -23,7 +24,7 @@ const BlogCategoryPage = () => {
         .eq("category", slug)
         .order("published_at", { ascending: false });
       if (error) throw error;
-      return data;
+      return withoutMergedPosts(data);
     },
   });
 

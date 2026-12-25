@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 type Cluster = {
   id: "pac" | "isolation" | "solaire" | "aides";
@@ -58,10 +59,9 @@ const BlogClusterNav = ({ currentTitle, currentSlug }: Props) => {
         .select("title, slug")
         .eq("published", true)
         .neq("slug", currentSlug)
-        .order("published_at", { ascending: false })
-        .limit(40);
+        .order("published_at", { ascending: false });
       if (error) throw error;
-      return (data ?? []).filter((p) =>
+      return withoutMergedPosts(data).slice(0, 40).filter((p) =>
         cluster.keywords.some((k) => p.title.toLowerCase().includes(k)),
       ).slice(0, 4);
     },

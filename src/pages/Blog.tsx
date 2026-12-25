@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_CATEGORIES } from "@/lib/blog-categories";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 const Blog = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -26,7 +27,7 @@ const Blog = () => {
         .eq("published", true)
         .order("published_at", { ascending: false });
       if (error) throw error;
-      return data;
+      return withoutMergedPosts(data);
     },
   });
 

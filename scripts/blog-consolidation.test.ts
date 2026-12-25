@@ -18,10 +18,21 @@ describe("Blog guide consolidation", () => {
         .toBe("/blog/cumul-maprimerenov-cee-2026-le-guide-complet-des-aides");
     });
   }
-  test("keeps the destination among the three retained guides", () => {
+  test("never redirects to an address that is itself redirected", () => {
     for (const target of Object.values(consolidation.redirects)) {
-      expect(consolidation.guideSlugs).toContain(target.replace("/blog/", ""));
       expect(Object.keys(consolidation.redirects)).not.toContain(target);
+    }
+  });
+  test("never redirects one of the retained guides", () => {
+    for (const slug of consolidation.guideSlugs) {
+      expect(Object.keys(consolidation.redirects)).not.toContain(`/blog/${slug}`);
+    }
+  });
+  test("merges the repeated solar profitability articles into a single one", () => {
+    const redirects = consolidation.redirects as Record<string, string>;
+    for (const suffix of ["-1", "-2", "-vraiment"]) {
+      expect(redirects[`/blog/rentabilite-panneaux-solaires-2026-combien-ca-rapporte${suffix}`])
+        .toBe("/blog/rentabilite-panneaux-solaires-2026-combien-ca-rapporte");
     }
   });
 });

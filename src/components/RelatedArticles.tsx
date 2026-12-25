@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Calendar, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 interface RelatedArticlesProps {
   /** Mots-clés à matcher dans le titre / extrait pour filtrer les articles pertinents */
@@ -27,13 +28,13 @@ const RelatedArticles = ({
         .from("blog_posts")
         .select("id, title, slug, excerpt, image_src, published_at")
         .eq("published", true)
-        .order("published_at", { ascending: false })
-        .limit(20);
+        .order("published_at", { ascending: false });
 
       if (excludeSlug) query = query.neq("slug", excludeSlug);
 
-      const { data, error } = await query;
+      const { data: allPosts, error } = await query;
       if (error) throw error;
+      const data = withoutMergedPosts(allPosts).slice(0, 20);
 
       // Filtrage par mots-clés côté client (matching titre/extrait insensible à la casse)
       const filtered = keywords.length

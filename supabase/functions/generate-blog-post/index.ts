@@ -285,10 +285,16 @@ serve(async (req) => {
 
     // Pick a topic whose target_keyword has not been used yet
     const availableTopics = TOPICS.filter((t) => !usedKeywords.has(t.target_keyword.toLowerCase()));
-    const topic =
-      availableTopics.length > 0
-        ? availableTopics[Math.floor(Math.random() * availableTopics.length)]
-        : TOPICS[Math.floor(Math.random() * TOPICS.length)];
+    // Tous les sujets ont déjà un article : on ne réécrit pas un sujet existant
+    // (cela créait des articles en double). Pour publier à nouveau, ajouter un sujet à TOPICS.
+    if (availableTopics.length === 0) {
+      console.log("All topics already covered: no article generated");
+      return new Response(
+        JSON.stringify({ success: true, skipped: true, reason: "all topics already covered" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 200 },
+      );
+    }
+    const topic = availableTopics[Math.floor(Math.random() * availableTopics.length)];
 
     // Step 1: Web research grounded on the target keyword (not just the theme)
     console.log(`Researching topic: ${topic.theme} (kw=${topic.target_keyword})`);

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { zones, zoneSlugs } from "@/data/zones";
 import { serviceCatalog, serviceSlugs } from "@/data/services";
 import Breadcrumb from "@/components/Breadcrumb";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 interface PostLite { slug: string; title: string }
 
@@ -18,7 +19,7 @@ const PlanDuSite = () => {
         .select("slug,title")
         .eq("published", true)
         .order("published_at", { ascending: false });
-      setPosts((data as PostLite[]) || []);
+      setPosts(withoutMergedPosts(data as PostLite[] | null));
     })();
   }, []);
 

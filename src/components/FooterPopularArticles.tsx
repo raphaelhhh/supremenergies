@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { withoutMergedPosts } from "@/lib/blog-consolidation";
 
 const FooterPopularArticles = () => {
   const { data: posts = [] } = useQuery({
@@ -11,10 +12,9 @@ const FooterPopularArticles = () => {
         .from("blog_posts")
         .select("id, title, slug")
         .eq("published", true)
-        .order("published_at", { ascending: false })
-        .limit(5);
+        .order("published_at", { ascending: false });
       if (error) throw error;
-      return data;
+      return withoutMergedPosts(data).slice(0, 5);
     },
   });
 
