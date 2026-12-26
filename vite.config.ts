@@ -32,6 +32,15 @@ function seoPlugin() {
       if (result.status !== 0) {
         console.warn("[prerender] generation failed (non-blocking)");
       }
+      // Hébergement hors Lovable : mise en forme pour un serveur de fichiers statiques.
+      if (process.env.STATIC_HOST === "1") {
+        const hosted = spawnSync(
+          "node",
+          [path.resolve(__dirname, "scripts/static-host.mjs")],
+          { stdio: "inherit" },
+        );
+        if (hosted.status !== 0) throw new Error("[static-host] failed");
+      }
     },
   };
 }

@@ -1,6 +1,7 @@
 import HeatPumpBackdrop from "@/components/HeatPumpBackdrop";
-import videoAsset from "@/assets/pompe-chaleur-boucle.mp4.asset.json";
-import posterAsset from "@/assets/pompe-chaleur-poster.jpg.asset.json";
+// Fichiers dans le dépôt : le site ne dépend pas du stockage de l'hébergeur.
+import heatPumpVideo from "@/assets/pompe-chaleur-boucle.mp4";
+import heatPumpPoster from "@/assets/pompe-chaleur-poster.jpg";
 import { Helmet } from "react-helmet-async";
 import { ArrowRight, Check, CheckCircle2, Home, MapPin, Phone, Thermometer, Users, Wind } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -79,7 +80,7 @@ const PompeAChaleur = () => {
           </div>
         </div>
       </div>
-      <HeatPumpBackdrop src={videoAsset.url} poster={posterAsset.url} />
+      <HeatPumpBackdrop src={heatPumpVideo} poster={heatPumpPoster} />
     </section>
 
     <section className="section-padding bg-background">
