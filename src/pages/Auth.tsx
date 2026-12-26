@@ -30,7 +30,7 @@ export default function Auth() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const redirectAfterAuth = () => navigate(next ?? "/admin/leads", { replace: true });
+    const redirectAfterAuth = () => navigate(next ?? "/admin", { replace: true });
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       if (session) redirectAfterAuth();
     });

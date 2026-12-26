@@ -68,7 +68,7 @@ const RegionHautsDeFrance = lazyPage(() => import("./pages/RegionHautsDeFrance")
 const AidesRenovation2026 = lazyPage(() => import("./pages/AidesRenovation2026"));
 const PompeAChaleur2026 = lazyPage(() => import("./pages/PompeAChaleur2026"));
 const Auth = lazyPage(() => import("./pages/Auth"));
-const AdminLeads = lazyPage(() => import("./pages/AdminLeads"));
+const AdminDashboard = lazyPage(() => import("./pages/AdminDashboard"));
 const OAuthConsent = lazyPage(() => import("./pages/OAuthConsent"));
 const PlanDuSite = lazyPage(() => import("./pages/PlanDuSite"));
 const queryClient = new QueryClient();
@@ -130,7 +130,8 @@ const App = () => {
                 <Route path="/plan-du-site" element={<PlanDuSite />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
-                <Route path="/admin/leads" element={<AdminLeads />} />
+                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin/leads" element={<AdminDashboard />} />
 
                 <Route path="*" element={<NotFound />} />
 
