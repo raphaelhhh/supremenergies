@@ -127,10 +127,10 @@ const IsolationThermique = () => {
               <h3 className="text-xl font-semibold mb-4">Aides financières disponibles</h3>
               <ul className="space-y-2 mb-8">
                 {[
-                  "MaPrimeRénov' : jusqu'à 75 €/m² pour l'ITE selon vos revenus",
-                  "CEE (Certificats d'Économies d'Énergie) : primes complémentaires",
+                  "MaPrimeRénov' : dans le cadre d'une rénovation d'ampleur",
+                  "Primes CEE (Certificats d'Économies d'Énergie), sous conditions",
                   "Éco-PTZ : emprunt à taux zéro jusqu'à 50 000 €",
-                  "TVA à 5,5% au lieu de 20%"
+                  "TVA réduite à 5,5 %"
                 ].map((aide, i) => (
                   <li key={i} className="flex items-start">
                     <CheckCircle2 className="h-5 w-5 text-supreme-secondary mr-2 flex-shrink-0 mt-0.5" />

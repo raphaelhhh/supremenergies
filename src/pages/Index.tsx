@@ -531,14 +531,14 @@ const Index = () => {
 
       <InternalLinksHub
         title="Explorez nos solutions de rénovation énergétique"
-        subtitle="Services, simulateur d'aides 2026, guides experts et avis clients vérifiés : tout pour réussir vos travaux d'économies d'énergie."
+        subtitle="Services, simulateur d'aides 2027, guides experts et avis clients vérifiés : tout pour réussir vos travaux d'économies d'énergie."
         links={[
           { to: "/services/pompe-a-chaleur", label: "Pompe à chaleur air/eau et air/air", desc: "Remplacement chaudière fioul ou gaz" },
           { to: "/services/isolation-thermique", label: "Isolation des combles, murs et planchers", desc: "Solutions d'isolation adaptées à votre logement" },
           { to: "/services/panneaux-solaires", label: "Panneaux photovoltaïques en autoconsommation", desc: "Solaire résidentiel 3 à 9 kWc, prime EDF OA" },
           { to: "/services/renovation-globale", label: "Rénovation énergétique globale", desc: "Coordonner isolation et chauffage selon vos besoins" },
-          { to: "/aides-renovation-2026", label: "Aides rénovation énergétique 2026", desc: "MaPrimeRénov', CEE et financements sous conditions" },
-          { to: "/simulateur-aides", label: "Calculer mes aides à la rénovation 2026", desc: "Simulateur MaPrimeRénov', CEE et Éco-PTZ" },
+          { to: "/aides-renovation-2026", label: "Aides rénovation énergétique 2027", desc: "Primes CEE, MaPrimeRénov' et financements sous conditions" },
+          { to: "/simulateur-aides", label: "Voir mes aides à la rénovation 2027", desc: "Simulateur primes CEE, MaPrimeRénov' et éco-PTZ" },
           { to: "/temoignages", label: "Avis clients sur nos chantiers de rénovation", desc: "Témoignages vérifiés de particuliers" },
         ]}
       />

@@ -69,8 +69,8 @@ const SimulateurAides = () => {
   );
 
   const result = useMemo(
-    () => calculateAides(profile, selectedGestes, housingAge, ownerStatus, currentHeating),
-    [profile, selectedGestes, housingAge, ownerStatus, currentHeating]
+    () => calculateAides(profile, selectedGestes, housingAge, ownerStatus, currentHeating, housingType),
+    [profile, selectedGestes, housingAge, ownerStatus, currentHeating, housingType]
   );
 
   const toggleGeste = (id: string) => {
@@ -118,7 +118,7 @@ const SimulateurAides = () => {
           consent: true,
           marketing_consent: marketing,
           website,
-          message: `Aide estimée: ${result.total} € | Travaux: ${selectedGestes.map((g) => g.id).join(", ")}`,
+          message: `Profil: ${profile} | Travaux: ${selectedGestes.map((g) => g.id).join(", ")}`,
           metadata: {
             ...simulationAnswers,
             ...journeyMetadata(search, "simulation"),
@@ -147,8 +147,8 @@ const SimulateurAides = () => {
   const profInfo = PROFILE_INFO[profile];
   const totalSteps = 5;
 
-  const title = "Simulateur aides MaPrimeRénov' et CEE 2026 | SupremEnergies";
-  const description = "Estimation gratuite et indicative de vos aides MaPrimeRénov' et CEE 2026 : profil de revenus, travaux éligibles, montant par geste. Résultat en 2 minutes.";
+  const title = "Simulateur d'aides 2027 : primes CEE et MaPrimeRénov' | SupremEnergies";
+  const description = "Voyez en 2 minutes les aides possibles pour vos travaux en 2027 : primes CEE, Coup de pouce chauffage, MaPrimeRénov' rénovation d'ampleur, éco-PTZ. Gratuit et indicatif.";
 
   return (
     <div>
@@ -168,16 +168,16 @@ const SimulateurAides = () => {
           <div className="flex items-center gap-3 mt-8 mb-4">
             <Calculator size={28} />
             <span className="text-xs md:text-sm uppercase tracking-wide text-white/90 font-medium">
-              Simulateur SupremEnergies — estimation des aides 2026
+              Simulateur SupremEnergies — vos aides en 2027
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 text-white drop-shadow-sm leading-tight">
-            Estimez vos aides MaPrimeRénov' &amp; CEE 2026
+            Vos aides à la rénovation en 2027
           </h1>
           <p className="text-base md:text-lg text-white/95 max-w-2xl">
-            En 5 étapes, obtenez une <strong>estimation indicative</strong> de MaPrimeRénov' et des primes CEE selon votre logement,
-            vos revenus (profil bleu, jaune, violet ou rose) et les travaux envisagés. Calcul basé sur les barèmes ANAH 2026 ;
-            le montant définitif dépend de l'instruction de votre dossier par l'ANAH.
+            En 5 étapes, voyez <strong>quelles aides s'appliquent</strong> à votre projet selon votre logement, vos revenus
+            (profil bleu, jaune, violet ou rose) et les travaux envisagés. Depuis le 11 décembre 2026, MaPrimeRénov' ne finance
+            plus un équipement installé seul : l'aide passe par les primes CEE, ou par MaPrimeRénov' rénovation d'ampleur.
           </p>
         </div>
       </section>
@@ -244,7 +244,7 @@ const SimulateurAides = () => {
                     </RadioGroup>
                     <p className="text-xs text-gray-600 mt-2 flex items-start gap-1">
                       <Info size={12} className="mt-0.5 flex-shrink-0" />
-                      MaPrimeRénov' impose un logement de plus de 15 ans (sauf sortie de chauffage fioul/charbon).
+                      MaPrimeRénov' rénovation d'ampleur demande un logement d'au moins 15 ans ; les primes CEE, un logement de plus de 2 ans.
                     </p>
                   </div>
                 </div>
@@ -256,8 +256,8 @@ const SimulateurAides = () => {
               <>
                 <h2 className="text-xl font-bold mb-2">Votre foyer et vos revenus</h2>
                 <p className="text-sm text-gray-600 mb-6">
-                  Votre profil ANAH (bleu, jaune, violet, rose) est calculé automatiquement à partir de votre
-                  revenu fiscal de référence (avis d'imposition 2025) et de la composition du foyer.
+                  Votre profil de revenus (bleu, jaune, violet, rose) est calculé automatiquement à partir de votre
+                  revenu fiscal de référence (dernier avis d'imposition) et de la composition du foyer.
                 </p>
                 <div className="space-y-5">
                   <div className="grid grid-cols-2 gap-4">
@@ -279,14 +279,14 @@ const SimulateurAides = () => {
                     </div>
                   </div>
                   <p className="text-xs text-gray-600 -mt-2">
-                    Région détectée : <span className="font-medium">{region === "idf" ? "Île-de-France" : "Hors Île-de-France"}</span> (déduite du code postal — les plafonds ANAH diffèrent).
+                    Région détectée : <span className="font-medium">{region === "idf" ? "Île-de-France" : "Hors Île-de-France"}</span> (déduite du code postal — les plafonds de ressources diffèrent).
                   </p>
                   <div>
                     <Label htmlFor="rfr">Revenu fiscal de référence (€/an)</Label>
                     <Input id="rfr" type="number" min={0} step={1000} value={rfr}
                       onChange={(e) => setRfr(parseInt(e.target.value) || 0)} className="mt-2" placeholder="35 000" />
                     <p className="text-xs text-gray-600 mt-1">
-                      Indiqué sur votre avis d'imposition 2025 (revenus 2024). Cumul du foyer.
+                      Indiqué sur votre dernier avis d'imposition. Cumul du foyer.
                     </p>
                   </div>
                   {/* Profil détecté en temps réel */}
@@ -308,12 +308,12 @@ const SimulateurAides = () => {
               <>
                 <h2 className="text-xl font-bold mb-2">Votre chauffage actuel</h2>
                 <p className="text-sm text-gray-600 mb-6">
-                  Le remplacement d'un chauffage fossile (fioul, gaz) ouvre droit à des bonus CEE majorés.
+                  Remplacer une chaudière au fioul ou au gaz par une pompe à chaleur ouvre droit à la prime CEE « Coup de pouce chauffage ».
                 </p>
                 <RadioGroup value={currentHeating} onValueChange={setCurrentHeating} className="space-y-2">
                   {[
-                    { v: "fioul", l: "🛢️ Fioul", bonus: "Bonus sortie fioul" },
-                    { v: "gaz", l: "🔵 Gaz", bonus: "" },
+                    { v: "fioul", l: "🛢️ Fioul", bonus: "Coup de pouce chauffage" },
+                    { v: "gaz", l: "🔵 Gaz", bonus: "Coup de pouce chauffage" },
                     { v: "electrique", l: "⚡ Électrique (convecteurs)", bonus: "" },
                     { v: "bois", l: "🪵 Bois / granulés", bonus: "" },
                     { v: "pac", l: "♻️ Pompe à chaleur", bonus: "" },
@@ -334,7 +334,7 @@ const SimulateurAides = () => {
               <>
                 <h2 className="text-xl font-bold mb-2">Travaux envisagés</h2>
                 <p className="text-sm text-gray-600 mb-6">
-                  Sélectionnez tous les travaux concernés. Indiquez la surface ou le nombre quand demandé pour un calcul précis.
+                  Sélectionnez tous les travaux concernés. Indiquez la surface ou le nombre quand demandé : cela prépare votre devis.
                 </p>
                 {(["chauffage", "isolation", "autre"] as const).map((cat) => (
                   <div key={cat} className="mb-5">
@@ -344,23 +344,16 @@ const SimulateurAides = () => {
                     <div className="space-y-2">
                       {GESTES.filter((g) => g.category === cat).map((g) => {
                         const sel = selectedGestes.find((s) => s.id === g.id);
-                        const isExcluded = !!g.excludedReason || g.forfait[profile] === null || !["pac-air-eau", "pac-geo", "raccordement-reseau", "audit", "depose-cuve-fioul"].includes(g.id);
                         return (
-                          <div key={g.id} className={`border rounded-lg ${sel ? "border-supreme-primary bg-supreme-primary/5" : ""} ${isExcluded ? "opacity-60" : ""}`}>
+                          <div key={g.id} className={`border rounded-lg ${sel ? "border-supreme-primary bg-supreme-primary/5" : ""}`}>
                             <label className="flex items-start gap-3 p-3 cursor-pointer hover:bg-gray-50/50">
                               <Checkbox checked={!!sel} onCheckedChange={() => toggleGeste(g.id)} className="mt-1" />
                               <div className="flex-1 min-w-0">
                                 <div className="font-medium text-sm">{g.label}</div>
                                 {g.description && <div className="text-xs text-gray-600 mt-0.5">{g.description}</div>}
-                                {isExcluded && (
-                                  <div className="text-xs text-orange-600 mt-1 flex items-start gap-1">
-                                    <AlertCircle size={12} className="mt-0.5 flex-shrink-0" />
-                                    {g.excludedReason || `Pas de forfait par geste confirmé pour ce choix ; autres aides à étudier`}
-                                  </div>
-                                )}
                               </div>
                             </label>
-                            {sel && !isExcluded && (g.needsSurface || g.needsCount) && (
+                            {sel && (g.needsSurface || g.needsCount) && (
                               <div className="px-3 pb-3 pt-1 border-t bg-white">
                                 {g.needsSurface && (
                                   <div className="flex items-center gap-2 text-sm">
@@ -392,7 +385,7 @@ const SimulateurAides = () => {
             {/* ÉTAPE 5 — Coordonnées */}
             {step === 5 && (
               <>
-                <h2 className="text-xl font-bold mb-2">Recevez votre estimation détaillée</h2>
+                <h2 className="text-xl font-bold mb-2">Recevez le détail de vos aides</h2>
                 <FormHoneypot value={website} onChange={setWebsite} />
                 <p className="text-sm text-gray-600 mb-6">
                   Un conseiller SupremEnergies vous rappelle sous 48h pour affiner votre projet et confirmer votre éligibilité.
@@ -422,45 +415,44 @@ const SimulateurAides = () => {
                   <div className="w-16 h-16 bg-supreme-light rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle2 className="text-supreme-primary" size={36} />
                   </div>
-                  <h2 className="text-2xl font-bold mb-2">Votre estimation détaillée</h2>
+                  <h2 className="text-2xl font-bold mb-2">Vos aides possibles</h2>
                   <p className="text-gray-600 text-sm">
-                    Profil ANAH détecté : <span className="font-bold uppercase">{profInfo.label}</span>
+                    Profil de revenus : <span className="font-bold uppercase">{profInfo.label}</span>
                   </p>
                 </div>
 
                 <div className="bg-gradient-to-br from-supreme-primary to-supreme-primary/80 text-white rounded-xl p-6 mb-6 text-center">
-                  <div className="text-sm uppercase tracking-wide text-white/80 mb-1">Total estimé</div>
-                  <div className="text-5xl md:text-6xl font-bold mb-2">
-                    {result.total.toLocaleString("fr-FR")} €
+                  <div className="text-sm uppercase tracking-wide text-white/80 mb-1">Aide principale pour votre projet</div>
+                  <div className="text-2xl md:text-3xl font-bold mb-2 leading-tight">
+                    {result.coupDePouce ? "Prime CEE « Coup de pouce chauffage »" : "Primes CEE sous conditions"}
                   </div>
-                  <div className="grid grid-cols-2 gap-3 mt-4 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-sm">
                     <div className="bg-white/10 rounded-lg p-3">
-                      <div className="text-white/70 text-xs uppercase">MaPrimeRénov'</div>
-                      <div className="text-xl font-bold">{result.totalMPR.toLocaleString("fr-FR")} €</div>
+                      <div className="text-white/70 text-xs uppercase">Primes CEE</div>
+                      <div className="text-base font-bold">Chiffrées avec votre devis</div>
                     </div>
                     <div className="bg-white/10 rounded-lg p-3">
-                      <div className="text-white/70 text-xs uppercase">CEE à confirmer</div>
-                      <div className="text-xl font-bold">{result.totalCEE.toLocaleString("fr-FR")} €</div>
+                      <div className="text-white/70 text-xs uppercase">MaPrimeRénov'</div>
+                      <div className="text-base font-bold">
+                        {result.ampleurMax !== null
+                          ? `Jusqu'à ${result.ampleurMax.toLocaleString("fr-FR")} € en rénovation d'ampleur`
+                          : "Rénovation d'ampleur uniquement"}
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                {/* Détail par geste */}
+                {/* Détail par travaux */}
                 <div className="mb-5">
                   <h3 className="font-bold text-sm mb-2 text-gray-700">Détail par travaux</h3>
                   <div className="space-y-2">
                     {result.gestes.map((g) => (
-                      <div key={g.id} className="flex items-center justify-between text-sm p-3 bg-gray-50 rounded-lg">
-                        <div className="flex-1 min-w-0">
-                          <div className="font-medium truncate">{g.label}</div>
-                          {g.excluded && <div className="text-xs text-orange-600 mt-0.5">⚠️ {g.excluded}</div>}
+                      <div key={g.id} className="text-sm p-3 bg-gray-50 rounded-lg">
+                        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+                          <div className="font-medium">{g.label}</div>
+                          <div className="font-bold text-supreme-primary sm:text-right">{g.aide}</div>
                         </div>
-                        {!g.excluded && (
-                          <div className="text-right ml-3 flex-shrink-0">
-                            <div className="font-bold text-supreme-primary">{(g.mpr + g.cee).toLocaleString("fr-FR")} €</div>
-                            <div className="text-xs text-gray-600">MPR {g.mpr}€ + CEE {g.cee}€</div>
-                          </div>
-                        )}
+                        <div className="text-xs text-gray-600 mt-1">{g.detail}</div>
                       </div>
                     ))}
                   </div>
@@ -480,9 +472,9 @@ const SimulateurAides = () => {
                 ))}
 
                 <p className="text-xs text-gray-600 mb-5">
-                  Estimation calculée selon le barème officiel ANAH 2026 (parcours par geste). Le montant définitif dépend
-                  du devis retenu, de la conformité technique des équipements et de l'écrêtement légal (cumul max
-                  90% Bleu, 75% Jaune, 60% Violet pour MaPrimeRénov’ + CEE en parcours par geste).
+                  Résultat indicatif, établi d'après les règles en vigueur depuis le 11 décembre 2026 (fin de MaPrimeRénov'
+                  par geste). Les montants dépendent du devis retenu, de l'offre du fournisseur d'énergie, de la conformité
+                  des équipements et de l'instruction des dossiers.
                 </p>
 
                 {selectedGestes.some(g => g.id.startsWith("pac-"))
@@ -505,7 +497,7 @@ const SimulateurAides = () => {
                   </Button>
                 ) : (
                   <Button onClick={handleSubmit} disabled={!canProceed() || submitting} className="bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark">
-                    {submitting ? (<><Loader2 className="mr-2 animate-spin" size={16} /> Calcul...</>) : (<>Voir mon estimation <ArrowRight className="ml-2" size={16} /></>)}
+                    {submitting ? (<><Loader2 className="mr-2 animate-spin" size={16} /> Envoi...</>) : (<>Voir mes aides <ArrowRight className="ml-2" size={16} /></>)}
                   </Button>
                 )}
               </div>
@@ -513,20 +505,20 @@ const SimulateurAides = () => {
           </div>
 
           <p className="text-xs text-gray-600 text-center mt-4">
-            Sources : Guide ANAH 2026, France Rénov', arrêtés du 18/08/2025, 15/12/2025 et 27/12/2025 pour les CEE.
+            Sources consultées le 27 décembre 2026 : ministère de la Transition écologique (Coup de pouce chauffage, flash info CEE du 10 décembre 2026), France Rénov' (barème de ressources, rénovation d'ampleur), service-public.gouv.fr.
           </p>
         </div>
       </section>
 
       <InternalLinksHub
         title="Choisissez votre poste de travaux"
-        subtitle="Découvrez en détail chaque solution éligible aux aides 2026."
+        subtitle="Découvrez en détail chaque solution et les aides qui s'y appliquent."
         links={[
-          { to: "/services/isolation-thermique", label: "Travaux d'isolation thermique éligibles MaPrimeRénov'", desc: "Combles perdus, murs, planchers bas" },
-          { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur subventionnée", desc: "PAC air/eau, air/air et géothermique" },
-          { to: "/services/panneaux-solaires", label: "Panneaux solaires avec prime à l'autoconsommation", desc: "Photovoltaïque résidentiel 3 à 9 kWc" },
-          { to: "/services/renovation-globale", label: "Rénovation globale avec Parcours Accompagné", desc: "Aides bonifiées jusqu'à 70 000 €" },
-          { to: "/blog", label: "Guides MaPrimeRénov' et CEE 2026", desc: "Conseils et actualités sur les aides" },
+          { to: "/services/isolation-thermique", label: "Travaux d'isolation thermique et primes CEE", desc: "Combles perdus, murs, planchers bas" },
+          { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur et prime CEE", desc: "PAC air/eau, air/air et géothermique" },
+          { to: "/services/panneaux-solaires", label: "Panneaux solaires en autoconsommation", desc: "Photovoltaïque résidentiel" },
+          { to: "/services/renovation-globale", label: "Rénovation globale et MaPrimeRénov'", desc: "Rénovation d'ampleur, sous conditions" },
+          { to: "/blog", label: "Guides MaPrimeRénov' et CEE", desc: "Conseils et actualités sur les aides" },
           { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Devis personnalisé sous 48h" },
         ]}
       />

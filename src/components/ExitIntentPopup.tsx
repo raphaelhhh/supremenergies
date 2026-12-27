@@ -89,18 +89,18 @@ const ExitIntentPopup = () => {
             </span>
           </div>
           <h2 id="exit-intent-title" className="text-2xl font-bold leading-tight">
-            Estimez vos aides 2026 en 2 minutes
+            Vos aides possibles en 2 minutes
           </h2>
         </div>
 
         <div className="px-6 py-6">
           <p className="text-gray-700 mb-4">
-            Découvrez combien vous pouvez toucher en aides{" "}
-            <strong>MaPrimeRénov' + CEE</strong> pour votre projet. Calcul personnalisé selon
-            le barème officiel ANAH — sans engagement.
+            Découvrez quelles aides s'appliquent à votre projet :{" "}
+            <strong>primes CEE et MaPrimeRénov'</strong>. Résultat selon vos revenus et vos
+            travaux — sans engagement.
           </p>
           <ul className="space-y-1.5 mb-5 text-sm text-gray-700">
-            <li>✓ Montant calculé selon vos revenus et vos travaux</li>
+            <li>✓ Règles en vigueur depuis le 11 décembre 2026</li>
             <li>✓ Résultat immédiat</li>
             <li>✓ Aucune carte bancaire requise</li>
           </ul>

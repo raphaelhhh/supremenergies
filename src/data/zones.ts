@@ -104,14 +104,14 @@ export const zones: Record<string, ZoneData> = {
       "La Seine-Saint-Denis a un parc immobilier hétérogène : pavillons anciens, résidences collectives, maisons rénovées. Nos interventions visent en priorité les passoires thermiques (étiquettes F et G) avec des bouquets de travaux complets.",
     localAids: [
       "MaPrimeRénov' bonifiée pour les ménages modestes",
-      "Coup de pouce chauffage (jusqu'à 5 000 € pour PAC)",
+      "Prime CEE « Coup de pouce chauffage » pour la pompe à chaleur",
       "Éco-PTZ jusqu'à 50 000 €",
       "Aides Action Logement pour les salariés",
       "Chèque énergie automatique",
     ],
     faqs: [
-      { question: "Suis-je éligible à MaPrimeRénov' bleue à Saint-Denis ?", answer: "Si vos revenus sont modestes (selon barème ANAH), vous bénéficiez de la prime bleue (montant maximum). Nous vérifions votre éligibilité gratuitement." },
-      { question: "Combien coûte vraiment une PAC après aides ?", answer: "Pour un ménage modeste, le reste à charge sur une PAC air/eau (12 000 €) peut descendre à 3 000 - 4 000 € grâce au cumul MaPrimeRénov' + Coup de pouce + CEE." },
+      { question: "Quelles aides à Saint-Denis avec des revenus modestes ?", answer: "Vos revenus déterminent votre catégorie (Bleu, Jaune, Violet ou Rose). Elle joue sur le montant de vos primes CEE et sur le taux de MaPrimeRénov' rénovation d'ampleur, jusqu'à 80 % pour la catégorie Bleu. Nous vérifions votre situation gratuitement." },
+      { question: "Combien coûte vraiment une PAC après aides ?", answer: "Depuis le 11 décembre 2026, une pompe à chaleur installée seule est aidée par la prime CEE « Coup de pouce chauffage », quand elle remplace une chaudière au charbon, au fioul ou au gaz. Son montant dépend de vos revenus, du logement et de l'appareil : le reste à charge se chiffre sur devis." },
       { question: "Quelles solutions pour un pavillon mal isolé ?", answer: "Nous recommandons un bouquet : isolation des combles + ITE des murs + remplacement du chauffage. Cela permet d'obtenir un saut de 2 classes énergétiques minimum." },
       { question: "Travaillez-vous avec des bailleurs sociaux ?", answer: "Oui, nous intervenons aussi pour les bailleurs et les copropriétés mixtes. Contactez-nous pour un audit collectif." },
     ],

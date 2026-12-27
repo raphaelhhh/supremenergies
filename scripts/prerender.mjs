@@ -143,12 +143,12 @@ const routes = [
   },
   {
     path: "/simulateur-aides",
-    title: "Simulateur Aides Rénovation 2026 | MaPrimeRénov' & CEE | SupremEnergies",
+    title: "Simulateur d'aides 2027 : primes CEE et MaPrimeRénov' | SupremEnergies",
     description:
-      "Simulez en 2 minutes vos aides à la rénovation énergétique 2026 : MaPrimeRénov', CEE, éco-PTZ. Estimation personnalisée et gratuite.",
-    h1: "Simulateur d'aides à la rénovation énergétique 2026",
+      "Voyez en 2 minutes les aides possibles pour vos travaux en 2027 : primes CEE, Coup de pouce chauffage, MaPrimeRénov' rénovation d'ampleur, éco-PTZ. Gratuit et indicatif.",
+    h1: "Vos aides à la rénovation en 2027",
     intro:
-      "Découvrez en quelques clics le montant des aides auxquelles vous avez droit en 2026 : MaPrimeRénov', Certificats d'Économies d'Énergie (CEE), éco-PTZ, TVA réduite à 5,5%.",
+      "En 5 étapes, voyez quelles aides s'appliquent à votre projet. Depuis le 11 décembre 2026, MaPrimeRénov' ne finance plus un équipement installé seul : l'aide passe par les primes CEE, ou par MaPrimeRénov' rénovation d'ampleur.",
   },
   {
     path: "/temoignages",
@@ -218,21 +218,21 @@ const routes = [
   },
   {
     path: "/aides-renovation-2026",
-    title: "Aides Rénovation Énergétique 2026 | MaPrimeRénov' & CEE",
+    title: "Aides Rénovation Énergétique 2027 | Primes CEE & MaPrimeRénov'",
     description:
-      "Toutes les aides rénovation énergétique 2026 : MaPrimeRénov' jusqu'à 11 000 €, CEE, Éco-PTZ 50 000 €, TVA 5,5 %. Barème ANAH, cumul, simulateur gratuit.",
-    h1: "Aides rénovation énergétique 2026 : le guide complet",
+      "Aides à la rénovation énergétique 2027 : primes CEE et Coup de pouce chauffage, MaPrimeRénov' rénovation d'ampleur, éco-PTZ jusqu'à 50 000 €, TVA 5,5 %. Barème de ressources et simulateur gratuit.",
+    h1: "Aides rénovation énergétique 2027 : le guide complet",
     intro:
-      "MaPrimeRénov', CEE, éco-PTZ et TVA réduite : le point sur les aides à la rénovation énergétique en 2026, leurs conditions et leur cumul. Les aides sont étudiées sous conditions, sans garantie d'attribution.",
+      "Primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ et TVA à 5,5 % : ce qui est aidé depuis le 11 décembre 2026, pour qui, et comment faire votre demande. Les aides sont étudiées sous conditions, sans garantie d'attribution.",
   },
   {
     path: "/pompe-a-chaleur-2026",
-    title: "Pompe à chaleur 2026 : prix, aides & installation",
+    title: "Pompe à chaleur 2027 : prix, aides & installation",
     description:
-      "Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air. Devis gratuit sous 48h.",
-    h1: "Pompe à chaleur 2026 : prix, aides et installation",
+      "Guide pompe à chaleur 2027 : prix, prime CEE Coup de pouce chauffage depuis la fin de MaPrimeRénov' par geste, performance, comparatif air/eau et air/air. Devis gratuit sous 48h.",
+    h1: "Pompe à chaleur 2027 : prix, aides et installation",
     intro:
-      "Prix, aides, performances et étapes d'installation d'une pompe à chaleur air/eau ou air/air en 2026. Le prix dépend du logement, du type de PAC et des travaux nécessaires.",
+      "Prix, aides, performances et étapes d'installation d'une pompe à chaleur air/eau ou air/air en 2027. Le prix dépend du logement, du type de PAC et des travaux nécessaires.",
   },
   {
     path: "/plan-du-site",

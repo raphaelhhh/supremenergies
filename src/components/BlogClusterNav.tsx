@@ -34,7 +34,7 @@ const CLUSTERS: Cluster[] = [
     id: "aides",
     label: "Aides & financement",
     keywords: ["maprimerénov", "cee", "aides", "éco-ptz", "subvention", "dpe"],
-    pillar: { to: "/aides-renovation-2026", label: "Guide aides 2026" },
+    pillar: { to: "/aides-renovation-2026", label: "Guide aides 2027" },
   },
 ];
 

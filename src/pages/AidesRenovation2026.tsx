@@ -18,42 +18,44 @@ const SITE = "https://supremenergies.com";
 const CANONICAL = `${SITE}/aides-renovation-2026`;
 
 /**
- * Pillar SEO page : « Aides rénovation énergétique 2026 ».
- * Cible longue traîne haute intention :
- *  - "aides renovation 2026"
- *  - "maprimerenov 2026 montant"
- *  - "cumul maprimerenov cee"
- *  - "barème anah 2026"
+ * Page de référence « Aides à la rénovation énergétique ».
+ * Règles en vigueur depuis le 11 décembre 2026 (fin de MaPrimeRénov' par geste), lues le
+ * 27 décembre 2026 sur ecologie.gouv.fr, france-renov.gouv.fr et service-public.gouv.fr.
+ * L'adresse garde « 2026 » pour ne pas casser les liens existants.
  */
 const AidesRenovation2026 = () => {
-  const title = "Aides Rénovation Énergétique 2026 | MaPrimeRénov' & CEE";
+  const title = "Aides Rénovation Énergétique 2027 | Primes CEE & MaPrimeRénov'";
   const description =
-    "Toutes les aides rénovation énergétique 2026 : MaPrimeRénov' jusqu'à 11 000 €, CEE, Éco-PTZ 50 000 €, TVA 5,5 %. Barème ANAH, cumul, simulateur gratuit.";
+    "Aides à la rénovation énergétique 2027 : primes CEE et Coup de pouce chauffage, MaPrimeRénov' rénovation d'ampleur, éco-PTZ jusqu'à 50 000 €, TVA 5,5 %. Barème de ressources et simulateur gratuit.";
 
   const faqs = [
     {
-      q: "Quel est le montant maximum de MaPrimeRénov' en 2026 ?",
-      a: "MaPrimeRénov' peut atteindre 11 000 € pour un changement de chauffage (pompe à chaleur géothermique, ménage très modeste). Pour une rénovation globale via le Parcours Accompagné, le plafond monte jusqu'à 70 000 € de travaux subventionnés à hauteur de 30 à 90 % selon vos revenus et le saut de classes énergétiques visé.",
+      q: "MaPrimeRénov' existe-t-elle encore en 2027 ?",
+      a: "Oui, mais plus « par geste ». Depuis le 11 décembre 2026, il n'est plus possible de déposer un dossier MaPrimeRénov' pour un équipement installé seul, pompe à chaleur comprise. MaPrimeRénov' finance la rénovation d'ampleur : logement classé E, F ou G, gain d'au moins deux classes énergétiques, prise en charge de 10 à 80 % d'une dépense plafonnée à 30 000 ou 40 000 € HT selon le gain.",
     },
     {
-      q: "Peut-on cumuler MaPrimeRénov' et les CEE en 2026 ?",
-      a: "Oui, MaPrimeRénov' et les Certificats d'Économies d'Énergie (CEE) sont cumulables sur la majorité des travaux : isolation, pompe à chaleur, ventilation. Le cumul réduit fortement votre reste à charge — souvent jusqu'à 90 % pour les ménages très modestes.",
+      q: "Quelle aide pour une pompe à chaleur en 2027 ?",
+      a: "La prime CEE « Coup de pouce chauffage », quand la pompe à chaleur air/eau ou géothermique remplace une chaudière au charbon, au fioul ou au gaz. Son montant est fixé par le fournisseur d'énergie selon vos revenus, votre logement et l'appareil. Le modèle doit figurer sur la liste des pompes à chaleur agréées par l'État. S'y ajoutent l'éco-PTZ et la TVA à 5,5 %.",
     },
     {
-      q: "Quel est le barème ANAH 2026 par tranche de revenus ?",
-      a: "L'ANAH classe les ménages en 4 catégories : Bleu (très modeste), Jaune (modeste), Violet (intermédiaire), Rose (supérieur). En Île-de-France, une personne seule entre dans la catégorie Bleu jusqu'à 23 768 € de revenu fiscal de référence, Jaune jusqu'à 28 933 €, Violet jusqu'à 40 404 €. Les montants varient hors IDF.",
+      q: "Peut-on cumuler les aides ?",
+      a: "Une prime CEE se cumule avec l'éco-PTZ et la TVA à 5,5 %. En revanche, une pompe à chaleur qui a fait l'objet d'une demande d'aide auprès de l'Anah ne peut pas recevoir la prime CEE bonifiée, sauf si l'Anah a refusé le dossier ou si la demande a été retirée.",
     },
     {
-      q: "L'Éco-PTZ 2026, c'est combien et pour qui ?",
-      a: "L'Éco-PTZ (Prêt à Taux Zéro) finance jusqu'à 50 000 € de travaux de rénovation énergétique sans intérêts, remboursables sur 20 ans. Il est accessible à tous les propriétaires occupants, bailleurs et copropriétés, sans condition de ressources.",
+      q: "Quel est le barème de ressources par catégorie ?",
+      a: "Les ménages sont classés en 4 catégories : Bleu (très modestes), Jaune (modestes), Violet (intermédiaires), Rose (supérieurs). En Île-de-France, une personne seule est en catégorie Bleu jusqu'à 24 031 € de revenu fiscal de référence, Jaune jusqu'à 29 253 €, Violet jusqu'à 40 851 €. Les plafonds sont plus bas hors Île-de-France. Ce sont ceux en vigueur depuis le 1er janvier 2026 : ceux de 2027 n'étaient pas publiés au 27 décembre 2026.",
     },
     {
-      q: "Quels travaux bénéficient encore de la TVA à 5,5 % en 2026 ?",
-      a: "Tous les travaux d'amélioration énergétique réalisés par un professionnel qualifié : isolation, chauffage performant (PAC, chaudière biomasse), ventilation double-flux, fenêtres double-vitrage. La TVA réduite s'applique à la main-d'œuvre ET aux matériaux fournis par l'entreprise.",
+      q: "L'éco-PTZ, c'est combien et pour qui ?",
+      a: "L'éco-prêt à taux zéro finance des travaux de rénovation énergétique sans intérêts et sans condition de ressources : 15 000 € pour une action seule (7 000 € pour les fenêtres), 25 000 € pour deux travaux, 30 000 € pour trois ou plus, et jusqu'à 50 000 € pour une rénovation globale.",
     },
     {
-      q: "Comment monter un dossier MaPrimeRénov' sans se tromper ?",
-      a: "Étape 1 : créer son compte sur maprimerenov.gouv.fr avant tout devis. Étape 2 : obtenir le devis d'un professionnel qualifié. Étape 3 : déposer la demande EN LIGNE avant le démarrage des travaux. Étape 4 : envoyer la facture une fois les travaux finis. SupremEnergies se charge de l'ensemble du dossier pour vous.",
+      q: "Quels travaux bénéficient de la TVA à 5,5 % ?",
+      a: "Les travaux d'amélioration énergétique réalisés par une entreprise dans un logement achevé depuis plus de 2 ans : isolation, pompe à chaleur, ventilation. Les chaudières au gaz ou au fioul en sont exclues. Les pompes à chaleur air/air y ont droit si elles sont au moins A++ en mono-split ou A+ en multi-split, jusqu'à 12 kW.",
+    },
+    {
+      q: "Comment faire sa demande sans se tromper ?",
+      a: "Pour une prime CEE : faites établir un devis, puis faites votre demande de prime avant de le signer, sinon elle est perdue. Pour une rénovation d'ampleur : prenez rendez-vous avec France Rénov', choisissez votre Accompagnateur Rénov' et attendez l'accord de l'Anah avant de commencer les travaux. SupremEnergies s'occupe du dossier de prime CEE avec vous.",
     },
   ];
 
@@ -70,16 +72,14 @@ const AidesRenovation2026 = () => {
   const howToSchema = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "Obtenir MaPrimeRénov' 2026 en 5 étapes",
+    name: "Obtenir la prime CEE pour une pompe à chaleur en 4 étapes",
     description:
-      "Procédure officielle 2026 pour obtenir MaPrimeRénov' sur votre projet de rénovation énergétique.",
-    totalTime: "P30D",
+      "Les étapes à suivre depuis le 11 décembre 2026 pour financer une pompe à chaleur avec la prime CEE Coup de pouce chauffage.",
     step: [
-      { "@type": "HowToStep", name: "Créer un compte ANAH", text: "Inscrivez-vous sur maprimerenov.gouv.fr avant tout devis." },
-      { "@type": "HowToStep", name: "Demander un devis qualifié", text: "Faites établir un devis par un professionnel qualifié sur les travaux éligibles." },
-      { "@type": "HowToStep", name: "Déposer la demande en ligne", text: "Joindre le devis et attendre la notification d'octroi (15 à 30 jours)." },
-      { "@type": "HowToStep", name: "Réaliser les travaux", text: "Démarrer uniquement après l'accord ANAH, sinon perte de l'aide." },
-      { "@type": "HowToStep", name: "Envoyer la facture", text: "Téléverser la facture pour déclencher le versement sous 1 à 3 mois." },
+      { "@type": "HowToStep", name: "Demander un devis", text: "Faites établir un devis par une entreprise qualifiée, avec un modèle de pompe à chaleur figurant sur la liste agréée par l'État." },
+      { "@type": "HowToStep", name: "Demander la prime CEE", text: "Faites votre demande de prime avant de signer le devis : après, elle est perdue." },
+      { "@type": "HowToStep", name: "Signer et réaliser les travaux", text: "Signez le devis une fois la prime enregistrée, puis faites réaliser les travaux." },
+      { "@type": "HowToStep", name: "Transmettre la facture", text: "Envoyez la facture et l'attestation sur l'honneur pour le versement ou la déduction de la prime." },
     ],
   };
 
@@ -88,7 +88,7 @@ const AidesRenovation2026 = () => {
       <SeoBreadcrumb
         items={[
           { name: "Accueil", url: "/" },
-          { name: "Aides rénovation 2026", url: CANONICAL },
+          { name: "Aides rénovation 2027", url: CANONICAL },
         ]}
       />
       <Helmet>
@@ -109,39 +109,39 @@ const AidesRenovation2026 = () => {
       {/* Hero */}
       <section className="bg-gradient-to-br from-supreme-primary to-supreme-primary/80 text-white py-14 md:py-20">
         <div className="container-custom">
-          <Breadcrumb items={[{ label: "Aides rénovation 2026" }]} />
+          <Breadcrumb items={[{ label: "Aides rénovation 2027" }]} />
           <div className="grid lg:grid-cols-5 gap-10 items-start mt-4">
             <div className="lg:col-span-3">
               <h1 className="text-3xl md:text-5xl font-bold mb-4">
-                Aides rénovation énergétique 2026 : le guide complet
+                Aides rénovation énergétique 2027 : le guide complet
               </h1>
               <p className="text-lg md:text-xl text-white/95 mb-6">
-                MaPrimeRénov', CEE, Éco-PTZ, TVA 5,5 %, aides locales : jusqu'à
-                <strong> 90 % de vos travaux financés</strong> en 2026. On vous explique tout, on
-                monte votre dossier.
+                Primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ, TVA à 5,5 % :
+                <strong> ce qui est aidé depuis le 11 décembre 2026</strong>, pour qui, et comment
+                faire votre demande.
               </p>
               <ul className="grid sm:grid-cols-2 gap-3 mb-8">
                 <li className="flex items-start gap-2 text-white">
                   <CheckCircle2 className="flex-shrink-0 mt-0.5" size={20} />
-                  <span>Jusqu'à <strong>11 000 €</strong> de MaPrimeRénov'</span>
+                  <span>Prime CEE <strong>Coup de pouce chauffage</strong> pour la pompe à chaleur</span>
                 </li>
                 <li className="flex items-start gap-2 text-white">
                   <CheckCircle2 className="flex-shrink-0 mt-0.5" size={20} />
-                  <span>Jusqu'à <strong>70 000 €</strong> en Parcours Accompagné</span>
+                  <span>Rénovation d'ampleur : jusqu'à <strong>80 % de 40 000 € HT</strong></span>
                 </li>
                 <li className="flex items-start gap-2 text-white">
                   <CheckCircle2 className="flex-shrink-0 mt-0.5" size={20} />
-                  <span>Éco-PTZ <strong>50 000 € sans intérêts</strong></span>
+                  <span>Éco-PTZ jusqu'à <strong>50 000 € sans intérêts</strong></span>
                 </li>
                 <li className="flex items-start gap-2 text-white">
                   <CheckCircle2 className="flex-shrink-0 mt-0.5" size={20} />
-                  <span>Cumul <strong>CEE + MaPrimeRénov'</strong></span>
+                  <span><strong>TVA à 5,5 %</strong> sur les travaux</span>
                 </li>
               </ul>
               <div className="flex flex-wrap gap-3">
                 <Button asChild className="bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark px-6 py-6 text-lg">
                   <Link to="/simulateur-aides" className="flex items-center gap-2">
-                    Simuler mes aides en 60 s <ArrowRight size={18} />
+                    Voir mes aides possibles <ArrowRight size={18} />
                   </Link>
                 </Button>
               </div>
@@ -150,7 +150,7 @@ const AidesRenovation2026 = () => {
             <div className="lg:col-span-2">
               <LeadForm
                 source="pillar-aides-2026"
-                title="Recevez votre simulation personnalisée"
+                title="Faites étudier vos aides"
               />
             </div>
           </div>
@@ -160,38 +160,38 @@ const AidesRenovation2026 = () => {
       {/* Vue d'ensemble */}
       <section className="py-14 bg-white">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">Les 5 aides à connaître en 2026</h2>
+          <h2 className="text-2xl md:text-3xl font-bold mb-6">Les aides à connaître en 2027</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {[
               {
-                icon: Euro,
-                title: "MaPrimeRénov' 2026",
-                text: "Aide principale de l'État, modulée selon vos revenus (Bleu, Jaune, Violet, Rose). Jusqu'à 11 000 € pour un changement de chauffage, jusqu'à 70 000 € en Parcours Accompagné.",
+                icon: ShieldCheck,
+                title: "Primes CEE et Coup de pouce chauffage",
+                text: "Financées par les fournisseurs d'énergie. Depuis le 11 décembre 2026, c'est l'aide principale pour une pompe à chaleur air/eau ou géothermique qui remplace une chaudière au charbon, au fioul ou au gaz. Le modèle doit être agréé par l'État.",
               },
               {
-                icon: ShieldCheck,
-                title: "Certificats d'Économies d'Énergie (CEE)",
-                text: "Financés par les fournisseurs d'énergie. Coup de pouce chauffage et isolation : prime directe versée par votre installateur. Cumul avec MaPrimeRénov'.",
+                icon: Euro,
+                title: "MaPrimeRénov' rénovation d'ampleur",
+                text: "Pour les logements classés E, F ou G qui gagnent au moins deux classes. Prise en charge de 80 % (Bleu), 60 % (Jaune), 45 % (Violet) ou 10 % (Rose) d'une dépense plafonnée à 30 000 ou 40 000 € HT. Accompagnateur Rénov' obligatoire.",
+              },
+              {
+                icon: Euro,
+                title: "Offre intégrée PAC",
+                text: "Réservée aux propriétaires d'une maison aux revenus modestes ou très modestes qui remplacent un chauffage au gaz ou au fioul par une pompe à chaleur. Le reste à charge est mensualisé sur 3 à 5 ans.",
               },
               {
                 icon: FileText,
-                title: "Éco-PTZ 2026",
-                text: "Prêt à taux zéro jusqu'à 50 000 € pour financer le reste à charge, sur 20 ans. Sans condition de ressources, accessible à tous les propriétaires.",
+                title: "Éco-PTZ",
+                text: "Prêt sans intérêts, sans condition de ressources, pour financer le reste à charge : 15 000 € pour une action seule, jusqu'à 50 000 € pour une rénovation globale.",
               },
               {
                 icon: Calculator,
                 title: "TVA réduite à 5,5 %",
-                text: "Tous les travaux d'amélioration énergétique réalisés par un professionnel qualifié : main-d'œuvre + matériaux fournis par l'entreprise.",
-              },
-              {
-                icon: Euro,
-                title: "Aides locales (région, département, ville)",
-                text: "Ville de Paris (Éco-rénovons Paris+), Région Hauts-de-France (Pass Rénovation), Département 92, etc. Nous identifions tous les dispositifs cumulables sur votre adresse.",
+                text: "Pour les travaux d'amélioration énergétique réalisés par une entreprise dans un logement achevé depuis plus de 2 ans. Elle s'applique directement sur la facture.",
               },
               {
                 icon: ShieldCheck,
-                title: "Chèque énergie",
-                text: "Aide automatique versée chaque printemps aux foyers modestes (jusqu'à 277 €/an), utilisable pour les factures ou les travaux énergétiques.",
+                title: "Aides locales (région, département, ville)",
+                text: "Certaines collectivités ajoutent leur propre aide. France Rénov' recense celles qui existent à votre adresse.",
               },
             ].map(({ icon: Icon, title: t, text }) => (
               <div key={t} className="p-6 bg-supreme-light rounded-xl border border-gray-100">
@@ -204,16 +204,17 @@ const AidesRenovation2026 = () => {
         </div>
       </section>
 
-      {/* Barème ANAH 2026 */}
+      {/* Barème de ressources */}
       <section className="py-14 bg-gray-50">
         <div className="container-custom max-w-5xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            Barème ANAH 2026 : à quelle catégorie appartenez-vous ?
+            Barème de ressources : à quelle catégorie appartenez-vous ?
           </h2>
           <p className="text-gray-700 mb-6">
-            Le montant de MaPrimeRénov' dépend de votre <strong>revenu fiscal de référence</strong>{" "}
-            (avis d'imposition N-1) et de la composition de votre foyer. Voici les plafonds 2026
-            pour l'Île-de-France :
+            Votre catégorie dépend de votre <strong>revenu fiscal de référence</strong>{" "}
+            et de la composition de votre foyer. Elle joue sur vos primes CEE et sur le taux de
+            MaPrimeRénov' rénovation d'ampleur. Voici les plafonds en vigueur depuis le 1er janvier 2026
+            pour l'Île-de-France ; ceux de 2027 n'étaient pas publiés au 27 décembre 2026 :
           </p>
           <div className="overflow-x-auto bg-white rounded-xl border border-gray-200">
             <table className="w-full text-sm">
@@ -228,11 +229,11 @@ const AidesRenovation2026 = () => {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {[
-                  ["1", "23 768 €", "28 933 €", "40 404 €", "> 40 404 €"],
-                  ["2", "34 884 €", "42 463 €", "59 394 €", "> 59 394 €"],
-                  ["3", "41 893 €", "51 000 €", "71 060 €", "> 71 060 €"],
-                  ["4", "48 914 €", "59 549 €", "83 637 €", "> 83 637 €"],
-                  ["5", "55 961 €", "68 123 €", "95 758 €", "> 95 758 €"],
+                  ["1", "24 031 €", "29 253 €", "40 851 €", "> 40 851 €"],
+                  ["2", "35 270 €", "42 933 €", "60 051 €", "> 60 051 €"],
+                  ["3", "42 357 €", "51 564 €", "71 846 €", "> 71 846 €"],
+                  ["4", "49 455 €", "60 208 €", "84 562 €", "> 84 562 €"],
+                  ["5", "56 580 €", "68 877 €", "96 817 €", "> 96 817 €"],
                 ].map(([n, b, j, v, r]) => (
                   <tr key={n}>
                     <td className="px-4 py-3 font-semibold">{n}</td>
@@ -246,8 +247,8 @@ const AidesRenovation2026 = () => {
             </table>
           </div>
           <p className="text-xs text-gray-500 mt-3">
-            Source : Agence nationale de l'habitat — barèmes 2026 Île-de-France. Plafonds différents
-            hors IDF.
+            Source : barème France Rénov', consulté le 27 décembre 2026. Plafonds différents hors
+            Île-de-France.
           </p>
         </div>
       </section>
@@ -256,33 +257,33 @@ const AidesRenovation2026 = () => {
       <section className="py-14 bg-white">
         <div className="container-custom max-w-5xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            Combien pour chaque type de travaux ?
+            Quelle aide pour chaque type de travaux ?
           </h2>
           <div className="space-y-4">
             {[
               {
                 title: "Pompe à chaleur air/eau",
-                aid: "Jusqu'à 5 000 € MaPrimeRénov' + 4 000 € CEE = 9 000 €",
+                aid: "Prime CEE « Coup de pouce chauffage » en remplacement d'une chaudière au charbon, au fioul ou au gaz ; montant selon le fournisseur d'énergie",
                 link: "/services/pompe-a-chaleur",
               },
               {
                 title: "Isolation des combles perdus",
-                aid: "Jusqu'à 25 €/m² MaPrimeRénov' + 12 €/m² CEE, reste à charge dès 1 €",
+                aid: "Primes CEE sous conditions, ou MaPrimeRénov' dans une rénovation d'ampleur",
                 link: "/services/isolation-thermique",
               },
               {
                 title: "Isolation des murs par l'extérieur (ITE)",
-                aid: "Jusqu'à 75 €/m² MaPrimeRénov' + 20 €/m² CEE",
+                aid: "Primes CEE sous conditions, ou MaPrimeRénov' dans une rénovation d'ampleur",
                 link: "/services/isolation-thermique",
               },
               {
                 title: "Panneaux solaires photovoltaïques (autoconsommation)",
-                aid: "Prime à l'autoconsommation jusqu'à 1 080 € + TVA 10 %",
+                aid: "Hors MaPrimeRénov' et primes CEE ; aides propres au solaire à vérifier au moment du devis",
                 link: "/services/panneaux-solaires",
               },
               {
-                title: "Rénovation globale (Parcours Accompagné)",
-                aid: "Jusqu'à 70 000 € de travaux subventionnés à 30-90 %",
+                title: "Rénovation globale (rénovation d'ampleur)",
+                aid: "MaPrimeRénov' : jusqu'à 80 % de 40 000 € HT, selon vos revenus et le gain de classes",
                 link: "/services/renovation-globale",
               },
             ].map((row) => (
@@ -313,7 +314,7 @@ const AidesRenovation2026 = () => {
       <section className="py-14 bg-gray-50">
         <div className="container-custom max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-8 text-center">
-            FAQ — Aides rénovation 2026
+            FAQ — Aides rénovation 2027
           </h2>
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((f, i) => (
@@ -327,8 +328,8 @@ const AidesRenovation2026 = () => {
       </section>
 
       <CTA
-        title="Estimez vos aides 2026 en 60 secondes"
-        subtitle="Simulateur officiel basé sur le barème ANAH 2026 — résultat immédiat, sans engagement."
+        title="Voyez vos aides possibles en 2 minutes"
+        subtitle="Simulateur gratuit, d'après les règles en vigueur depuis le 11 décembre 2026. Sans engagement."
       />
     </div>
   );

@@ -13,9 +13,9 @@ import renovationGlobaleHero from "@/assets/renovation-globale-maison.jpg";
 
 const faqItems = [
   { question: "Qu'est-ce que la rénovation globale ?", answer: "La rénovation globale consiste à traiter simultanément tous les postes de déperdition énergétique d'un logement : isolation (combles, murs, fenêtres), chauffage, ventilation. Cette approche intégrée garantit une performance optimale et des économies maximales." },
-  { question: "Quelles aides pour une rénovation globale en 2026 ?", answer: "La rénovation globale bénéficie d'aides bonifiées : MaPrimeRénov' Parcours accompagné (jusqu'à 63 000 €), CEE bonifiés, éco-PTZ jusqu'à 50 000 €, TVA à 5,5%. Le cumul peut couvrir 60 à 90% du coût total selon vos revenus." },
+  { question: "Quelles aides pour une rénovation globale en 2027 ?", answer: "MaPrimeRénov' rénovation d'ampleur prend en charge 80 % (Bleu), 60 % (Jaune), 45 % (Violet) ou 10 % (Rose) d'une dépense plafonnée à 30 000 € HT pour deux classes gagnées et 40 000 € HT pour trois classes ou plus. Le logement doit être classé E, F ou G avant travaux. S'y ajoutent l'éco-PTZ jusqu'à 50 000 € et la TVA à 5,5 %." },
   { question: "Combien de temps durent les travaux ?", answer: "Une rénovation globale dure généralement 4 à 12 semaines selon l'ampleur des travaux. Nous coordonnons tous les corps de métier pour minimiser les nuisances et respecter les délais." },
-  { question: "Mon logement est-il éligible ?", answer: "Tout logement de plus de 15 ans est potentiellement éligible. Les passoires thermiques (DPE F ou G) sont prioritaires et bénéficient d'aides renforcées. Contactez-nous pour un diagnostic gratuit." }
+  { question: "Mon logement est-il éligible ?", answer: "MaPrimeRénov' rénovation d'ampleur s'adresse aux logements d'au moins 15 ans classés E, F ou G avant travaux. Contactez-nous pour une étude gratuite." }
 ];
 
 const RenovationGlobale = () => {
@@ -53,7 +53,7 @@ const RenovationGlobale = () => {
       ]} />
       <Helmet>
         <title>Rénovation Globale en Île-de-France | SupremEnergies</title>
-        <meta name="description" content="Rénovation énergétique globale en Île-de-France. Isolation + chauffage + ventilation en un seul chantier. Aides bonifiées MaPrimeRénov' jusqu'à 63 000 €. Devis gratuit." />
+        <meta name="description" content="Rénovation énergétique globale en Île-de-France. Isolation + chauffage + ventilation en un seul chantier. MaPrimeRénov' rénovation d'ampleur sous conditions. Devis gratuit." />
         <link rel="canonical" href="https://supremenergies.com/services/renovation-globale" />
         <meta property="og:title" content="Rénovation Globale en Île-de-France | SupremEnergies" />
         <meta property="og:description" content="Rénovation globale : isolation + chauffage + ventilation en un seul chantier. Devis gratuit." />
@@ -90,7 +90,7 @@ const RenovationGlobale = () => {
               <ul className="space-y-3 mb-8">
                 {[
                   { title: "Performance maximale", desc: "Les travaux se complètent et s'optimisent mutuellement." },
-                  { title: "Aides bonifiées", desc: "MaPrimeRénov' Parcours accompagné : jusqu'à 63 000 € selon vos revenus et le gain énergétique." },
+                  { title: "Aides bonifiées", desc: "MaPrimeRénov' rénovation d'ampleur : jusqu'à 80 % de 40 000 € HT, selon vos revenus et le gain énergétique." },
                   { title: "Un seul chantier coordonné", desc: "Moins de dérangement, des délais optimisés, un seul interlocuteur." },
                   { title: "Valorisation immobilière", desc: "Gain de 2 à 4 classes DPE. Indispensable avec l'interdiction de louer les passoires thermiques." },
                   { title: "Confort toute l'année", desc: "Plus de courants d'air, plus de murs froids, une température homogène été comme hiver." }
@@ -129,8 +129,8 @@ const RenovationGlobale = () => {
               <h3 className="text-xl font-semibold mb-4">Aides financières cumulables</h3>
               <ul className="space-y-2 mb-8">
                 {[
-                  "MaPrimeRénov' Parcours accompagné : jusqu'à 63 000 €",
-                  "CEE bonifiés pour les rénovations performantes",
+                  "MaPrimeRénov' rénovation d'ampleur : 10 à 80 % d'une dépense plafonnée à 30 000 ou 40 000 € HT",
+                  "Accompagnement obligatoire par Mon Accompagnateur Rénov'",
                   "Éco-PTZ : jusqu'à 50 000 € à taux zéro",
                   "TVA à 5,5% sur tous les travaux",
                   "Aides locales (région, département, commune)"

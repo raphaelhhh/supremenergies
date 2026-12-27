@@ -21,8 +21,8 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
       "Installation de pompes à chaleur air/eau, air/air et géothermiques. Réduisez votre facture de chauffage de 50 à 75% et améliorez votre confort toute l'année.",
     keywords: ["installation pompe à chaleur", "PAC air/eau", "PAC air/air"],
     benefits: [
-      "Économies de 50 à 75% sur le chauffage",
-      "Aides MaPrimeRénov' jusqu'à 5 000 €",
+      "Facture de chauffage divisée par deux en moyenne (étude ADEME 2025, PAC air/eau)",
+      "Prime CEE « Coup de pouce chauffage » en remplacement d'une chaudière",
       "Installation en 2 à 3 jours",
       "Garantie constructeur 5 ans + main d'œuvre",
     ],
@@ -59,7 +59,7 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
       "Installation de panneaux solaires photovoltaïques en autoconsommation ou avec revente. Produisez votre propre électricité et réduisez votre facture ; la rentabilité se calcule au cas par cas, selon votre toiture et votre consommation.",
     keywords: ["panneaux photovoltaïques", "autoconsommation solaire", "installation solaire"],
     benefits: [
-      "Économies de 30 à 70% sur la facture électrique",
+      "Une partie de votre électricité produite sur place",
       "Prime à l'autoconsommation jusqu'à 1 080 €",
       "Revente du surplus à EDF OA",
       "Garantie 25 ans sur les panneaux",
@@ -78,7 +78,7 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
       "Bouquet de travaux complet (isolation + chauffage + ventilation) pour atteindre un saut énergétique de 2 classes minimum et bénéficier de MaPrimeRénov' Parcours Accompagné.",
     keywords: ["rénovation énergétique globale", "MaPrimeRénov' parcours accompagné", "audit énergétique"],
     benefits: [
-      "Aides bonifiées jusqu'à 70 000 € (Parcours Accompagné)",
+      "MaPrimeRénov' rénovation d'ampleur : jusqu'à 80 % de 40 000 € HT, sous conditions",
       "Audit énergétique offert avant projet",
       "Coordination de tous les corps de métier",
       "Suivi MaPrimeRénov' de A à Z",
@@ -87,7 +87,7 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
     priceLabel: "25 000 à 80 000 € selon ampleur",
     faqQuestion: "Pourquoi opter pour une rénovation globale ?",
     faqAnswer:
-      "Elle permet d'obtenir les aides les plus élevées (jusqu'à 70 000 €), un vrai saut de performance énergétique, et un coordinateur unique qui pilote tout le projet.",
+      "Elle ouvre droit à MaPrimeRénov' rénovation d'ampleur (jusqu'à 80 % de 40 000 € HT selon vos revenus), un vrai saut de performance énergétique, et un coordinateur unique qui pilote tout le projet.",
   },
 };
 

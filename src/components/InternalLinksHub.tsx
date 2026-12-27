@@ -18,8 +18,8 @@ const DEFAULT_LINKS: LinkItem[] = [
   { to: "/services/isolation-thermique", label: "Isolation thermique des combles et murs", desc: "Moins de pertes de chaleur, plus de confort" },
   { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur air/eau", desc: "Divisez votre facture de chauffage par 3 à 4" },
   { to: "/services/panneaux-solaires", label: "Panneaux solaires photovoltaïques en autoconsommation", desc: "Produisez votre électricité, revendez le surplus" },
-  { to: "/services/renovation-globale", label: "Rénovation énergétique globale clé en main", desc: "Aides MaPrimeRénov' bonifiées jusqu'à 70 000 €" },
-  { to: "/simulateur-aides", label: "Simulateur d'aides MaPrimeRénov' 2026", desc: "Estimez vos primes CEE et Éco-PTZ en 2 min" },
+  { to: "/services/renovation-globale", label: "Rénovation énergétique globale clé en main", desc: "MaPrimeRénov' rénovation d'ampleur, sous conditions" },
+  { to: "/simulateur-aides", label: "Simulateur d'aides 2027", desc: "Primes CEE, MaPrimeRénov' et éco-PTZ en 2 min" },
   { to: "/blog", label: "Guides experts en rénovation énergétique", desc: "Conseils, actualités et études de cas" },
 ];
 

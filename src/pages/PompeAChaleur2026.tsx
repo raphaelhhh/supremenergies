@@ -20,20 +20,20 @@ const CANONICAL = "https://supremenergies.com/pompe-a-chaleur-2026";
 
 const faqs = [
   {
-    q: "Quel est le prix d'une pompe à chaleur air/eau en 2026 ?",
-    a: "Le prix d'une PAC air/eau pour une maison de 100 m² varie entre 11 000 € et 16 000 € pose comprise. Avec MaPrimeRénov' + CEE, le reste à charge peut descendre à 3 000 € pour les foyers modestes.",
+    q: "Quel est le prix d'une pompe à chaleur air/eau en 2027 ?",
+    a: "Le prix d'une PAC air/eau pour une maison de 100 m² varie entre 11 000 € et 16 000 € pose comprise. La prime CEE « Coup de pouce chauffage » vient en déduction : son montant dépend de vos revenus, du logement et de l'appareil.",
   },
   {
-    q: "Quelles aides pour installer une pompe à chaleur en 2026 ?",
-    a: "MaPrimeRénov' (jusqu'à 5 000 € pour une PAC air/eau, 11 000 € en rénovation globale), Coup de pouce chauffage CEE (jusqu'à 5 000 €), éco-PTZ jusqu'à 50 000 € et TVA 5,5%. Toutes ces aides sont cumulables.",
+    q: "Quelles aides pour installer une pompe à chaleur en 2027 ?",
+    a: "Depuis le 11 décembre 2026, MaPrimeRénov' ne finance plus une pompe à chaleur installée seule. L'aide passe par la prime CEE « Coup de pouce chauffage » (remplacement d'une chaudière au charbon, au fioul ou au gaz, modèle agréé par l'État), complétée par l'éco-PTZ jusqu'à 15 000 € pour une action seule et la TVA à 5,5 %. Dans une rénovation d'ampleur, la pompe à chaleur peut être financée par MaPrimeRénov'.",
   },
   {
     q: "PAC air/air ou air/eau : laquelle choisir ?",
-    a: "La PAC air/eau remplace une chaudière sur un circuit existant (radiateurs ou plancher chauffant) et donne droit à MaPrimeRénov'. La PAC air/air (climatisation réversible) chauffe et rafraîchit, mais n'est pas éligible à MaPrimeRénov'.",
+    a: "La PAC air/eau remplace une chaudière sur un circuit existant (radiateurs ou plancher chauffant) et donne droit à la prime CEE « Coup de pouce chauffage ». La PAC air/air (climatisation réversible) chauffe et rafraîchit : elle n'ouvre pas droit au Coup de pouce chauffage, mais à d'autres primes CEE sous conditions et, pour les modèles les plus performants, à la TVA à 5,5 %.",
   },
   {
-    q: "Quel COP viser pour une pompe à chaleur ?",
-    a: "Visez un COP nominal ≥ 4 et un SCOP ≥ 4 pour bénéficier des aides maximales. Les meilleurs modèles 2026 (R290) atteignent un SCOP de 4,5 à 5.",
+    q: "Quelle performance exiger d'une pompe à chaleur ?",
+    a: "Pour la prime CEE, l'efficacité énergétique saisonnière (Etas) doit atteindre au moins 111 % en moyenne ou haute température, et 126 % en basse température. Depuis le 1er septembre 2026, le modèle doit aussi figurer sur la liste des pompes à chaleur agréées par l'État, consultable sur bonus-pac.ademe.fr.",
   },
   {
     q: "Combien d'économies avec une pompe à chaleur ?",
@@ -58,7 +58,7 @@ const faqSchema = {
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Installation de pompe à chaleur 2026",
+  name: "Installation de pompe à chaleur",
   serviceType: "Installation pompe à chaleur air/eau",
   provider: {
     "@type": "LocalBusiness",
@@ -67,48 +67,41 @@ const productSchema = {
     url: "https://supremenergies.com",
   },
   areaServed: { "@type": "Country", name: "France" },
-  offers: {
-    "@type": "AggregateOffer",
-    priceCurrency: "EUR",
-    lowPrice: "3000",
-    highPrice: "16000",
-    offerCount: "12",
-  },
 };
 
 const PompeAChaleur2026 = () => (
   <div>
     <Helmet>
-      <title>Pompe à chaleur 2026 : prix, aides & installation</title>
+      <title>Pompe à chaleur 2027 : prix, aides & installation</title>
       <meta
         name="description"
-        content="Guide complet pompe à chaleur 2026 : prix, MaPrimeRénov' jusqu'à 5 000 €, COP & SCOP, comparatif air/eau vs air/air. Devis gratuit sous 48h."
+        content="Guide pompe à chaleur 2027 : prix, prime CEE Coup de pouce chauffage depuis la fin de MaPrimeRénov' par geste, performance, comparatif air/eau et air/air. Devis gratuit sous 48h."
       />
       <link rel="canonical" href={CANONICAL} />
       <meta name="robots" content="index, follow" />
-      <meta property="og:title" content="Pompe à chaleur 2026 : prix, aides, COP et installation" />
-      <meta property="og:description" content="Tout savoir sur la PAC en 2026 : aides, économies, technologies, devis gratuit." />
+      <meta property="og:title" content="Pompe à chaleur 2027 : prix, aides, performance et installation" />
+      <meta property="og:description" content="Tout savoir sur la pompe à chaleur en 2027 : aides en vigueur, économies mesurées, technologies, devis gratuit." />
       <meta property="og:url" content={CANONICAL} />
       <meta property="og:type" content="article" />
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
     </Helmet>
 
-    <Breadcrumb items={[{ label: "Pompe à chaleur 2026" }]} />
+    <Breadcrumb items={[{ label: "Pompe à chaleur 2027" }]} />
 
     {/* Hero */}
     <section className="bg-gradient-to-br from-supreme-light via-white to-supreme-light/40 py-12 md:py-16">
       <div className="container-custom">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 bg-supreme-primary/10 text-supreme-primary px-3 py-1 rounded-full text-sm font-semibold mb-4">
-            <Award className="h-4 w-4" /> Guide complet 2026
+            <Award className="h-4 w-4" /> Guide complet 2027
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
-            Pompe à chaleur 2026 : <span className="text-supreme-primary">prix, aides et installation</span>
+            Pompe à chaleur 2027 : <span className="text-supreme-primary">prix, aides et installation</span>
           </h1>
           <p className="text-lg md:text-xl text-gray-700 mb-6">
-            Tout ce qu'il faut savoir pour choisir, financer et installer la pompe à chaleur idéale
-            en 2026 : barèmes MaPrimeRénov', COP, comparatif air/eau vs air/air, économies réelles.
+            Tout ce qu'il faut savoir pour choisir, financer et installer votre pompe à chaleur
+            en 2027 : aides en vigueur, performance, comparatif air/eau et air/air, économies mesurées.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg" className="bg-supreme-primary hover:bg-supreme-primary/90">
@@ -132,27 +125,27 @@ const PompeAChaleur2026 = () => (
         <div className="bg-supreme-light/40 border border-gray-200 rounded-xl p-5 mb-10">
           <h2 className="font-semibold mb-3 text-supreme-dark">Au sommaire</h2>
           <ol className="grid sm:grid-cols-2 gap-y-2 gap-x-6 text-sm text-supreme-primary">
-            <li><a href="#prix" className="hover:underline">1. Prix d'une PAC en 2026</a></li>
-            <li><a href="#aides" className="hover:underline">2. Aides et MaPrimeRénov'</a></li>
-            <li><a href="#cop" className="hover:underline">3. COP, SCOP et performance</a></li>
+            <li><a href="#prix" className="hover:underline">1. Prix d'une PAC en 2027</a></li>
+            <li><a href="#aides" className="hover:underline">2. Aides en vigueur</a></li>
+            <li><a href="#cop" className="hover:underline">3. Performance</a></li>
             <li><a href="#comparatif" className="hover:underline">4. Air/eau vs Air/air</a></li>
             <li><a href="#installation" className="hover:underline">5. Installation pas à pas</a></li>
-            <li><a href="#economies" className="hover:underline">6. Économies réelles</a></li>
+            <li><a href="#economies" className="hover:underline">6. Économies mesurées</a></li>
             <li><a href="#faq" className="hover:underline">7. FAQ</a></li>
           </ol>
         </div>
 
         <article className="prose prose-lg max-w-none prose-headings:text-supreme-dark prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-strong:text-supreme-dark prose-a:text-supreme-primary">
           <p>
-            La pompe à chaleur (PAC) est devenue en 2026 <strong>le système de chauffage le plus subventionné en France</strong>,
-            avec des aides dont le montant dépend de vos revenus et de votre projet. Encore faut-il choisir
-            la bonne technologie, le bon installateur et tirer parti de toutes les primes disponibles.
+            Les aides à la pompe à chaleur (PAC) ont changé le 11 décembre 2026 : <strong>MaPrimeRénov' « par geste » a fermé</strong>{" "}
+            et la prime CEE « Coup de pouce chauffage » a pris le relais. Encore faut-il choisir
+            la bonne technologie, un modèle agréé et le bon installateur.
           </p>
 
-          <h2 id="prix">1. Prix d'une pompe à chaleur en 2026</h2>
+          <h2 id="prix">1. Prix d'une pompe à chaleur en 2027</h2>
           <p>
-            Les prix 2026 sont stables après deux années de hausse, portés par l'arrivée massive des modèles
-            R290 (propane) plus performants. Voici les fourchettes constatées pose comprise :
+            Voici des fourchettes indicatives, pose comprise. Le prix exact dépend du logement et se fixe
+            après étude :
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-gray-200">
@@ -161,7 +154,7 @@ const PompeAChaleur2026 = () => (
                   <th className="text-left p-3">Type de PAC</th>
                   <th className="text-left p-3">Surface adaptée</th>
                   <th className="text-left p-3">Prix moyen (pose comprise)</th>
-                  <th className="text-left p-3">Reste à charge ménage modeste</th>
+                  <th className="text-left p-3">Aide principale</th>
                 </tr>
               </thead>
               <tbody>
@@ -169,44 +162,46 @@ const PompeAChaleur2026 = () => (
                   <td className="p-3">PAC air/eau</td>
                   <td className="p-3">80 – 200 m²</td>
                   <td className="p-3">11 000 – 16 000 €</td>
-                  <td className="p-3 font-semibold text-supreme-primary">≈ 3 000 €</td>
+                  <td className="p-3 font-semibold text-supreme-primary">Prime CEE Coup de pouce chauffage</td>
                 </tr>
                 <tr className="border-t">
                   <td className="p-3">PAC air/air (climatisation réversible)</td>
                   <td className="p-3">50 – 150 m²</td>
                   <td className="p-3">4 000 – 9 000 €</td>
-                  <td className="p-3">Non éligible MPR</td>
+                  <td className="p-3">Primes CEE sous conditions</td>
                 </tr>
                 <tr className="border-t">
                   <td className="p-3">PAC géothermique (sol/eau)</td>
                   <td className="p-3">100 – 250 m²</td>
                   <td className="p-3">18 000 – 28 000 €</td>
-                  <td className="p-3">≈ 6 000 €</td>
+                  <td className="p-3">Prime CEE Coup de pouce chauffage</td>
                 </tr>
                 <tr className="border-t">
                   <td className="p-3">PAC hybride (PAC + chaudière)</td>
                   <td className="p-3">100 – 200 m²</td>
                   <td className="p-3">9 000 – 13 000 €</td>
-                  <td className="p-3">≈ 4 000 €</td>
+                  <td className="p-3">Pas de Coup de pouce chauffage</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <h2 id="aides">2. Aides disponibles en 2026</h2>
+          <h2 id="aides">2. Aides en vigueur en 2027</h2>
           <p>
-            Le cumul d'aides reste le levier n°1 pour rentabiliser une PAC. Détail des dispositifs actifs en 2026 :
+            Depuis le 11 décembre 2026, une pompe à chaleur installée seule n'est plus financée par MaPrimeRénov'.
+            Voici ce qui s'applique :
           </p>
           <ul>
-            <li><strong>MaPrimeRénov'</strong> : 2 000 à 5 000 € pour une PAC air/eau selon revenus (jusqu'à 11 000 € en rénovation globale).</li>
-            <li><strong>Coup de pouce chauffage (CEE)</strong> : 4 000 à 5 000 € selon le foyer pour remplacer fioul/gaz par une PAC.</li>
-            <li><strong>Éco-PTZ</strong> : jusqu'à 50 000 € à taux zéro sur 20 ans.</li>
-            <li><strong>TVA 5,5 %</strong> sur l'équipement et la pose.</li>
-            <li><strong>Aides locales</strong> : conseil régional, département, métropole (variables).</li>
+            <li><strong>Prime CEE « Coup de pouce chauffage »</strong> : pour remplacer une chaudière au charbon, au fioul ou au gaz par une PAC air/eau ou géothermique. Montant fixé par le fournisseur d'énergie selon vos revenus, votre logement et l'appareil.</li>
+            <li><strong>Modèle agréé obligatoire</strong> : la pompe à chaleur doit figurer sur la liste agréée par l'État (bonus-pac.ademe.fr).</li>
+            <li><strong>Offre intégrée PAC</strong> : pour les propriétaires d'une maison aux revenus modestes ou très modestes, avec un reste à charge mensualisé sur 3 à 5 ans.</li>
+            <li><strong>Éco-PTZ</strong> : jusqu'à 15 000 € sans intérêts pour une action seule.</li>
+            <li><strong>TVA à 5,5 %</strong> sur l'équipement et la pose, dans un logement achevé depuis plus de 2 ans.</li>
+            <li><strong>MaPrimeRénov' rénovation d'ampleur</strong> : si la pompe à chaleur s'inscrit dans un projet complet (logement classé E, F ou G, gain d'au moins deux classes).</li>
           </ul>
           <p>
-            Notre <Link to="/simulateur-aides">simulateur d'aides 2026</Link> calcule en 2 minutes le montant
-            exact auquel vous avez droit selon vos revenus et votre commune.
+            Notre <Link to="/simulateur-aides">simulateur d'aides</Link> vous indique en 2 minutes les aides
+            qui s'appliquent à votre projet, selon vos revenus et votre logement.
           </p>
 
           <div className="my-8 not-prose">
@@ -217,30 +212,32 @@ const PompeAChaleur2026 = () => (
             />
           </div>
 
-          <h2 id="cop">3. COP, SCOP et performance énergétique</h2>
+          <h2 id="cop">3. Performance : COP, SCOP et Etas</h2>
           <p>
-            Le <strong>COP</strong> (Coefficient de Performance) mesure le ratio d'énergie restituée par kWh consommé.
-            Le <strong>SCOP</strong> (Seasonal COP) est plus réaliste car il prend en compte les variations saisonnières.
+            Le <strong>COP</strong> (coefficient de performance) mesure la chaleur restituée pour 1 kWh d'électricité consommé.
+            Le <strong>SCOP</strong> en est la moyenne sur une saison de chauffe, et l'<strong>Etas</strong> (efficacité
+            énergétique saisonnière) est l'indicateur retenu pour les primes CEE.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-gray-200">
               <thead className="bg-supreme-light/60">
                 <tr>
-                  <th className="text-left p-3">Indicateur</th>
-                  <th className="text-left p-3">Niveau correct</th>
-                  <th className="text-left p-3">Excellent (top 10 % 2026)</th>
+                  <th className="text-left p-3">Repère</th>
+                  <th className="text-left p-3">Valeur</th>
+                  <th className="text-left p-3">Source</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t"><td className="p-3">COP nominal</td><td className="p-3">≥ 3,5</td><td className="p-3 font-semibold text-supreme-primary">≥ 4,5</td></tr>
-                <tr className="border-t"><td className="p-3">SCOP</td><td className="p-3">≥ 3,8</td><td className="p-3 font-semibold text-supreme-primary">≥ 4,8</td></tr>
-                <tr className="border-t"><td className="p-3">ETAS (efficacité saisonnière)</td><td className="p-3">≥ 126 %</td><td className="p-3 font-semibold text-supreme-primary">≥ 180 %</td></tr>
+                <tr className="border-t"><td className="p-3">Etas minimale pour la prime CEE, moyenne ou haute température</td><td className="p-3 font-semibold text-supreme-primary">≥ 111 %</td><td className="p-3">Fiche CEE BAR-TH-171</td></tr>
+                <tr className="border-t"><td className="p-3">Etas minimale pour la prime CEE, basse température</td><td className="p-3 font-semibold text-supreme-primary">≥ 126 %</td><td className="p-3">Fiche CEE BAR-TH-171</td></tr>
+                <tr className="border-t"><td className="p-3">COP moyen mesuré en conditions réelles</td><td className="p-3 font-semibold text-supreme-primary">2,9</td><td className="p-3">Étude ADEME sur 100 maisons (2025)</td></tr>
               </tbody>
             </table>
           </div>
           <p>
-            Un SCOP de 4 signifie que pour 1 kWh d'électricité consommée, la PAC restitue 4 kWh de chaleur.
-            <strong> Visez toujours un SCOP ≥ 4</strong> pour rester éligible à MaPrimeRénov'.
+            Un COP de 2,9 signifie que pour 1 kWh d'électricité consommé, la PAC restitue 2,9 kWh de chaleur.
+            Selon l'ADEME, les installations les mieux réglées dépassent 4 : <strong>le réglage et les radiateurs comptent
+            autant que l'appareil</strong>.
           </p>
 
           <h2 id="comparatif">4. Air/eau vs Air/air : que choisir ?</h2>
@@ -254,7 +251,8 @@ const PompeAChaleur2026 = () => (
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t"><td className="p-3 font-semibold">MaPrimeRénov'</td><td className="p-3">✅ Jusqu'à 5 000 €</td><td className="p-3">❌ Non éligible</td></tr>
+                <tr className="border-t"><td className="p-3 font-semibold">Prime CEE Coup de pouce chauffage</td><td className="p-3">✅ En remplacement d'une chaudière au charbon, au fioul ou au gaz</td><td className="p-3">❌ Non (autres primes CEE sous conditions)</td></tr>
+                <tr className="border-t"><td className="p-3 font-semibold">TVA à 5,5 %</td><td className="p-3">✅ Oui</td><td className="p-3">⚠️ Selon la classe énergétique</td></tr>
                 <tr className="border-t"><td className="p-3 font-semibold">Eau chaude sanitaire</td><td className="p-3">✅ Souvent intégrée</td><td className="p-3">❌ Non</td></tr>
                 <tr className="border-t"><td className="p-3 font-semibold">Climatisation été</td><td className="p-3">⚠️ Selon modèle</td><td className="p-3">✅ Oui (réversible)</td></tr>
                 <tr className="border-t"><td className="p-3 font-semibold">Compatible radiateurs existants</td><td className="p-3">✅ Oui</td><td className="p-3">❌ Non (splits intérieurs)</td></tr>
@@ -264,22 +262,22 @@ const PompeAChaleur2026 = () => (
             </table>
           </div>
 
-          <h2 id="installation">5. Installation : étapes clés (HowTo)</h2>
+          <h2 id="installation">5. Installation : étapes clés</h2>
           <ol>
-            <li><strong>Audit thermique gratuit</strong> : dimensionnement précis selon la déperdition de votre logement.</li>
-            <li><strong>Devis détaillé</strong> + montage du dossier MaPrimeRénov' & CEE.</li>
-            <li><strong>Validation</strong> des aides avant démarrage (sous 15 jours).</li>
+            <li><strong>Étude gratuite du logement</strong> : dimensionnement selon ses déperditions.</li>
+            <li><strong>Devis détaillé</strong> et demande de prime CEE, faite avant la signature.</li>
+            <li><strong>Signature</strong> du devis, une fois la prime enregistrée.</li>
             <li><strong>Pose</strong> de l'unité extérieure + module hydraulique (2 à 3 jours).</li>
             <li><strong>Mise en service</strong>, équilibrage, formation utilisateur.</li>
-            <li><strong>Versement</strong> de MaPrimeRénov' sous 1 à 3 mois après facture.</li>
+            <li><strong>Prime CEE</strong> déduite du devis ou versée après les travaux, selon l'offre retenue.</li>
           </ol>
 
-          <h2 id="economies">6. Économies réelles : nos retours terrain</h2>
+          <h2 id="economies">6. Économies : ce que mesure l'ADEME</h2>
           <div className="grid sm:grid-cols-3 gap-4 not-prose my-6">
             {[
-              { icon: <TrendingDown className="h-6 w-6 text-supreme-primary" />, t: "−65 %", s: "Remplacement chaudière fioul" },
-              { icon: <Euro className="h-6 w-6 text-supreme-primary" />, t: "1 600 €/an", s: "Économies moyennes 130 m²" },
-              { icon: <Zap className="h-6 w-6 text-supreme-primary" />, t: "5 à 8 ans", s: "Retour sur investissement" },
+              { icon: <TrendingDown className="h-6 w-6 text-supreme-primary" />, t: "÷ 2", s: "Facture de chauffage, en moyenne, avec une PAC bien réglée" },
+              { icon: <Zap className="h-6 w-6 text-supreme-primary" />, t: "2,9", s: "COP moyen mesuré sur 100 maisons" },
+              { icon: <Euro className="h-6 w-6 text-supreme-primary" />, t: "6 à 8 ans", s: "Retour sur investissement sans aide" },
             ].map((b) => (
               <div key={b.t} className="border border-gray-200 rounded-xl p-5 bg-white">
                 <div className="mb-2">{b.icon}</div>
@@ -288,9 +286,13 @@ const PompeAChaleur2026 = () => (
               </div>
             ))}
           </div>
+          <p className="text-sm">
+            Source : ADEME, étude de terrain sur 100 maisons équipées d'une pompe à chaleur air/eau (octobre 2025).
+            Les résultats varient selon le logement, les radiateurs et les réglages.
+          </p>
           <p>
             Voir aussi : <Link to="/services/pompe-a-chaleur">notre service Pompe à chaleur</Link> ·
-            <Link to="/aides-renovation-2026"> Guide complet des aides 2026</Link> ·
+            <Link to="/aides-renovation-2026"> Guide complet des aides 2027</Link> ·
             <Link to="/simulateur-aides"> Simulateur d'aides</Link>.
           </p>
 
