@@ -246,21 +246,21 @@ const Index = () => {
 
       {/* Trust strip */}
       <section className="border-y border-border bg-card">
-        <div className="container-custom py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div className="container-custom py-6 grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-5 md:gap-6 text-center">
           <a href="https://www.google.com/maps/place/?q=place_id:ChIJ9z-FH6XlRkARdJA1ALkFU38" target="_blank" rel="noopener noreferrer" className="group">
-            <p className="font-display text-2xl text-foreground">{totalReviews} avis Google</p>
+            <p className="font-display text-lg sm:text-2xl text-foreground">{totalReviews} avis Google</p>
             <p className="text-sm text-muted-foreground group-hover:underline">Lire les avis clients</p>
           </a>
           <div>
-            <p className="font-display text-2xl text-foreground">Devis gratuit</p>
+            <p className="font-display text-lg sm:text-2xl text-foreground">Devis gratuit</p>
             <p className="text-sm text-muted-foreground">Sans engagement</p>
           </div>
           <div>
-            <p className="font-display text-2xl text-foreground">1 interlocuteur</p>
+            <p className="font-display text-lg sm:text-2xl text-foreground">1 interlocuteur</p>
             <p className="text-sm text-muted-foreground">Du devis à la mise en service</p>
           </div>
           <div>
-            <p className="font-display text-2xl text-foreground">Partout en France</p>
+            <p className="font-display text-lg sm:text-2xl text-foreground">Partout en France</p>
             <p className="text-sm text-muted-foreground">Pour l'installation de pompe à chaleur</p>
           </div>
         </div>
@@ -356,7 +356,7 @@ const Index = () => {
             highlightedWord="votre projet"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {features.map((feature, index) => (
               <FeatureBox
                 key={index}
@@ -423,9 +423,9 @@ const Index = () => {
             highlightedWord="projet"
           />
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
             {processSteps.map((process, index) => (
-              <div key={index} className="bg-white p-8 rounded-lg shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
+              <div key={index} className="bg-white p-6 md:p-8 rounded-lg shadow-sm relative overflow-hidden group hover:shadow-md transition-all">
                 <div className="mb-4 text-4xl font-bold leading-none text-supreme-gold" aria-hidden="true">
                   {process.step}
                 </div>

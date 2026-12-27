@@ -45,7 +45,7 @@ const Breadcrumb = ({ items }: BreadcrumbProps) => {
                 {item.href && !isLast ? (
                   <Link
                     to={item.href}
-                    className="hover:text-supreme-primary transition-colors"
+                    className="inline-block py-1.5 hover:text-supreme-primary transition-colors"
                   >
                     {item.label}
                   </Link>

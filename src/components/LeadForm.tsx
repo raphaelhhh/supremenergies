@@ -183,7 +183,7 @@ const LeadForm = ({
             id={`lf-project-${source}`}
             value={project}
             onChange={(e) => setProject(e.target.value)}
-            className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm text-gray-900"
+            className="w-full h-10 rounded-md border border-input bg-background px-3 text-base md:text-sm text-gray-900"
           >
             {PROJECTS.map((p) => (
               <option key={p} value={p}>

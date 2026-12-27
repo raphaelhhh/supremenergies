@@ -204,12 +204,12 @@ const SimulateurAides = () => {
                 <div className="space-y-6">
                   <div>
                     <Label className="mb-3 block font-medium">Type de logement</Label>
-                    <RadioGroup value={housingType} onValueChange={(v) => setHousingType(v as HousingType)} className="grid grid-cols-2 gap-3">
-                      <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <RadioGroup value={housingType} onValueChange={(v) => setHousingType(v as HousingType)} className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                      <label className="flex items-center gap-2 p-3 sm:gap-3 sm:p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
                         <RadioGroupItem value="maison" id="h-maison" />
                         <span className="font-medium">🏠 Maison</span>
                       </label>
-                      <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                      <label className="flex items-center gap-2 p-3 sm:gap-3 sm:p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
                         <RadioGroupItem value="appartement" id="h-appart" />
                         <span className="font-medium">🏢 Appartement</span>
                       </label>
@@ -232,12 +232,12 @@ const SimulateurAides = () => {
                   </div>
                   <div>
                     <Label className="mb-3 block font-medium">Âge du logement</Label>
-                    <RadioGroup value={housingAge} onValueChange={(v) => setHousingAge(v as ">15" | "<15")} className="grid grid-cols-2 gap-3">
-                      <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                    <RadioGroup value={housingAge} onValueChange={(v) => setHousingAge(v as ">15" | "<15")} className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+                      <label className="flex items-center gap-2 p-3 sm:gap-3 sm:p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
                         <RadioGroupItem value=">15" id="age1" />
                         <span className="font-medium">Plus de 15 ans</span>
                       </label>
-                      <label className="flex items-center gap-3 p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
+                      <label className="flex items-center gap-2 p-3 sm:gap-3 sm:p-4 border rounded-lg cursor-pointer hover:bg-gray-50">
                         <RadioGroupItem value="<15" id="age2" />
                         <span className="font-medium">Moins de 15 ans</span>
                       </label>

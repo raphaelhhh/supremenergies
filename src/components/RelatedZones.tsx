@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, ArrowRight } from "lucide-react";
+import { MapPin, ArrowRight, ChevronDown } from "lucide-react";
 import { zones, type ZoneRegion } from "@/data/zones";
 
 interface RelatedZonesProps {
@@ -24,6 +25,8 @@ const RelatedZones = ({
   subtitle,
   limit,
 }: RelatedZonesProps) => {
+  // Sur téléphone, chaque région n'affiche que quelques villes tant qu'on ne la déplie pas.
+  const [openRegions, setOpenRegions] = useState<string[]>([]);
   const list = Object.values(zones).filter((z) => z.slug !== excludeSlug);
   const items = limit ? list.slice(0, limit) : list;
   if (items.length === 0) return null;
@@ -65,6 +68,9 @@ const RelatedZones = ({
           {regionOrder.map((region) => {
             const regionItems = grouped[region];
             if (!regionItems?.length) return null;
+            const listId = `zones-${region}`;
+            const expanded = openRegions.includes(region);
+            const collapsible = regionItems.length > 8;
             return (
               <div key={region}>
                 <h3 className="text-sm font-bold text-supreme-dark/70 uppercase tracking-wider mb-4 flex items-center gap-2">
@@ -73,7 +79,7 @@ const RelatedZones = ({
                   <span className="text-supreme-primary">· {regionItems.length} villes</span>
                   <span className="h-px flex-1 bg-gray-200" aria-hidden="true" />
                 </h3>
-                <ul className="flex flex-wrap gap-2 justify-center">
+                <ul id={listId} className={`flex flex-wrap gap-2 justify-center ${collapsible && !expanded ? "max-md:max-h-[8.5rem] max-md:overflow-hidden" : ""}`}>
                   {regionItems.map((z) => {
                     const to = serviceSlug
                       ? `/services/${serviceSlug}/${z.slug}`
@@ -97,7 +103,7 @@ const RelatedZones = ({
                           />
                           <span>{z.name}</span>
                           {dept && (
-                            <span className="text-[10px] font-semibold bg-supreme-light/70 group-hover:bg-white/20 text-supreme-primary group-hover:text-white px-1.5 py-0.5 rounded-full">
+                            <span className="text-xs font-semibold bg-supreme-light/70 group-hover:bg-white/20 text-supreme-primary group-hover:text-white px-1.5 py-0.5 rounded-full">
                               {dept}
                             </span>
                           )}
@@ -111,6 +117,18 @@ const RelatedZones = ({
                     );
                   })}
                 </ul>
+                {collapsible && !expanded && (
+                  <button
+                    type="button"
+                    aria-controls={listId}
+                    aria-expanded={false}
+                    onClick={() => setOpenRegions((r) => [...r, region])}
+                    className="md:hidden mx-auto mt-3 flex min-h-11 items-center gap-1 px-3 text-sm font-semibold text-supreme-primary underline underline-offset-4"
+                  >
+                    Voir les {regionItems.length} villes
+                    <ChevronDown size={16} aria-hidden="true" />
+                  </button>
+                )}
               </div>
             );
           })}

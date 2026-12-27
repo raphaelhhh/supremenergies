@@ -34,19 +34,19 @@ const Hero = ({
 }: HeroProps) => {
   const { rating, totalReviews } = useGoogleRating();
   return <div className={cn("relative overflow-hidden bg-gradient-to-b from-supreme-light to-background", className)}>
-      <div className="container-custom relative z-10 py-20 md:py-32">
+      <div className="container-custom relative z-10 pt-20 pb-12 md:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Content */}
           <div className="motion-reduce:animate-none">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight text-balance">
+            <h1 className="text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 md:mb-6 leading-tight text-balance">
               {title}
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8">
+            <p className="text-lg md:text-2xl text-muted-foreground mb-6 md:mb-8">
               {subtitle}
             </p>
 
             {/* Features List */}
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 md:space-y-4 mb-6 md:mb-8">
               {features.map((feature, index) => <div key={index} className="flex items-center">
                   <div className="rounded-full bg-supreme-primary p-1 mr-3">
                     <Check className="h-4 w-4 text-primary-foreground" />
@@ -55,9 +55,9 @@ const Hero = ({
                 </div>)}
             </div>
 
-            <div className="flex flex-wrap items-start gap-4">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-start gap-3 sm:gap-4">
               <div className="flex flex-col items-center">
-                <Button asChild className="h-auto min-h-12 whitespace-normal bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark px-6 py-4 rounded-md text-base md:text-lg">
+                <Button asChild className="w-full sm:w-auto h-auto min-h-12 whitespace-normal bg-supreme-accent hover:bg-supreme-accent/90 text-supreme-dark px-6 py-4 rounded-md text-base md:text-lg">
                   <Link to={buttonLink} className="flex items-center justify-center gap-2 text-center">
                     {buttonText}
                     <ArrowRight size={18} />
@@ -65,7 +65,7 @@ const Hero = ({
                 </Button>
                 <span className="mt-2 text-sm text-muted-foreground">{reassurance}</span>
               </div>
-              <Button asChild variant="outline" className="bg-card hover:bg-muted text-supreme-primary border-supreme-primary h-auto min-h-12 whitespace-normal px-6 py-4 rounded-md text-base md:text-lg">
+              <Button asChild variant="outline" className="w-full sm:w-auto bg-card hover:bg-muted text-supreme-primary border-supreme-primary h-auto min-h-12 whitespace-normal px-6 py-4 rounded-md text-base md:text-lg">
                 {secondaryButtonLink.startsWith('http') ? (
                   <a href={secondaryButtonLink} target="_blank" rel="noopener noreferrer">{secondaryButtonText}</a>
                 ) : (

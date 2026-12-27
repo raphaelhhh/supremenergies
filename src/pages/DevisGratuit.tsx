@@ -304,7 +304,7 @@ const DevisGratuit = () => {
                               type="button"
                               aria-pressed={active}
                               onClick={() => toggleWork(w)}
-                              className={`text-left text-sm border rounded-lg px-3 py-3 transition ${
+                              className={`min-w-0 min-h-12 text-left text-sm border rounded-lg px-3 py-3 transition hyphens-auto [overflow-wrap:anywhere] ${
                                 active
                                   ? "border-supreme-primary bg-supreme-primary/10 text-supreme-primary font-semibold"
                                   : "border-input hover:border-supreme-primary/50"
@@ -330,7 +330,7 @@ const DevisGratuit = () => {
                               type="button"
                               aria-pressed={state.housing_type === h}
                               onClick={() => setState((s) => ({ ...s, housing_type: h }))}
-                              className={`text-left text-sm border rounded-lg px-3 py-2.5 transition ${
+                              className={`min-w-0 min-h-12 text-left text-sm border rounded-lg px-3 py-2.5 transition hyphens-auto [overflow-wrap:anywhere] ${
                                 state.housing_type === h
                                   ? "border-supreme-primary bg-supreme-primary/10 text-supreme-primary font-semibold"
                                   : "border-input hover:border-supreme-primary/50"

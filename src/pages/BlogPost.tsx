@@ -266,7 +266,7 @@ const BlogPost = () => {
       </Helmet>
 
       {/* Hero Image */}
-      <div className="relative h-[40vh] md:h-[50vh] overflow-hidden">
+      <div className="relative h-[46vh] min-h-[340px] md:h-[50vh] overflow-hidden">
         <img
           src={post.image_src}
           alt={post.title}
@@ -277,12 +277,13 @@ const BlogPost = () => {
           decoding="async"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
+        <div className="absolute bottom-0 left-0 right-0 py-6 md:p-12">
           <div className="container-custom">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-3">
             <Link
               to="/blog"
-              className="inline-flex items-center text-white/90 hover:text-white mb-4 transition-colors"
+              className="inline-flex items-center py-1.5 text-white/90 hover:text-white transition-colors"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Retour au blog
@@ -290,11 +291,12 @@ const BlogPost = () => {
             {category && (
               <Link
                 to={`/blog/categorie/${category.slug}`}
-                className="inline-flex items-center gap-1.5 bg-supreme-accent/95 text-supreme-dark text-xs font-semibold px-3 py-1 rounded-full mb-3 hover:bg-supreme-accent transition"
+                className="inline-flex items-center gap-1.5 bg-supreme-accent/95 text-supreme-dark text-xs font-semibold px-3 py-1.5 rounded-full hover:bg-supreme-accent transition"
               >
                 <Tag className="h-3 w-3" /> {category.name}
               </Link>
             )}
+            </div>
             <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white max-w-4xl">
               {post.title}
             </h1>
@@ -321,7 +323,7 @@ const BlogPost = () => {
       />
 
       {/* Content */}
-      <section className="py-12 md:py-16">
+      <section className="pt-4 pb-12 md:py-16">
         <div className="container-custom">
           <div className="max-w-3xl mx-auto">
             <BlogClusterNav currentTitle={post.title} currentSlug={post.slug} />

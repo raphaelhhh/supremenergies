@@ -62,17 +62,17 @@ const Footer = () => {
                   {newsletterBusy ? "Envoi…" : "S'inscrire"} <ArrowRight size={16} className="ml-2" />
                 </Button>
               </form>
-              <div className="flex gap-2 mt-3"><Checkbox id="newsletter-choice" checked={newsletterConsent} onCheckedChange={v => setNewsletterConsent(v === true)} /><label htmlFor="newsletter-choice" className="text-sm">Je souhaite recevoir la newsletter et les conseils par e-mail. Retrait gratuit à contact@supremenergies.com. <Link to="/politique-confidentialite" className="underline">Confidentialité</Link>.</label></div>
+              <div className="flex gap-2 mt-3"><Checkbox id="newsletter-choice" checked={newsletterConsent} onCheckedChange={v => setNewsletterConsent(v === true)} className="mt-0.5 border-white/80 data-[state=checked]:border-supreme-accent data-[state=checked]:bg-supreme-accent data-[state=checked]:text-supreme-dark" /><label htmlFor="newsletter-choice" className="text-sm">Je souhaite recevoir la newsletter et les conseils par e-mail. Retrait gratuit à contact@supremenergies.com. <Link to="/politique-confidentialite" className="underline">Confidentialité</Link>.</label></div>
               {newsletterMessage && <p role="status" className="text-sm mt-2">{newsletterMessage}</p>}
             </div>
           </div>
         </div>
 
         {/* Footer Main Content */}
-        <div className="py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
+        <div className="py-8 md:py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8 md:gap-y-10">
           {/* Company Info */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-white">SupremEnergies</h3>
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">SupremEnergies</h3>
             <p className="mb-6 text-gray-200">
               Experts en rénovation énergétique pour particuliers et professionnels.
               Garantie décennale et accompagnement personnalisé.
@@ -81,8 +81,8 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-white">Liens Rapides</h3>
-            <ul className="space-y-3">
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Liens Rapides</h3>
+            <ul className="space-y-1 md:space-y-3">
               {[
                 { to: "/", label: "Accueil" },
                 { to: "/services", label: "Tous nos services" },
@@ -95,7 +95,7 @@ const Footer = () => {
                 { to: "/contact", label: "Nous contacter" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center">
+                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center py-1.5 md:py-0">
                     <ArrowRight size={16} className="mr-2 text-supreme-accent" />
                     {l.label}
                   </Link>
@@ -106,8 +106,8 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-white">Nos Services</h3>
-            <ul className="space-y-3">
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Nos Services</h3>
+            <ul className="space-y-1 md:space-y-3">
               {[
                 { to: "/services/isolation-thermique", label: "Isolation Thermique" },
                 { to: "/services/pompe-a-chaleur", label: "Pompe à Chaleur" },
@@ -118,7 +118,7 @@ const Footer = () => {
                 { to: "/services/panneaux-solaires/versailles", label: "Solaire à Versailles" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center">
+                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center py-1.5 md:py-0">
                     <ArrowRight size={16} className="mr-2 text-supreme-accent" />
                     {l.label}
                   </Link>
@@ -129,8 +129,8 @@ const Footer = () => {
 
           {/* Guides piliers SEO */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-white">Guides 2026</h3>
-            <ul className="space-y-3">
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Guides 2026</h3>
+            <ul className="space-y-1 md:space-y-3">
               {[
                 { to: "/aides-renovation-2026", label: "Toutes les aides 2026" },
                 { to: "/pompe-a-chaleur-2026", label: "Pompe à chaleur 2026" },
@@ -139,7 +139,7 @@ const Footer = () => {
                 { to: "/blog", label: "Blog rénovation" },
               ].map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center">
+                  <Link to={l.to} className="text-gray-200 hover:text-white transition-colors flex items-center py-1.5 md:py-0">
                     <ArrowRight size={16} className="mr-2 text-supreme-accent" />
                     {l.label}
                   </Link>
@@ -154,7 +154,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-xl font-bold mb-6 text-white">Contact</h3>
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Contact</h3>
             <ul className="space-y-4">
               <li className="flex items-start space-x-3">
                 <MapPin size={20} className="text-supreme-accent flex-shrink-0 mt-1" />
@@ -176,26 +176,26 @@ const Footer = () => {
         {/* Footer Bottom - Copyright */}
         <div className="py-6 border-t border-gray-800 text-center text-gray-200">
           <p>&copy; {new Date().getFullYear()} SupremEnergies. Tous droits réservés.</p>
-          <p className="mt-2 text-sm">
-            <Link to="/politique-confidentialite" className="hover:text-white transition-colors">Politique de confidentialité</Link>
-            {" | "}
-            <Link to="/conditions-generales" className="hover:text-white transition-colors">Conditions générales</Link>
-            {" | "}
-            <Link to="/mentions-legales" className="hover:text-white transition-colors">Mentions légales</Link>
-            {" | "}
-            <Link to="/plan-du-site" className="hover:text-white transition-colors">Plan du site</Link>
-            {" | "}
-            <Link to="/retractation" className="underline">Droit de rétractation</Link>{" | "}
-            <Link to="/politique-cookies" className="underline">Politique cookies</Link>{" | "}
-            <Link to="/exercer-mes-droits" className="underline">Exercer mes droits RGPD</Link>{" | "}
+          <nav aria-label="Informations légales" className="mt-2 text-sm flex flex-wrap items-center justify-center gap-x-4">
+            {[
+              { to: "/politique-confidentialite", label: "Politique de confidentialité" },
+              { to: "/conditions-generales", label: "Conditions générales" },
+              { to: "/mentions-legales", label: "Mentions légales" },
+              { to: "/plan-du-site", label: "Plan du site" },
+              { to: "/retractation", label: "Droit de rétractation" },
+              { to: "/politique-cookies", label: "Politique cookies" },
+              { to: "/exercer-mes-droits", label: "Exercer mes droits RGPD" },
+            ].map((l) => (
+              <Link key={l.to} to={l.to} className="py-2 hover:text-white hover:underline transition-colors">{l.label}</Link>
+            ))}
             <Button variant="ghost"
               type="button"
               onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
-              className="hover:text-white transition-colors"
+              className="h-auto px-0 py-2 text-sm font-normal hover:bg-transparent hover:text-white hover:underline transition-colors"
             >
               Gérer mes cookies
             </Button>
-          </p>
+          </nav>
         </div>
       </div>
     </footer>;

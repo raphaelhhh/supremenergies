@@ -21,7 +21,7 @@ const FooterPopularArticles = () => {
   if (posts.length === 0) {
     return (
       <div>
-        <h3 className="text-xl font-bold mb-6 text-white">Articles récents</h3>
+        <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Articles récents</h3>
         <p className="text-gray-200 text-sm">Bientôt disponible.</p>
       </div>
     );
@@ -29,13 +29,13 @@ const FooterPopularArticles = () => {
 
   return (
     <div>
-      <h3 className="text-xl font-bold mb-6 text-white">Articles récents</h3>
-      <ul className="space-y-3">
+      <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Articles récents</h3>
+      <ul className="space-y-1 md:space-y-3">
         {posts.map((post) => (
           <li key={post.id}>
             <Link
               to={`/blog/${post.slug}`}
-              className="text-gray-200 hover:text-white transition-colors flex items-start text-sm"
+              className="text-gray-200 hover:text-white transition-colors flex items-start text-sm py-1.5 md:py-0"
             >
               <ArrowRight
                 size={14}

@@ -35,11 +35,19 @@ const CookieBanner = () => {
     saveAuditedChoices({ analytics: a ? "granted" : "denied", advertising: ads ? "granted" : "denied" });
     setVisible(false); setSettings(false); previousFocus.current?.focus();
   };
+  const openSettings = () => {
+    setAnalytics(readChoice("analytics") === "granted");
+    setAdvertising(readChoice("advertising") === "granted");
+    setSettings(true);
+  };
   if (!visible) return null;
   return <div ref={panel} tabIndex={-1} role="dialog" aria-modal="false" aria-labelledby="cookie-title" className="fixed inset-x-0 bottom-0 z-[110] max-h-[85vh] overflow-y-auto border-t border-border bg-background text-foreground shadow-xl">
-    <div className="container-custom py-5 max-w-5xl">
-      <h2 id="cookie-title" className="flex items-center gap-2 text-lg mb-2"><Cookie size={21} /> {settings ? "Gérer mes cookies" : "Vos choix de confidentialité"}</h2>
-      <p className="text-sm text-muted-foreground mb-4">Si vous acceptez la mesure d’audience, nous comptons les pages consultées et les clics, de façon anonyme. Les cookies publicitaires permettent de mesurer les demandes provenant des annonces. <Link to="/politique-confidentialite" className="underline">Politique de confidentialité</Link>.</p>
+    <div className="container-custom py-3 sm:py-5 max-w-5xl">
+      <div className="flex items-center justify-between gap-2 mb-1 sm:mb-2">
+        <h2 id="cookie-title" className="flex items-center gap-2 text-[15px] leading-tight sm:text-lg"><Cookie size={21} aria-hidden="true" /> {settings ? "Gérer mes cookies" : "Vos choix de confidentialité"}</h2>
+        {!settings && <Button variant="ghost" className="sm:hidden h-10 px-2 text-sm underline underline-offset-4" onClick={openSettings}>Personnaliser</Button>}
+      </div>
+      <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">Si vous acceptez la mesure d’audience, nous comptons les pages consultées et les clics, de façon anonyme. Les cookies publicitaires permettent de mesurer les demandes provenant des annonces. <Link to="/politique-confidentialite" className="underline">Politique de confidentialité</Link>.</p>
       {settings && <div className="space-y-3 mb-4">
         <div className="flex justify-between gap-4 border-b border-border pb-3 text-sm"><div><strong>Nécessaires</strong><p className="text-muted-foreground">Choix de confidentialité et connexion à l’espace réservé.</p></div><span>Toujours actifs</span></div>
         {gpc && <p role="status" className="text-sm">Le signal de confidentialité de votre navigateur s’applique : les mesures facultatives sont désactivées.</p>}
@@ -50,7 +58,7 @@ const CookieBanner = () => {
       <div className="grid grid-cols-2 sm:flex gap-3">
         <Button variant="outline" className="min-h-11 sm:min-w-40" onClick={() => save(false, false)}>Tout refuser</Button>
         <Button variant="outline" className="min-h-11 sm:min-w-40" disabled={gpc} onClick={() => save(true, true)}>Tout accepter</Button>
-        {!settings && <Button variant="ghost" className="col-span-2 min-h-11" onClick={() => { setAnalytics(readChoice("analytics") === "granted"); setAdvertising(readChoice("advertising") === "granted"); setSettings(true); }}>Personnaliser</Button>}
+        {!settings && <Button variant="ghost" className="hidden sm:inline-flex min-h-11" onClick={openSettings}>Personnaliser</Button>}
       </div>
     </div>
   </div>;
