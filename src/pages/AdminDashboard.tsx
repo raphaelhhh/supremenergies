@@ -8,6 +8,10 @@ import LeadsPanel from "@/components/admin/LeadsPanel";
 import { AudiencePanel, ContentPanel, OverviewPanel, SimulationsPanel, SitePanel } from "@/components/admin/panels";
 import type { AdminData, SiteChange, SiteDeploy } from "@/components/admin/types";
 import { lastDays } from "@/lib/admin-stats";
+import { MessageCircle } from "lucide-react";
+
+/** Rouvre, dans l'application Claude du Mac, la discussion où le site est suivi et modifié. */
+const CLAUDE_DISCUSSION_URL = "claude://claude.ai/epitaxy/local_4ba2b0b2-e946-4f61-a795-da36c4f4a871";
 
 const REPO_API = "https://api.github.com/repos/raphaelhhh/supremenergies";
 const PERIODS = [7, 30, 90];
@@ -154,6 +158,12 @@ export default function AdminDashboard() {
             ))}
           </div>
           <Button variant="outline" onClick={() => void refresh()}>Actualiser</Button>
+          <Button asChild className="bg-supreme-primary text-white hover:bg-supreme-primary/90">
+            <a href={CLAUDE_DISCUSSION_URL} title="Ouvre la discussion du site dans l'application Claude de ce Mac">
+              <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+              Parler à Claude
+            </a>
+          </Button>
           <Button variant="ghost" onClick={signOut}>Déconnexion</Button>
         </div>
       </div>
