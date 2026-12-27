@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import corrections from "../src/data/blog-corrections.json";
+import titles from "../src/data/blog-titles.json";
+import { withCorrectedTitles } from "../src/lib/blog-titles";
 import { correctContent, correctPost, internalQuoteLinks, plainText, type Correction } from "../src/lib/blog-corrections";
 
 const ARTICLE = `<p>Le <strong>prix truc 2026</strong> est de 100 €. MaPrimeRénov' paie tout.</p>
@@ -73,6 +75,20 @@ describe("editorial corrections applied to blog articles", () => {
     expect(correctPost(other)).toBe(other);
     // Une liste d'articles ne porte pas le contenu : seuls les champs présents sont corrigés.
     expect(Object.keys(correctPost({ slug, title: "Ancien titre" }))).toEqual(["slug", "title"]);
+  });
+
+  test("the light title file used by article lists says the same as the corrections", () => {
+    const expected: Record<string, { title?: string; excerpt?: string }> = {};
+    for (const [slug, raw] of Object.entries(corrections as Record<string, Correction>)) {
+      const entry = { ...(raw.title ? { title: raw.title } : {}), ...(raw.excerpt ? { excerpt: raw.excerpt } : {}) };
+      if (Object.keys(entry).length) expected[slug] = entry;
+    }
+    expect(titles as Record<string, unknown>).toEqual(expected);
+    const slug = Object.keys(expected).find((s) => expected[s].title)!;
+    expect(withCorrectedTitles([{ slug, title: "Ancien" }, { slug: "autre", title: "Inchangé" }])).toEqual([
+      { slug, title: expected[slug].title },
+      { slug: "autre", title: "Inchangé" },
+    ]);
   });
 
   test("quote buttons of old articles lead to the site's own quote form", () => {

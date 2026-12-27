@@ -154,8 +154,3 @@ export function correctPost<T extends CorrectablePost>(post: T): T {
   if (typeof post.content === "string") corrected.content = internalQuoteLinks(correctContent(post.content, correction).html);
   return corrected;
 }
-
-/** Applique les corrections à une liste d'articles (titres et extraits des listes). */
-export function correctPosts<T extends CorrectablePost>(posts: T[]): T[] {
-  return posts.map(correctPost);
-}
