@@ -33,3 +33,23 @@ export const leadIncome = (lead: Lead) => {
     ? meta.income_category
     : null;
 };
+
+/** Libellés lisibles des provenances enregistrées avec chaque demande. */
+const SOURCE_LABELS: Record<string, string> = {
+  devis_multistep: "Formulaire de devis",
+  devis_rapide: "Devis rapide",
+  simulateur: "Simulateur d'aides",
+  contact_form: "Page contact",
+  newsletter: "Newsletter",
+  home_lead_magnet: "Guide des aides (accueil)",
+  lead_magnet_aides2026: "Guide des aides",
+};
+export const sourceLabel = (source: string) =>
+  SOURCE_LABELS[source] ??
+  (source.startsWith("blog_")
+    ? "Guide des aides (blog)"
+    : source.startsWith("service-city-")
+      ? "Pages par ville"
+      : source.startsWith("pillar")
+        ? "Pages guides"
+        : source);

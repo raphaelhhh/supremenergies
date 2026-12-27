@@ -1,7 +1,29 @@
 // Données FICTIVES pour vérifier la mise en page du tableau de bord en développement
 // (/admin?demo). Jamais chargées en production : aucune vraie donnée ici.
 import type { AdminData } from "@/components/admin/types";
+import type { LiveFetcher } from "@/components/admin/live";
 import { lastDays } from "./admin-stats";
+
+/** Fil « En direct » FICTIF : des compteurs qui montent tout seuls, et une fausse demande. */
+export function demoLiveFetcher(): LiveFetcher {
+  let tick = 0;
+  const pages = ["/", "/services/pompe-a-chaleur", "/devis-gratuit", "/simulateur-aides"];
+  const totals = new Map<string, number>([["/|page_view", 37], ["/devis-gratuit|quote_click", 4], ["/|phone_click", 1]]);
+  return async () => {
+    tick++;
+    const day = lastDays(1)[0];
+    const page = pages[tick % pages.length];
+    totals.set(`${page}|page_view`, (totals.get(`${page}|page_view`) ?? 0) + 1 + (tick % 2));
+    if (tick % 3 === 0) totals.set(`${page}|quote_click`, (totals.get(`${page}|quote_click`) ?? 0) + 1);
+    return {
+      audience: [...totals].map(([key, total]) => {
+        const [page_path, event] = key.split("|");
+        return { day, page_path, event, total };
+      }),
+      leads: tick > 2 ? [{ id: "lead-direct", first_name: "Exemple", created_at: new Date().toISOString(), source: "devis", postal_code: "59000" }] : [],
+    };
+  };
+}
 
 export function demoData(): AdminData {
   let seed = 42;

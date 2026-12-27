@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { audiencePerDay, audienceTotals, countBy, countPerDay, lastDays, parisDay, sum, topPages } from "../src/lib/admin-stats";
+import { audienceDelta, audiencePerDay, audienceTotals, change, countBy, countPerDay, lastDays, parisDay, previousDays, sum, topPages } from "../src/lib/admin-stats";
 
 const rows = [
   { day: "2026-12-25", page_path: "/", event: "page_view", total: 10 },
@@ -31,6 +31,29 @@ describe("admin dashboard figures", () => {
       { path: "/", views: 15, quoteClicks: 2, phoneClicks: 0 },
       { path: "/contact", views: 7, quoteClicks: 0, phoneClicks: 1 },
     ]);
+  });
+
+  test("live activity is what was added between two reads", () => {
+    const before = [{ day: "2026-12-27", page_path: "/", event: "page_view", total: 10 }];
+    const after = [
+      { day: "2026-12-27", page_path: "/", event: "page_view", total: 13 },
+      { day: "2026-12-27", page_path: "/contact", event: "phone_click", total: 1 },
+      { day: "2026-12-27", page_path: "/blog", event: "page_view", total: 0 },
+    ];
+    expect(audienceDelta(before, after)).toEqual([
+      { day: "2026-12-27", page_path: "/", event: "page_view", total: 3 },
+      { day: "2026-12-27", page_path: "/contact", event: "phone_click", total: 1 },
+    ]);
+    expect(audienceDelta(after, after)).toEqual([]);
+    expect(audienceDelta(after, before)).toEqual([]); // un compteur ne recule jamais dans le fil
+  });
+
+  test("the comparison period sits just before, with the same length", () => {
+    expect(previousDays(["2027-01-01", "2027-01-02", "2027-01-03"])).toEqual(["2026-12-29", "2026-12-30", "2026-12-31"]);
+    expect(previousDays([])).toEqual([]);
+    expect(change(15, 10)).toBe(50);
+    expect(change(5, 10)).toBe(-50);
+    expect(change(5, 0)).toBeNull();
   });
 
   test("breakdown sorts by frequency and names missing values", () => {

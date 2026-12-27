@@ -88,3 +88,25 @@ export function countBy<T>(items: T[], label: (item: T) => string | null | undef
 }
 
 export const sum = (points: DayPoint[]) => points.reduce((total, p) => total + p.value, 0);
+
+/** Ce qui s'est ajouté aux compteurs entre deux lectures (jamais négatif). */
+export function audienceDelta(previous: AudienceRow[], current: AudienceRow[]): AudienceRow[] {
+  const key = (r: AudienceRow) => `${r.day}|${r.page_path}|${r.event}`;
+  const before = new Map(previous.map((r) => [key(r), r.total]));
+  return current
+    .map((r) => ({ ...r, total: r.total - (before.get(key(r)) ?? 0) }))
+    .filter((r) => r.total > 0);
+}
+
+/** Les jours qui précèdent immédiatement la période, en même nombre, du plus ancien au plus récent. */
+export function previousDays(days: string[]): string[] {
+  if (!days.length) return [];
+  const [y, m, d] = days[0].split("-").map(Number);
+  const first = Date.UTC(y, m - 1, d, 12);
+  return days.map((_, i) => new Date(first - (days.length - i) * 86400000).toISOString().slice(0, 10));
+}
+
+/** Évolution en pourcentage entre deux périodes ; null quand la période d'avant est vide. */
+export function change(current: number, previous: number): number | null {
+  return previous > 0 ? Math.round(((current - previous) / previous) * 100) : null;
+}

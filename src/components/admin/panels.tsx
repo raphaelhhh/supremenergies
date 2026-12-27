@@ -1,28 +1,74 @@
-import { CheckCircle2, ExternalLink, Loader2, Star, TriangleAlert } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CheckCircle2, ExternalLink, Loader2, Star, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   AUDIENCE_LABELS,
   audiencePerDay,
   audienceTotals,
+  change,
+  countBy,
   countPerDay,
   parisDay,
+  previousDays,
   topPages,
 } from "@/lib/admin-stats";
 import { withoutMergedPosts } from "@/lib/blog-consolidation";
 import DailyBars from "./DailyBars";
+import LivePanel from "./LivePanel";
+import type { LiveState } from "./live";
 import { ProfileBadge } from "./LeadsPanel";
-import { leadPhone, type AdminData } from "./types";
+import { leadPhone, sourceLabel, type AdminData } from "./types";
 
 const number = (n: number) => n.toLocaleString("fr-FR");
 const dateTime = (d: string) => new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 
-const Tile = ({ label, value, hint }: { label: string; value: string; hint?: string }) => (
+/** Évolution par rapport à la période d'avant. `undefined` : rien à comparer, on n'affiche rien. */
+const Trend = ({ value }: { value: number | null | undefined }) => {
+  if (value === undefined) return null;
+  if (value === null) return <div className="text-xs text-muted-foreground mt-1">Rien sur la période d'avant</div>;
+  const Icon = value < 0 ? ArrowDownRight : ArrowUpRight;
+  return (
+    <div
+      className={`mt-1 flex items-center gap-1 whitespace-nowrap text-xs font-medium ${value < 0 ? "text-destructive" : "text-supreme-primary"}`}
+      title="Par rapport à la période d'avant, de même durée"
+    >
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {value > 0 ? "+" : ""}{value} %
+    </div>
+  );
+};
+
+const Tile = ({ label, value, hint, trend }: { label: string; value: string; hint?: string; trend?: number | null }) => (
   <div className="border rounded-lg p-4 bg-card">
     <div className="text-3xl font-bold text-supreme-dark leading-none">{value}</div>
     <div className="text-sm text-muted-foreground mt-2">{label}</div>
     {hint && <div className="text-xs text-muted-foreground mt-1">{hint}</div>}
+    <Trend value={trend} />
   </div>
 );
+
+/** Répartition en barres horizontales, du plus fréquent au moins fréquent. */
+const Breakdown = ({ title, rows, empty }: { title: string; rows: [string, number][]; empty: string }) => {
+  const max = Math.max(1, ...rows.map(([, count]) => count));
+  const total = rows.reduce((sum, [, count]) => sum + count, 0);
+  return (
+    <section className="border rounded-lg bg-card p-5">
+      <h2 className="font-semibold mb-4">{title}</h2>
+      {rows.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{empty}</p>
+      ) : (
+        <ul className="space-y-2.5">
+          {rows.map(([name, count]) => (
+            <li key={name} className="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-3 text-sm">
+              <span className="truncate" title={name}>{name}</span>
+              <span className="h-2 rounded-r-[4px] bg-supreme-primary" style={{ width: `${(count / max) * 100}%`, minWidth: 2 }} />
+              <span className="tabular-nums text-muted-foreground">{number(count)} · {Math.round((count / total) * 100)} %</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+};
 
 const AudienceUnavailable = () => (
   <p className="border rounded-lg bg-muted/40 p-4 text-sm text-muted-foreground">
@@ -40,24 +86,34 @@ const AudienceScope = () => (
 
 type PanelProps = { data: AdminData; days: string[] };
 
-export const OverviewPanel = ({ data, days }: PanelProps) => {
+export const OverviewPanel = ({ data, days, live }: PanelProps & { live: LiveState }) => {
   const inPeriod = new Set(days);
+  const before = new Set(previousDays(days));
   const leads = data.leads.filter((l) => inPeriod.has(parisDay(l.created_at)));
   const simulations = data.simulations.filter((s) => inPeriod.has(parisDay(s.created_at)));
+  const leadsBefore = data.leads.filter((l) => before.has(parisDay(l.created_at))).length;
+  const simulationsBefore = data.simulations.filter((s) => before.has(parisDay(s.created_at))).length;
   const today = days[days.length - 1];
   const totals = data.audience ? audienceTotals(days, data.audience) : null;
+  const totalsBefore = data.audience ? audienceTotals([...before], data.audience) : null;
   const audienceValue = (event: string) => (totals ? number(totals[event] ?? 0) : "—");
+  const audienceTrend = (event: string) => (totals && totalsBefore ? change(totals[event] ?? 0, totalsBefore[event] ?? 0) : undefined);
 
   return (
     <div className="space-y-6">
+      <LivePanel state={live} />
+
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <Tile label="Demandes reçues" value={number(leads.length)} hint={`dont ${leads.filter((l) => parisDay(l.created_at) === today).length} aujourd'hui`} />
-        <Tile label="Simulations d'aides" value={number(simulations.length)} />
-        <Tile label="Pages consultées" value={audienceValue("page_view")} />
-        <Tile label="Clics « devis »" value={audienceValue("quote_click")} />
-        <Tile label="Clics téléphone" value={audienceValue("phone_click")} />
-        <Tile label="Formulaires envoyés" value={audienceValue("form_submit")} />
+        <Tile label="Demandes reçues" value={number(leads.length)} hint={`dont ${leads.filter((l) => parisDay(l.created_at) === today).length} aujourd'hui`} trend={change(leads.length, leadsBefore)} />
+        <Tile label="Simulations d'aides" value={number(simulations.length)} trend={change(simulations.length, simulationsBefore)} />
+        <Tile label="Pages consultées" value={audienceValue("page_view")} trend={audienceTrend("page_view")} />
+        <Tile label="Clics « devis »" value={audienceValue("quote_click")} trend={audienceTrend("quote_click")} />
+        <Tile label="Clics téléphone" value={audienceValue("phone_click")} trend={audienceTrend("phone_click")} />
+        <Tile label="Formulaires envoyés" value={audienceValue("form_submit")} trend={audienceTrend("form_submit")} />
       </div>
+      <p className="text-xs text-muted-foreground -mt-3">
+        Les pourcentages comparent avec les {days.length} jours qui précèdent la période affichée.
+      </p>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <DailyBars title="Demandes reçues par jour" unit="demandes" points={countPerDay(days, data.leads.map((l) => l.created_at))} />
@@ -68,6 +124,19 @@ export const OverviewPanel = ({ data, days }: PanelProps) => {
         )}
       </div>
       <AudienceScope />
+
+      <div className="grid lg:grid-cols-2 gap-6">
+        <Breakdown
+          title="D'où viennent les demandes"
+          rows={countBy(leads, (l) => sourceLabel(l.source))}
+          empty="Aucune demande sur la période"
+        />
+        <Breakdown
+          title="Pages où les demandes ont été faites"
+          rows={countBy(leads, (l) => l.page_path).slice(0, 8)}
+          empty="Aucune demande sur la période"
+        />
+      </div>
 
       <section>
         <h2 className="text-lg font-semibold mb-3">Dernières demandes</h2>
@@ -107,7 +176,7 @@ export const SimulationsPanel = ({ data }: { data: AdminData }) => (
             <td className="px-3 py-2"><ProfileBadge cat={s.income_category} /></td>
             <td className="px-3 py-2">{s.housing_type ?? "—"}</td>
             <td className="px-3 py-2 text-xs text-muted-foreground max-w-[280px]">{s.work_types?.join(", ") || "—"}</td>
-            <td className="px-3 py-2 whitespace-nowrap font-medium">{s.estimated_aid != null ? `${number(s.estimated_aid)} €` : "—"}</td>
+            <td className="px-3 py-2 whitespace-nowrap font-medium">{s.estimated_aid ? `${number(s.estimated_aid)} €` : "—"}</td>
             <td className="px-3 py-2 text-xs">
               <div>{s.email}</div>
               {s.phone && <a className="text-supreme-primary underline" href={`tel:${s.phone}`}>{s.phone}</a>}

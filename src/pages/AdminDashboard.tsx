@@ -7,7 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import LeadsPanel from "@/components/admin/LeadsPanel";
 import { AudiencePanel, ContentPanel, OverviewPanel, SimulationsPanel, SitePanel } from "@/components/admin/panels";
 import type { AdminData, SiteChange, SiteDeploy } from "@/components/admin/types";
-import { lastDays } from "@/lib/admin-stats";
+import { useLiveActivity, type LiveFetcher } from "@/components/admin/live";
+import { lastDays, parisDay, type AudienceRow } from "@/lib/admin-stats";
 import { MessageCircle } from "lucide-react";
 
 /** Rouvre, dans l'application Claude du Mac, la discussion où le site est suivi et modifié. */
@@ -28,12 +29,51 @@ async function github<J, T>(path: string, pick: (json: J) => T): Promise<T | nul
   }
 }
 
+/**
+ * Compteurs d'audience depuis une date. La base ne rend que 1 000 lignes par lecture :
+ * on lit donc page par page, dans un ordre fixe, pour ne rien perdre.
+ * null : ce compte n'a pas le droit de lecture (ou il n'y a encore aucun compteur).
+ */
+async function loadAudience(since: string, until?: string): Promise<AudienceRow[] | null> {
+  const rows: AudienceRow[] = [];
+  for (let from = 0; from < 100000; from += 1000) {
+    let query = supabase.from("site_audience_daily").select("day,page_path,event,total").gte("day", since);
+    if (until) query = query.lte("day", until);
+    const { data, error } = await query
+      .order("day", { ascending: false })
+      .order("page_path")
+      .order("event")
+      .range(from, from + 999);
+    if (error) return null;
+    rows.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  return rows.length ? rows : null;
+}
+
+/** Lecture légère pour le bloc « En direct » : compteurs du jour et demandes des dernières 36 heures. */
+const liveFetcher: LiveFetcher = async () => {
+  const today = parisDay(new Date());
+  const [audience, leads] = await Promise.all([
+    loadAudience(today, today),
+    supabase
+      .from("leads")
+      .select("id,first_name,created_at,source,postal_code")
+      .gte("created_at", new Date(Date.now() - 36 * 3600000).toISOString())
+      .order("created_at", { ascending: false })
+      .limit(200),
+  ]);
+  if (leads.error) throw new Error(leads.error.message);
+  return { audience, leads: leads.data ?? [] };
+};
+
 async function loadData(): Promise<AdminData> {
-  const since = lastDays(90)[0];
+  // 180 jours : la plus longue période affichée (90 jours) et celle d'avant, pour la comparaison.
+  const since = lastDays(180)[0];
   const [leads, simulations, audience, posts, testimonials, changes, deploy] = await Promise.all([
     supabase.from("leads").select("*").order("created_at", { ascending: false }).limit(1000),
     supabase.from("simulations").select("*").order("created_at", { ascending: false }).limit(500),
-    supabase.from("site_audience_daily").select("day,page_path,event,total").gte("day", since).limit(20000),
+    loadAudience(since),
     supabase.from("blog_posts").select("id,title,slug,published_at").eq("published", true).order("published_at", { ascending: false }),
     supabase.from("testimonials").select("id,name,city,service,rating").eq("published", true).order("display_order"),
     github<GithubCommit[], SiteChange[]>("/commits?per_page=12", (json) =>
@@ -53,8 +93,7 @@ async function loadData(): Promise<AdminData> {
   return {
     leads: leads.data ?? [],
     simulations: simulations.data ?? [],
-    // Sans droit de lecture, la base répond par une erreur ou par une liste vide.
-    audience: audience.error || !audience.data?.length ? null : audience.data,
+    audience,
     posts: posts.data ?? [],
     testimonials: testimonials.data ?? [],
     changes,
@@ -95,6 +134,23 @@ export default function AdminDashboard() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  // Bloc « En direct » : relit les compteurs du jour toutes les 20 secondes une fois la page prête.
+  const [fetcher, setFetcher] = useState<LiveFetcher | null>(null);
+  useEffect(() => {
+    if (state !== "ready") return;
+    if (import.meta.env.DEV && demo) {
+      void import("@/lib/admin-demo").then((m) => setFetcher(() => m.demoLiveFetcher()));
+      return;
+    }
+    setFetcher(() => liveFetcher);
+  }, [state, demo]);
+  // Une nouvelle demande dans le fil : on recharge les listes sans vider l'écran.
+  const reloadQuietly = useCallback(() => {
+    if (import.meta.env.DEV && demo) return;
+    void loadData().then(setData).catch((error) => console.error(error));
+  }, [demo]);
+  const live = useLiveActivity(fetcher, import.meta.env.DEV && demo ? 4000 : 20000, reloadQuietly);
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -177,7 +233,7 @@ export default function AdminDashboard() {
           <TabsTrigger value="content">Contenu</TabsTrigger>
           <TabsTrigger value="site">Site et outils</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview"><OverviewPanel data={data} days={days} /></TabsContent>
+        <TabsContent value="overview"><OverviewPanel data={data} days={days} live={live} /></TabsContent>
         <TabsContent value="leads"><LeadsPanel leads={data.leads} /></TabsContent>
         <TabsContent value="simulations"><SimulationsPanel data={data} /></TabsContent>
         <TabsContent value="audience"><AudiencePanel data={data} days={days} /></TabsContent>
