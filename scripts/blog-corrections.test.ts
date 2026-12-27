@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import corrections from "../src/data/blog-corrections.json";
-import { correctContent, correctPost, plainText, type Correction } from "../src/lib/blog-corrections";
+import { correctContent, correctPost, internalQuoteLinks, plainText, type Correction } from "../src/lib/blog-corrections";
 
 const ARTICLE = `<p>Le <strong>prix truc 2026</strong> est de 100 €. MaPrimeRénov' paie tout.</p>
 
@@ -75,6 +75,14 @@ describe("editorial corrections applied to blog articles", () => {
     expect(Object.keys(correctPost({ slug, title: "Ancien titre" }))).toEqual(["slug", "title"]);
   });
 
+  test("quote buttons of old articles lead to the site's own quote form", () => {
+    const button = `<a href="https://docs.google.com/forms/d/e/abc/viewform" target="_blank" rel="noopener noreferrer" style="x">Devis</a>`;
+    expect(internalQuoteLinks(button)).toBe(`<a href="/devis-gratuit" style="x">Devis</a>`);
+    expect(internalQuoteLinks(`<a href="https://france-renov.gouv.fr/" target="_blank">x</a>`)).toContain("france-renov.gouv.fr");
+    // Vaut aussi pour un article qui n'a aucune autre correction.
+    expect(correctPost({ slug: "article-sans-correction", content: button }).content).toContain(`href="/devis-gratuit"`);
+  });
+
   test("corrections never present the company as RGE, promise an aid or keep a closed scheme alive", () => {
     for (const [slug, raw] of Object.entries(corrections as Record<string, Correction>)) {
       const written = [raw.title, raw.metaDescription, raw.excerpt, raw.intro, ...Object.values(raw.sections ?? {}), ...Object.values(raw.blocks ?? {}), ...Object.values(raw.elements ?? {}), ...Object.values(raw.rename ?? {}), ...(raw.phrases ?? []).map(([, to]) => to)]
@@ -85,8 +93,8 @@ describe("editorial corrections applied to blog articles", () => {
       expect([slug, /garanti[rt]? l'obtention|aide garantie|70 000/.test(text)]).toEqual([slug, false]);
       if (raw.title) expect([slug, raw.title.length <= 75]).toEqual([slug, true]);
       if (raw.metaDescription) expect([slug, raw.metaDescription.length <= 160]).toEqual([slug, true]);
-      // Les seules mentions de 2026 sont des dates précises (11 et 27 décembre).
-      expect([slug, text.replace(/\d+ décembre 2026/g, "").includes("2026")]).toEqual([slug, false]);
+      // Les seules mentions de 2026 sont des dates précises (« 11 décembre 2026 », « 1er janvier 2026 »).
+      expect([slug, text.replace(/\d+(er)? [a-zéû]+ 2026/g, "").includes("2026")]).toEqual([slug, false]);
     }
   });
 });

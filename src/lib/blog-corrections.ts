@@ -130,16 +130,28 @@ type CorrectablePost = {
   updated_at?: string | null;
 };
 
+/**
+ * Les anciens articles envoyaient « Demander un devis gratuit » vers un formulaire Google.
+ * Toutes les demandes de devis passent par le formulaire du site (voir AGENTS.md).
+ */
+export function internalQuoteLinks(html: string): string {
+  return html.replace(/href="https:\/\/docs\.google\.com\/forms\/[^"]*"(\s+target="_blank")?(\s+rel="[^"]*")?/g, 'href="/devis-gratuit"');
+}
+
 /** Un article tel qu'il doit être affiché : titre, description et passages corrigés. */
 export function correctPost<T extends CorrectablePost>(post: T): T {
   const correction = correctionFor(post.slug);
-  if (!correction) return post;
+  if (!correction) {
+    if (typeof post.content !== "string") return post;
+    const content = internalQuoteLinks(post.content);
+    return content === post.content ? post : { ...post, content };
+  }
   const corrected: T = { ...post };
   if (correction.title && "title" in post) corrected.title = correction.title;
   if (correction.excerpt && "excerpt" in post) corrected.excerpt = correction.excerpt;
   if (correction.metaDescription && "meta_description" in post) corrected.meta_description = correction.metaDescription;
   if (correction.updatedAt && "updated_at" in post) corrected.updated_at = `${correction.updatedAt}T12:00:00+00:00`;
-  if (typeof post.content === "string") corrected.content = correctContent(post.content, correction).html;
+  if (typeof post.content === "string") corrected.content = internalQuoteLinks(correctContent(post.content, correction).html);
   return corrected;
 }
 
