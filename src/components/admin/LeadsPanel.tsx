@@ -100,30 +100,30 @@ const LeadsPanel = ({ leads }: { leads: Lead[] }) => {
           <thead className="bg-muted/50 text-left">
             <tr>
               {["Date", "Nom", "Téléphone", "Email", "CP", "Source", "Profil", "Détails", "Relance"].map((h) => (
-                <th key={h} className="px-3 py-2 font-semibold">{h}</th>
+                <th key={h} className="px-2 py-2 font-semibold">{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {filtered.map((l) => (
               <tr key={l.id} className="border-t hover:bg-muted/30">
-                <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">
+                <td className="px-2 py-2 whitespace-nowrap text-muted-foreground">
                   {new Date(l.created_at).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" })}
                 </td>
-                <td className="px-3 py-2 font-medium">{l.first_name ?? "—"}</td>
-                <td className="px-3 py-2 whitespace-nowrap">
+                <td className="px-2 py-2 font-medium">{l.first_name ?? "—"}</td>
+                <td className="px-2 py-2 whitespace-nowrap">
                   {leadPhone(l) ? (
                     <a className="text-supreme-primary underline" href={`tel:${leadPhone(l)}`}>{leadPhone(l)}</a>
                   ) : "—"}
                 </td>
-                <td className="px-3 py-2 min-w-[180px] max-w-[240px] [overflow-wrap:anywhere]">{l.email ?? "—"}</td>
-                <td className="px-3 py-2">{l.postal_code ?? "—"}</td>
-                <td className="px-3 py-2"><Badge variant="secondary">{l.source}</Badge></td>
-                <td className="px-3 py-2"><ProfileBadge cat={leadIncome(l)} /></td>
-                <td className="px-3 py-2 text-xs text-muted-foreground w-[260px] min-w-[200px] max-w-[260px]">
+                <td className="px-2 py-2 min-w-[180px] max-w-[240px] [overflow-wrap:anywhere]">{l.email ?? "—"}</td>
+                <td className="px-2 py-2">{l.postal_code ?? "—"}</td>
+                <td className="px-2 py-2"><Badge variant="secondary">{l.source}</Badge></td>
+                <td className="px-2 py-2"><ProfileBadge cat={leadIncome(l)} /></td>
+                <td className="px-2 py-2 text-xs text-muted-foreground w-[240px] min-w-[200px] max-w-[240px]">
                   <DetailsCell text={l.message ?? l.page_path ?? "—"} />
                 </td>
-                <td className="px-3 py-2 text-xs">
+                <td className="px-2 py-2 text-xs">
                   {l.followup_sent_at ? (
                     <Badge>envoyée</Badge>
                   ) : l.followup_due_at ? (
