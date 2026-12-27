@@ -40,6 +40,13 @@ function seoPlugin() {
           { stdio: "inherit" },
         );
         if (hosted.status !== 0) throw new Error("[static-host] failed");
+        // Remplit chaque page avec son vrai contenu, lu dans un navigateur. Jamais bloquant.
+        const filled = spawnSync(
+          "node",
+          [path.resolve(__dirname, "scripts/prerender-content.mjs")],
+          { stdio: "inherit", timeout: 15 * 60 * 1000 },
+        );
+        if (filled.status !== 0) console.warn("[prerender-content] failed (non-blocking)");
       }
     },
   };

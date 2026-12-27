@@ -37,6 +37,11 @@ jobs:
           pages=$(find dist -name "*.html" | wc -l)
           echo "$pages pages"
           test "$pages" -ge 300
+          # Pages livrées avec leur contenu (scripts/prerender-content.mjs). Simple constat :
+          # si Chrome manque un jour, le site se met quand même en ligne, pages non remplies.
+          filled=$(grep -rl 'id="main-content"' dist --include="*.html" | wc -l)
+          echo "$filled pages remplies avec leur contenu"
+          if [ "$filled" -lt 250 ]; then echo "::warning::Seulement $filled pages livrées avec leur contenu (attendu : environ 300)"; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

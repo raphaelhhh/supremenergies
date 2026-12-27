@@ -1,4 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
+import InitialContent from "@/components/InitialContent";
+import { initialContentFor } from "@/lib/prerender";
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
@@ -63,6 +65,9 @@ const BlogCategoryPage = () => {
       author: { "@type": "Organization", name: p.author },
     })),
   };
+
+  // Page arrivée déjà remplie : on garde son contenu le temps que la liste se recharge.
+  if (isLoading && initialContentFor(window.location.pathname)) return <InitialContent fallback={null} />;
 
   return (
     <div>

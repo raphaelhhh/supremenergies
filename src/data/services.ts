@@ -18,7 +18,7 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
     name: "Pompe à chaleur",
     shortName: "PAC",
     intro:
-      "Installation de pompes à chaleur air/eau, air/air et géothermiques. Réduisez votre facture de chauffage de 50 à 75% et améliorez votre confort toute l'année.",
+      "Installation de pompes à chaleur air/eau, air/air et géothermiques, par nos équipes. Réduisez votre facture de chauffage et gagnez en confort toute l'année.",
     keywords: ["installation pompe à chaleur", "PAC air/eau", "PAC air/air"],
     benefits: [
       "Facture de chauffage divisée par deux en moyenne (étude ADEME 2025, PAC air/eau)",

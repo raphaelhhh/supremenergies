@@ -1,4 +1,5 @@
 
+import InitialContent from "@/components/InitialContent";
 import { useEffect, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -171,10 +172,15 @@ const BlogPost = () => {
     new Date(dateStr).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   if (isLoading) {
+    // Page arrivée déjà remplie : on garde l'article affiché le temps qu'il se recharge.
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500 text-lg">Chargement...</p>
-      </div>
+      <InitialContent
+        fallback={
+          <div className="min-h-screen flex items-center justify-center">
+            <p className="text-gray-500 text-lg">Chargement...</p>
+          </div>
+        }
+      />
     );
   }
 

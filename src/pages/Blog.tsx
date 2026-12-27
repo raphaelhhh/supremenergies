@@ -1,4 +1,6 @@
 
+import InitialContent from "@/components/InitialContent";
+import { initialContentFor } from "@/lib/prerender";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useQuery } from "@tanstack/react-query";
@@ -67,6 +69,9 @@ const Blog = () => {
       "author": { "@type": "Organization", "name": p.author }
     }))
   };
+
+  // Page arrivée déjà remplie : on garde son contenu le temps que la liste se recharge.
+  if (isLoading && initialContentFor(window.location.pathname)) return <InitialContent fallback={null} />;
 
   return (
     <div>

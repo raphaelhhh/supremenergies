@@ -19,6 +19,8 @@ import { loadMetaPixel } from "./lib/meta-pixel";
 import { onConsentChange } from "./lib/consent";
 import AudienceTracker from "./components/AudienceTracker";
 import ScrollToTop from "@/components/ScrollToTop";
+import InitialContent from "@/components/InitialContent";
+import { isPrerendering } from "@/lib/prerender";
 import blogConsolidation from "./data/blog-consolidation.json";
 
 // Chaque page est chargée seulement quand on l'ouvre : la page d'accueil n'embarque plus
@@ -75,6 +77,8 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
+    // Pendant la fabrication des pages, aucun outil de publicité ne doit se charger.
+    if (isPrerendering) return;
     const load = () => { void loadGoogleAds(); void loadMetaPixel(); };
     load();
     return onConsentChange(load);
@@ -88,12 +92,12 @@ const App = () => {
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
-          <AudienceTracker />
+          {!isPrerendering && <AudienceTracker />}
           <div className="flex flex-col min-h-screen">
             <Navbar />
             <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:bg-background focus:p-3 focus:text-foreground">Aller au contenu</a>
             <main id="main-content" tabIndex={-1} className="flex-grow">
-              <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+              <Suspense fallback={<InitialContent fallback={<div className="min-h-screen" aria-busy="true" />} />}>
               <Routes>
                 <Route path="/" element={<Index />} />
                 <Route path="/about" element={<About />} />
@@ -142,8 +146,8 @@ const App = () => {
             <Footer />
             <StickyMobileCTA />
             <ScrollCTA />
-            <ExitIntentPopup />
-            <CookieBanner />
+            {!isPrerendering && <ExitIntentPopup />}
+            {!isPrerendering && <CookieBanner />}
           </div>
         </BrowserRouter>
       </TooltipProvider>
