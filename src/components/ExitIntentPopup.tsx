@@ -4,12 +4,12 @@ import { X, Sparkles, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STORAGE_KEY = "supreme_exit_intent_seen_v1";
+const SHOW_AFTER_MS = 15000; // fallback mobile : si pas de mouseleave après 15s
 
 /**
  * Popup exit-intent : se déclenche quand le curseur quitte la fenêtre par le haut
- * (intention de fermer l'onglet). Affiché 1 fois par 7 jours.
- * Sur téléphone il n'y a pas de curseur : la fenêtre ne s'ouvre pas, pour ne pas
- * couper la lecture ; la barre « Appeler / Devis gratuit » du bas la remplace.
+ * (intention de fermer l'onglet) OU après 15s sur mobile. Affiché 1 fois par 7 jours.
+ * Push le visiteur vers le simulateur d'aides → capture lead.
  */
 const ExitIntentPopup = () => {
   const [open, setOpen] = useState(false);
@@ -49,7 +49,13 @@ const ExitIntentPopup = () => {
     };
 
     document.addEventListener("mouseleave", onMouseLeave);
-    return () => document.removeEventListener("mouseleave", onMouseLeave);
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const timer = isMobile ? window.setTimeout(trigger, SHOW_AFTER_MS) : null;
+
+    return () => {
+      document.removeEventListener("mouseleave", onMouseLeave);
+      if (timer) window.clearTimeout(timer);
+    };
   }, [isBlocked, location.pathname]);
 
   if (!open) return null;
