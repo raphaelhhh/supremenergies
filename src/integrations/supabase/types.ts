@@ -19,6 +19,7 @@ export type Database = {
           id: boolean
           token: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           token?: string
@@ -46,6 +47,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string
           category?: string | null
@@ -88,6 +90,7 @@ export type Database = {
           id: string
           notice_version: string
         }
+        ComputedFields: never
         Insert: {
           advertising: boolean
           analytics: boolean
@@ -119,6 +122,7 @@ export type Database = {
           postal_code: string | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           consent?: boolean
           created_at?: string
@@ -164,6 +168,7 @@ export type Database = {
           result: Json | null
           work_types: string[] | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -201,6 +206,7 @@ export type Database = {
           page_path: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           day: string
           event: string
@@ -232,6 +238,7 @@ export type Database = {
           updated_at: string
           verification_source: string | null
         }
+        ComputedFields: never
         Insert: {
           city: string
           content: string
@@ -273,6 +280,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
