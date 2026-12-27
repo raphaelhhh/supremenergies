@@ -13,6 +13,22 @@ export const ProfileBadge = ({ cat }: { cat?: string | null }) => {
   return <Badge className="bg-muted text-muted-foreground border-transparent">Profil inconnu</Badge>;
 };
 
+/** Message d'un lead : trois lignes au plus, le reste se déplie à la demande. */
+const DetailsCell = ({ text }: { text: string }) => {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 110;
+  return (
+    <div className="break-words">
+      <p className={open || !long ? "whitespace-pre-line" : "line-clamp-3"}>{text}</p>
+      {long && (
+        <button type="button" onClick={() => setOpen(!open)} className="mt-1 font-medium text-supreme-primary underline">
+          {open ? "Réduire" : "Voir tout"}
+        </button>
+      )}
+    </div>
+  );
+};
+
 const csvCell = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
 const LeadsPanel = ({ leads }: { leads: Lead[] }) => {
@@ -55,7 +71,8 @@ const LeadsPanel = ({ leads }: { leads: Lead[] }) => {
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <input
           type="search"
-          placeholder="Rechercher (nom, téléphone, email, code postal…)"
+          placeholder="Nom, téléphone, email ou code postal"
+          aria-label="Rechercher un lead"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-full md:w-96 px-3 py-2 border rounded-md bg-background"
@@ -99,11 +116,13 @@ const LeadsPanel = ({ leads }: { leads: Lead[] }) => {
                     <a className="text-supreme-primary underline" href={`tel:${leadPhone(l)}`}>{leadPhone(l)}</a>
                   ) : "—"}
                 </td>
-                <td className="px-3 py-2">{l.email ?? "—"}</td>
+                <td className="px-3 py-2 min-w-[180px] max-w-[240px] [overflow-wrap:anywhere]">{l.email ?? "—"}</td>
                 <td className="px-3 py-2">{l.postal_code ?? "—"}</td>
                 <td className="px-3 py-2"><Badge variant="secondary">{l.source}</Badge></td>
                 <td className="px-3 py-2"><ProfileBadge cat={leadIncome(l)} /></td>
-                <td className="px-3 py-2 text-xs text-muted-foreground max-w-[320px]">{l.message ?? l.page_path ?? "—"}</td>
+                <td className="px-3 py-2 text-xs text-muted-foreground w-[260px] min-w-[200px] max-w-[260px]">
+                  <DetailsCell text={l.message ?? l.page_path ?? "—"} />
+                </td>
                 <td className="px-3 py-2 text-xs">
                   {l.followup_sent_at ? (
                     <Badge>envoyée</Badge>

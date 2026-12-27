@@ -12,6 +12,9 @@ export function demoData(): AdminData {
   const profiles = ["bleu", "jaune", "violet", "rose"];
   const pages = ["/", "/services/pompe-a-chaleur", "/devis-gratuit", "/simulateur-aides", "/zones/lille", "/blog", "/contact"];
 
+  const LONG_MESSAGE =
+    "Sujet : devis | Message d'exemple volontairement long, pour vérifier que le tableau reste lisible quand un visiteur écrit plusieurs phrases. " +
+    "Il contient aussi une adresse très longue https://exemple.fr/une-adresse-sans-espace-qui-pourrait-elargir-la-colonne et se termine ici.";
   const leads: AdminData["leads"] = [];
   const simulations: AdminData["simulations"] = [];
   const audience: NonNullable<AdminData["audience"]> = [];
@@ -20,7 +23,7 @@ export function demoData(): AdminData {
       const n = leads.length + 1;
       leads.push({
         id: `lead-${n}`, created_at: at(day), consent: true, email: `exemple${n}@exemple.fr`, first_name: `Exemple ${n}`,
-        followup_due_at: null, followup_sent_at: null, message: null, page_path: pages[n % pages.length],
+        followup_due_at: null, followup_sent_at: null, message: n % 4 === 0 ? LONG_MESSAGE : null, page_path: pages[n % pages.length],
         postal_code: String(59000 + (n % 40) * 10), source: sources[n % sources.length],
         metadata: { phone: `06 00 00 00 ${String(n % 100).padStart(2, "0")}`, income_category: profiles[n % 4] },
       });

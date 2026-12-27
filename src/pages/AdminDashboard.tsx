@@ -104,11 +104,11 @@ export default function AdminDashboard() {
     </Helmet>
   );
 
-  if (state === "loading") return <div className="container py-16 text-center text-muted-foreground">{head}Chargement…</div>;
+  if (state === "loading") return <div className="container pt-28 pb-16 text-center text-muted-foreground">{head}Chargement…</div>;
 
   if (state === "denied" || state === "error") {
     return (
-      <div className="container py-16 max-w-xl mx-auto text-center space-y-4">
+      <div className="container pt-28 pb-16 max-w-xl mx-auto text-center space-y-4">
         {head}
         <h1 className="text-2xl font-bold">{state === "denied" ? "Accès refusé" : "Chargement impossible"}</h1>
         <p className="text-muted-foreground">
@@ -127,7 +127,7 @@ export default function AdminDashboard() {
   if (!data) return null;
 
   return (
-    <div className="container py-10 max-w-7xl">
+    <div className="container pt-24 pb-10 max-w-7xl">
       {head}
       {demo && (
         <p className="mb-6 rounded-md border border-supreme-accent bg-supreme-accent/10 px-4 py-2 text-sm font-medium">
