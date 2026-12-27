@@ -1,4 +1,5 @@
 
+import { correctPost } from "@/lib/blog-corrections";
 import InitialContent from "@/components/InitialContent";
 import { useEffect, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
@@ -121,7 +122,8 @@ const BlogPost = () => {
         .eq("published", true)
         .maybeSingle();
       if (error) throw error;
-      return data;
+      // Titre, description et passages mis à jour depuis la rédaction de l'article.
+      return data ? correctPost(data) : data;
     },
   });
 

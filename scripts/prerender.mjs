@@ -45,6 +45,7 @@ async function loadSiteData() {
           'export { serviceCatalog } from "./src/data/services.ts";',
           'export { BLOG_CATEGORIES } from "./src/lib/blog-categories.ts";',
           'export { getZoneStats, zoneHighlights, serviceCityHighlight } from "./src/lib/zone-stats.ts";',
+          'export { correctPost } from "./src/lib/blog-corrections.ts";',
         ].join("\n"),
         resolveDir: resolve(__dirname, ".."),
         loader: "ts",
@@ -61,6 +62,8 @@ async function loadSiteData() {
       zones: Object.values(data.zones),
       services: Object.values(data.serviceCatalog),
       categories: data.BLOG_CATEGORIES,
+      // Titres, descriptions et passages corrigés des articles (src/data/blog-corrections.json).
+      correctPost: data.correctPost,
       // Chiffres publics par ville (INSEE, ADEME) : mêmes phrases que sur les pages.
       zoneStats: {
         get: data.getZoneStats,
@@ -70,7 +73,7 @@ async function loadSiteData() {
     };
   } catch (error) {
     console.warn(`[prerender] données du site non chargées (${error.message}) : villes principales seulement`);
-    return { zones: FALLBACK_ZONES, services: [], categories: [], zoneStats: null };
+    return { zones: FALLBACK_ZONES, services: [], categories: [], zoneStats: null, correctPost: (post) => post };
   }
 }
 
@@ -375,7 +378,7 @@ async function prerenderGuides() {
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw new Error(`Guide fetch failed: ${response.status}`);
-  const posts = await response.json();
+  const posts = (await response.json()).map(siteData.correctPost);
   if (posts.length !== blogConsolidation.guideSlugs.length) {
     throw new Error("An optimized guide is missing from published content");
   }
@@ -418,7 +421,7 @@ async function prerenderBlogPosts() {
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw new Error(`Blog fetch failed: ${response.status}`);
-  const posts = await response.json();
+  const posts = (await response.json()).map(siteData.correctPost);
   for (const post of posts) {
     const path = `/blog/${post.slug}`;
     if (!post.slug || !post.title) continue;

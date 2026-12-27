@@ -186,7 +186,17 @@ ${inner}
 }
 
 const today = new Date().toISOString().split("T")[0];
-const posts = (await fetchBlogPosts()).filter((post) => !Object.hasOwn(blogConsolidation.redirects, `/blog/${post.slug}`));
+// Un article corrigé dans src/data/blog-corrections.json a changé ce jour-là : sa date de
+// dernière modification doit le dire, pour que les moteurs de recherche le relisent.
+const blogCorrections = JSON.parse(readFileSync(new URL("../src/data/blog-corrections.json", import.meta.url), "utf8"));
+const posts = (await fetchBlogPosts())
+  .filter((post) => !Object.hasOwn(blogConsolidation.redirects, `/blog/${post.slug}`))
+  .map((post) => {
+    const corrected = blogCorrections[post.slug]?.updatedAt;
+    const current = post.updated_at || post.published_at;
+    if (!corrected || (current && new Date(current) >= new Date(`${corrected}T12:00:00Z`))) return post;
+    return { ...post, updated_at: `${corrected}T12:00:00Z` };
+  });
 
 // 1) Sous-sitemap : pages statiques (lastmod réel par page)
 const staticEntries = STATIC_URLS.map((u) =>
