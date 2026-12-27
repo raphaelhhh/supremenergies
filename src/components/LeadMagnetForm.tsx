@@ -34,10 +34,12 @@ const trackEvent = (event: string, data: Record<string, unknown> = {}) => {
   void trackAnalyticsEvent(event, data);
 };
 
+const GUIDE_URL = "/guide-aides-renovation-2027.pdf";
+
 const LeadMagnetForm = ({
   source = "lead_magnet_aides2026",
   compact = false,
-  title = "Recevez gratuitement le Guide Aides Rénovation 2026",
+  title = "Recevez gratuitement le Guide Aides Rénovation 2027",
   subtitle = "MaPrimeRénov', primes CEE, éco-PTZ et TVA réduite : guide PDF gratuit. Aides soumises à conditions et à confirmation.",
 }: Props) => {
   const [firstName, setFirstName] = useState("");
@@ -84,7 +86,9 @@ const LeadMagnetForm = ({
         },
       );
       if (fnErr) throw fnErr;
-      const url = (data as { download_url?: string })?.download_url ?? "/guide-aides-renovation-2026.pdf";
+      // La fonction serveur peut encore renvoyer l'ancien nom de fichier : même contenu, on sert le nom 2027.
+      const serverUrl = (data as { download_url?: string })?.download_url;
+      const url = !serverUrl || serverUrl.includes("2026") ? GUIDE_URL : serverUrl;
       setGuideEmailed((data as { guide_emailed?: boolean })?.guide_emailed === true);
 
       trackEvent("lead_magnet_submit", { source });
@@ -99,7 +103,7 @@ const LeadMagnetForm = ({
       // Trigger download
       const a = document.createElement("a");
       a.href = url;
-      a.download = "guide-aides-renovation-2026.pdf";
+      a.download = "guide-aides-renovation-2027.pdf";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -124,7 +128,7 @@ const LeadMagnetForm = ({
             : ""}
           . Si rien ne se passe,{" "}
           <a
-            href="/guide-aides-renovation-2026.pdf"
+            href={GUIDE_URL}
             className="text-supreme-primary underline"
             download
           >

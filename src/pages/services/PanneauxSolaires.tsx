@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
 const faqItems = [
-  { question: "Combien coûte une installation de panneaux solaires ?", answer: "Une installation de 3 kWc (environ 8 panneaux) coûte entre 7 000 et 10 000 €. Avec la prime à l'autoconsommation et les aides locales, le retour sur investissement est de 8 à 12 ans pour une durée de vie de 30 ans." },
+  { question: "Combien coûte une installation de panneaux solaires ?", answer: "Une installation de 3 kWc (environ 8 panneaux) coûte entre 7 000 et 10 000 €. Le temps de retour dépend de votre consommation, de votre toiture et des aides en vigueur : il se calcule au cas par cas." },
   { question: "Autoconsommation ou revente totale ?", answer: "L'autoconsommation est idéale si vous êtes présent la journée. La revente totale offre des revenus garantis pendant 20 ans. Nous analysons votre profil de consommation pour vous recommander la meilleure option." },
   { question: "Quelle surface de toiture faut-il ?", answer: "Environ 16 à 20 m² pour une installation de 3 kWc. L'orientation idéale est plein sud avec une inclinaison de 30°, mais les orientations est-ouest fonctionnent aussi avec un rendement légèrement inférieur." },
   { question: "Les panneaux solaires fonctionnent-ils en Île-de-France ?", answer: "Oui, l'Île-de-France bénéficie d'un ensoleillement suffisant pour une installation rentable. Une installation de 3 kWc produit environ 3 000 à 3 500 kWh/an en région parisienne." }
@@ -82,7 +82,7 @@ const PanneauxSolaires = () => {
                 Les panneaux solaires photovoltaïques convertissent la lumière du soleil en électricité. C'est une énergie 100% renouvelable, gratuite et disponible partout en France.
               </p>
               <p className="text-lg mb-6 text-gray-700">
-                Avec la hausse constante du prix de l'électricité (+50% en 5 ans), installer des panneaux solaires est un investissement de plus en plus rentable, avec un retour sur investissement de 8 à 12 ans.
+                Avec la hausse du prix de l'électricité ces dernières années, produire une partie de son électricité devient plus intéressant. La rentabilité se calcule au cas par cas, selon votre toiture et votre consommation.
               </p>
 
               <h3 className="text-xl font-semibold mb-4">Deux modèles économiques</h3>

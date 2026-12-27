@@ -8,6 +8,10 @@ import InternalLinksHub from "@/components/InternalLinksHub";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ThermometerSun, Home, Droplets, SunMedium, Building, CheckCircle2, ArrowRight } from "lucide-react";
+import photoIsolation from "./travailleur-lunettes-protection-respirateur-isolant-isolant-laine-roche-dans-cadre-bois-pour-futurs-murs-maison-pour-barriere-contre-froid-concept-accueil-economie-construction-renovation-chaleureux-confortable_127089-6625.avif";
+import photoHautDePage from "./coup-moyen-personnes-travaillant-casques_23-2149343697.avif";
+import photoPompeAChaleur from "./gettyimages-2160605901-612x612.jpg";
+import photoEauChaude from "@/assets/eau-chaude-sanitaire.webp";
 
 const Services = () => {
   const location = useLocation();
@@ -80,7 +84,7 @@ const Services = () => {
         subtitle="Des solutions complètes et efficaces pour réduire votre consommation d'énergie et améliorer votre confort."
         buttonText="Demander un devis"
         buttonLink="/contact"
-        imageSrc="https://raw.githubusercontent.com/raphaelhhh/supremenergies/main/src/pages/coup-moyen-personnes-travaillant-casques_23-2149343697.avif" // Image d'isolation par l'extérieur que vous avez fournie
+        imageSrc={photoHautDePage}
         imageAlt="Isolation thermique par l'extérieur et des combles"
       />
 
@@ -129,7 +133,7 @@ const Services = () => {
                   <CheckCircle2 className="h-6 w-6 text-supreme-primary mr-2 flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-medium">Isolation des combles</span>
-                    <p className="text-gray-600">Réduisez jusqu'à 30% de vos pertes de chaleur grâce à une isolation performante des combles.</p>
+                    <p className="text-gray-600">Réduisez vos pertes de chaleur grâce à une isolation performante des combles.</p>
                   </div>
                 </li>
                 <li className="flex items-start">
@@ -163,8 +167,10 @@ const Services = () => {
             </div>
             <div className="rounded-lg overflow-hidden shadow-xl">
               <img 
-                src="https://github.com/raphaelhhh/supremenergies/raw/main/src/pages/travailleur-lunettes-protection-respirateur-isolant-isolant-laine-roche-dans-cadre-bois-pour-futurs-murs-maison-pour-barriere-contre-froid-concept-accueil-economie-construction-renovation-chaleureux-confortable_127089-6625.avif" 
+                src={photoIsolation}
                 alt="Isolation Thermique par l'extérieur"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -178,8 +184,12 @@ const Services = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="order-2 md:order-1 rounded-lg overflow-hidden shadow-xl">
               <img 
-                src="https://raw.githubusercontent.com/raphaelhhh/supremenergies/main/src/pages/gettyimages-2160605901-612x612.jpg" 
+                src={photoPompeAChaleur}
                 alt="Pompes à Chaleur"
+                width={612}
+                height={408}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -243,7 +253,7 @@ const Services = () => {
                 <h2 className="text-3xl md:text-4xl font-bold text-supreme-primary">Eau Chaude Sanitaire</h2>
               </div>
               <p className="text-lg mb-6 text-gray-700">
-                La production d'eau chaude sanitaire peut représenter jusqu'à 30% de votre consommation d'énergie. Nos solutions permettent de réduire cette consommation tout en garantissant votre confort au quotidien.
+                La production d'eau chaude sanitaire pèse dans votre consommation d'énergie. Nos solutions permettent de réduire cette consommation tout en garantissant votre confort au quotidien.
               </p>
               <h3 className="text-xl font-semibold mb-4">Nos solutions pour l'eau chaude sanitaire :</h3>
               <ul className="space-y-3 mb-8">
@@ -284,7 +294,11 @@ const Services = () => {
               </Button>
             </div>
             <div className="rounded-lg overflow-hidden shadow-xl">
-                  <img src="https://raw.githubusercontent.com/raphaelhhh/supremenergies/main/src/pages/images_upscayl_5x_ultramix-balanced-4x.png" alt="Eau Chaude Sanitaire"
+                  <img src={photoEauChaude} alt="Eau Chaude Sanitaire"
+                width={1100}
+                height={892}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />   
             </div>

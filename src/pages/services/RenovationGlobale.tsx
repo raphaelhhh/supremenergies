@@ -30,7 +30,7 @@ const RenovationGlobale = () => {
       "address": { "@type": "PostalAddress", "streetAddress": "55 rue Cartier Bresson", "addressLocality": "Pantin", "postalCode": "93500", "addressCountry": "FR" }
     },
     "areaServed": "Île-de-France",
-    "description": "Rénovation énergétique globale : isolation + chauffage + ventilation en un seul chantier. Économies de 60 à 80%. Aides bonifiées.",
+    "description": "Rénovation énergétique globale : isolation + chauffage + ventilation en un seul chantier. Aides bonifiées.",
     "serviceType": "Rénovation énergétique globale"
   };
 
@@ -53,10 +53,10 @@ const RenovationGlobale = () => {
       ]} />
       <Helmet>
         <title>Rénovation Globale en Île-de-France | SupremEnergies</title>
-        <meta name="description" content="Rénovation énergétique globale en Île-de-France. Isolation + chauffage + ventilation en un seul chantier. Économies de 60 à 80%. Aides bonifiées MaPrimeRénov' jusqu'à 63 000 €. Devis gratuit." />
+        <meta name="description" content="Rénovation énergétique globale en Île-de-France. Isolation + chauffage + ventilation en un seul chantier. Aides bonifiées MaPrimeRénov' jusqu'à 63 000 €. Devis gratuit." />
         <link rel="canonical" href="https://supremenergies.com/services/renovation-globale" />
         <meta property="og:title" content="Rénovation Globale en Île-de-France | SupremEnergies" />
-        <meta property="og:description" content="Rénovation globale : isolation + chauffage + ventilation. Économies de 60 à 80%. Devis gratuit." />
+        <meta property="og:description" content="Rénovation globale : isolation + chauffage + ventilation en un seul chantier. Devis gratuit." />
         <meta property="og:url" content="https://supremenergies.com/services/renovation-globale" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
@@ -65,7 +65,7 @@ const RenovationGlobale = () => {
 
       <Hero
         title="Rénovation Énergétique Globale"
-        subtitle="Traitez tous les postes de déperdition en un seul chantier et économisez 60 à 80% sur vos factures."
+        subtitle="Traitez tous les postes de déperdition en un seul chantier pour réduire durablement vos factures."
         buttonText="Demander un diagnostic gratuit"
         buttonLink="/contact"
         imageSrc={renovationGlobaleHero}
@@ -89,7 +89,7 @@ const RenovationGlobale = () => {
               <h3 className="text-xl font-semibold mb-4">Les avantages de la rénovation globale</h3>
               <ul className="space-y-3 mb-8">
                 {[
-                  { title: "Performance maximale", desc: "Les travaux se complètent et s'optimisent mutuellement pour des économies de 60 à 80%." },
+                  { title: "Performance maximale", desc: "Les travaux se complètent et s'optimisent mutuellement." },
                   { title: "Aides bonifiées", desc: "MaPrimeRénov' Parcours accompagné : jusqu'à 63 000 € selon vos revenus et le gain énergétique." },
                   { title: "Un seul chantier coordonné", desc: "Moins de dérangement, des délais optimisés, un seul interlocuteur." },
                   { title: "Valorisation immobilière", desc: "Gain de 2 à 4 classes DPE. Indispensable avec l'interdiction de louer les passoires thermiques." },

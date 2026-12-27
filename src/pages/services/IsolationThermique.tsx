@@ -9,11 +9,12 @@ import RelatedZones from "@/components/RelatedZones";
 import { ThermometerSun, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import photoIsolation from "../travailleur-lunettes-protection-respirateur-isolant-isolant-laine-roche-dans-cadre-bois-pour-futurs-murs-maison-pour-barriere-contre-froid-concept-accueil-economie-construction-renovation-chaleureux-confortable_127089-6625.avif";
 
 const faqItems = [
   { question: "Combien coûte l'isolation des combles ?", answer: "Le coût de l'isolation des combles varie de 20 à 60 €/m² selon la technique (soufflage, panneaux, rouleaux). Avec les aides MaPrimeRénov' et CEE, le reste à charge peut descendre sous 10 €/m²." },
   { question: "Quelle est la durée des travaux d'isolation ?", answer: "L'isolation des combles perdus prend généralement 1 journée. L'isolation des murs par l'extérieur (ITE) nécessite 1 à 3 semaines selon la surface. L'isolation par l'intérieur (ITI) prend 3 à 5 jours par pièce." },
-  { question: "Quelles économies peut-on réaliser avec une bonne isolation ?", answer: "Une isolation performante permet de réduire vos factures de chauffage de 25 à 50%. L'isolation des combles seule peut représenter jusqu'à 30% d'économies, car c'est par le toit que s'échappent le plus de calories." },
+  { question: "Quelles économies peut-on réaliser avec une bonne isolation ?", answer: "Les économies dépendent de l'état de départ du logement, des parois isolées et du chauffage : une maison peu ou pas isolée est celle qui gagne le plus. Le gain attendu s'estime lors de l'étude du logement, avant tout devis." },
   { question: "Quels matériaux isolants utilisez-vous ?", answer: "Nous travaillons avec des isolants minéraux (laine de verre, laine de roche), des isolants biosourcés (laine de bois, ouate de cellulose) et des isolants synthétiques (polystyrène, polyuréthane). Le choix dépend de votre projet et de vos priorités." }
 ];
 
@@ -64,10 +65,10 @@ const IsolationThermique = () => {
 
       <Hero
         title="Isolation Thermique"
-        subtitle="Réduisez vos pertes de chaleur jusqu'à 30% et vos factures énergétiques grâce à nos solutions d'isolation performantes."
+        subtitle="Réduisez vos pertes de chaleur et vos factures énergétiques grâce à nos solutions d'isolation performantes."
         buttonText="Demander un devis gratuit"
         buttonLink="/contact"
-        imageSrc="https://github.com/raphaelhhh/supremenergies/raw/main/src/pages/travailleur-lunettes-protection-respirateur-isolant-isolant-laine-roche-dans-cadre-bois-pour-futurs-murs-maison-pour-barriere-contre-froid-concept-accueil-economie-construction-renovation-chaleureux-confortable_127089-6625.avif"
+        imageSrc={photoIsolation}
         imageAlt="Isolation thermique des murs et combles"
       />
 
@@ -80,7 +81,7 @@ const IsolationThermique = () => {
             <div>
               <h2 className="text-3xl font-bold mb-6 text-supreme-primary">Pourquoi isoler votre logement ?</h2>
               <p className="text-lg mb-4 text-gray-700">
-                Une bonne isolation est la base d'un logement économe en énergie. Sans elle, jusqu'à 30% de la chaleur s'échappe par le toit, 25% par les murs et 15% par les fenêtres.
+                Une bonne isolation est la base d'un logement économe en énergie. Sans elle, la chaleur s'échappe par le toit, les murs, les fenêtres et les planchers.
               </p>
               <p className="text-lg mb-6 text-gray-700">
                 Investir dans l'isolation, c'est réduire durablement vos factures de chauffage, améliorer votre confort été comme hiver, et valoriser votre patrimoine immobilier.
@@ -89,7 +90,7 @@ const IsolationThermique = () => {
               <h3 className="text-xl font-semibold mb-4">Nos solutions d'isolation</h3>
               <ul className="space-y-3 mb-8">
                 {[
-                  { title: "Isolation des combles", desc: "Soufflage ou panneaux pour combles perdus et aménagés. Jusqu'à 30% d'économies." },
+                  { title: "Isolation des combles", desc: "Soufflage ou panneaux pour combles perdus et aménagés." },
                   { title: "Isolation des murs par l'extérieur (ITE)", desc: "La plus performante. Supprime les ponts thermiques sans réduire la surface habitable." },
                   { title: "Isolation des murs par l'intérieur (ITI)", desc: "Solution économique, idéale quand l'ITE n'est pas possible." },
                   { title: "Remplacement des fenêtres", desc: "Double ou triple vitrage pour une meilleure performance thermique et acoustique." },

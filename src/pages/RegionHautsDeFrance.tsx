@@ -101,7 +101,7 @@ const RegionHautsDeFrance = () => {
               <h3 className="font-semibold text-lg mb-2 text-supreme-primary">Climat exigeant</h3>
               <p>
                 Hivers longs, humidité, vents marins sur le littoral : une isolation performante et un
-                système de chauffage adapté divisent par 2 à 3 votre facture énergétique annuelle.
+                système de chauffage adapté réduisent nettement votre facture énergétique annuelle.
               </p>
             </div>
             <div>

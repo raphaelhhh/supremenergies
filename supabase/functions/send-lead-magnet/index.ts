@@ -183,11 +183,11 @@ Deno.serve(async (req) => {
       }
     }
 
-    // PDF is served statically from /guide-aides-renovation-2026.pdf
+    // PDF is served statically from /guide-aides-renovation-2027.pdf (copie gardée sous l'ancien nom 2026)
     return new Response(
       JSON.stringify({
         ok: true,
-        download_url: "/guide-aides-renovation-2026.pdf",
+        download_url: "/guide-aides-renovation-2027.pdf",
         guide_emailed: guideEmailed,
       }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },

@@ -11,6 +11,10 @@ import { Home, ThermometerSun, Droplets, Building, Clock, Award, Users, Shield, 
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/energy-label.png";
+import photoProfessionnels from "./serrer-main-collegues-sourire-pour-reunion-dans-accord-bureau-vous-remercier-pour-affaires-collaboration-hommes-serrer-main-pour-travail-equipe-dans-projet-heureux-fusion-entreprise-pour-conception_590464-403903.avif";
+import photoCartePac from "./gettyimages-2214842911-612x612.jpg";
+import photoCarteEauChaude from "./chauffe-eau-electrique-blanc-mince-moderne-mur-beton_241146-2250.avif";
+import photoCarteIsolation from "./gettyimages-2210519115-612x612.jpg";
 import atlanticLogo from "@/assets/brands/atlantic.svg";
 import chappeeLogo from "@/assets/brands/chappee.svg";
 import airwellLogo from "@/assets/brands/airwell.svg";
@@ -71,21 +75,21 @@ const Index = () => {
       description: "Pompe à chaleur air/eau pour remplacer votre chaudière, ou air/air pour chauffer et rafraîchir. Installation partout en France par nos équipes, après étude du logement.",
       icon: <Home size={32} />,
       link: "/services/pompe-a-chaleur",
-      imageUrl: "https://raw.githubusercontent.com/raphaelhhh/supremenergies/main/src/pages/gettyimages-2214842911-612x612.jpg"
+      imageUrl: photoCartePac
     },
     {
       title: "Eau chaude sanitaire",
       description: "Chauffe-eau thermodynamiques et systèmes solaires combinés pour produire votre eau chaude.",
       icon: <Droplets size={32} />,
       link: "/services#eau-chaude",
-      imageUrl: "https://github.com/raphaelhhh/supremenergies/raw/main/src/pages/chauffe-eau-electrique-blanc-mince-moderne-mur-beton_241146-2250.avif"
+      imageUrl: photoCarteEauChaude
     },
     {
       title: "Isolation thermique",
       description: "Isolation des combles, des murs et des planchers, et remplacement des fenêtres, en Île-de-France.",
       icon: <ThermometerSun size={32} />,
       link: "/services/isolation-thermique",
-      imageUrl: "https://raw.githubusercontent.com/raphaelhhh/supremenergies/main/src/pages/gettyimages-2210519115-612x612.jpg"
+      imageUrl: photoCarteIsolation
     }
   ];
 
@@ -405,8 +409,10 @@ const Index = () => {
             </div>
             <div className="order-1 md:order-2 rounded-lg overflow-hidden shadow-xl">
               <img 
-                src="https://github.com/raphaelhhh/supremenergies/raw/main/src/pages/serrer-main-collegues-sourire-pour-reunion-dans-accord-bureau-vous-remercier-pour-affaires-collaboration-hommes-serrer-main-pour-travail-equipe-dans-projet-heureux-fusion-entreprise-pour-conception_590464-403903.avif" 
+                src={photoProfessionnels}
                 alt=""
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

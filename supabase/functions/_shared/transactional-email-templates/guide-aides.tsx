@@ -6,7 +6,7 @@ interface Props {
   firstName?: string
 }
 
-const GUIDE_URL = 'https://supremenergies.com/guide-aides-renovation-2026.pdf'
+const GUIDE_URL = 'https://supremenergies.com/guide-aides-renovation-2027.pdf'
 
 const Email = ({ firstName }: Props) => (
   <Html lang="fr" dir="ltr">
@@ -17,7 +17,7 @@ const Email = ({ firstName }: Props) => (
         <Text style={brand}>SupremEnergies</Text>
         <Heading style={h1}>{firstName ? `Bonjour ${firstName},` : 'Bonjour,'}</Heading>
         <Text style={text}>
-          Voici votre guide des aides rénovation 2026 : MaPrimeRénov', primes CEE, éco-PTZ et TVA à 5,5 %.
+          Voici votre guide des aides rénovation 2027 : primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ et TVA à 5,5 %.
           Les critères et montants doivent être confirmés avant tout engagement.
         </Text>
         <Button href={GUIDE_URL} style={button}>Télécharger le guide (PDF)</Button>
@@ -38,7 +38,7 @@ const Email = ({ firstName }: Props) => (
 
 export const template = {
   component: Email,
-  subject: 'Votre guide des aides rénovation 2026',
+  subject: 'Votre guide des aides rénovation 2027',
   displayName: 'Guide des aides (envoi au visiteur)',
   previewData: { firstName: 'Céline' },
 } satisfies TemplateEntry

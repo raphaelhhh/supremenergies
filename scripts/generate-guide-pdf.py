@@ -1,8 +1,19 @@
-"""Génère public/guide-aides-renovation-2026.pdf (guide envoyé aux visiteurs).
+"""Génère public/guide-aides-renovation-2027.pdf (guide envoyé aux visiteurs).
 
-Relancer après chaque changement de règles : python3 scripts/generate-guide-pdf.py
-Règles vérifiées le 4 novembre 2026 (service-public.gouv.fr, Anah, CAPEB oct. 2026).
+Le même fichier est aussi copié sous l'ancien nom guide-aides-renovation-2026.pdf :
+les e-mails déjà envoyés et la fonction send-lead-magnet pointent encore dessus.
+
+Relancer après chaque changement de règles :
+    python3 -m venv .venv-guide && .venv-guide/bin/pip install "reportlab==4.2.5"
+    .venv-guide/bin/python scripts/generate-guide-pdf.py
+
+Règles vérifiées le 27 décembre 2026 sur les pages officielles : ministère de la
+Transition écologique (flash info CEE du 10 décembre 2026, page Coup de pouce chauffage),
+service-public.gouv.fr (F35083, F19905, A19002, A19057), france-renov.gouv.fr (barème,
+rénovation d'ampleur, offre intégrée PAC). Aucun montant de prime CEE en euros : il
+dépend du fournisseur d'énergie.
 """
+import shutil
 from pathlib import Path
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
@@ -13,8 +24,18 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer,
                                 Table, TableStyle, PageBreak, KeepTogether)
 
-pdfmetrics.registerFont(TTFont("Sans", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"))
-pdfmetrics.registerFont(TTFont("Sans-Bold", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"))
+# Police : DejaVu si elle est installée (Linux), sinon Bitstream Vera livrée avec reportlab
+# (même dessin, licence libre), pour que le script tourne aussi sur un Mac.
+import os
+import reportlab
+_DEJAVU = "/usr/share/fonts/truetype/dejavu"
+_VERA = os.path.join(os.path.dirname(reportlab.__file__), "fonts")
+if os.path.exists(os.path.join(_DEJAVU, "DejaVuSans.ttf")):
+    _REGULAR, _BOLD = os.path.join(_DEJAVU, "DejaVuSans.ttf"), os.path.join(_DEJAVU, "DejaVuSans-Bold.ttf")
+else:
+    _REGULAR, _BOLD = os.path.join(_VERA, "Vera.ttf"), os.path.join(_VERA, "VeraBd.ttf")
+pdfmetrics.registerFont(TTFont("Sans", _REGULAR))
+pdfmetrics.registerFont(TTFont("Sans-Bold", _BOLD))
 from reportlab.pdfbase.pdfmetrics import registerFontFamily
 registerFontFamily("Sans", normal="Sans", bold="Sans-Bold", italic="Sans", boldItalic="Sans-Bold")
 
@@ -26,7 +47,9 @@ GREY = colors.HexColor("#5B6573")
 LINE = colors.HexColor("#DDE3EA")
 PROFILE = {"Bleu": "#2563EB", "Jaune": "#EAB308", "Violet": "#7C3AED", "Rose": "#EC4899"}
 
-OUT = Path(__file__).resolve().parent.parent / "public" / "guide-aides-renovation-2026.pdf"
+PUBLIC = Path(__file__).resolve().parent.parent / "public"
+OUT = PUBLIC / "guide-aides-renovation-2027.pdf"
+OLD_NAME = PUBLIC / "guide-aides-renovation-2026.pdf"
 W, H = A4
 M = 18 * mm
 
@@ -85,14 +108,14 @@ def cover(c, doc):
     c.setFillColor(colors.white)
     c.setFont("Sans-Bold", 13); c.drawString(M, H - 30 * mm, "SupremEnergies")
     c.setFont("Sans-Bold", 34); c.drawString(M, H - 85 * mm, "Guide des aides")
-    c.drawString(M, H - 100 * mm, "rénovation 2026")
+    c.drawString(M, H - 100 * mm, "rénovation 2027")
     c.setFont("Sans", 13); c.setFillColor(colors.HexColor("#C9D6E8"))
-    for i, line in enumerate(["MaPrimeRénov', primes CEE, éco-PTZ, TVA à 5,5 % :",
-                              "ce qui est vraiment aidé depuis le 1er septembre 2026,",
-                              "combien, et dans quel ordre faire les démarches."]):
+    for i, line in enumerate(["Primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ,",
+                              "TVA à 5,5 % : ce qui est aidé depuis le 11 décembre 2026,",
+                              "pour qui, et dans quel ordre faire les démarches."]):
         c.drawString(M, H - 118 * mm - i * 7 * mm, line)
-    c.setFillColor(ORANGE); c.roundRect(M, 62 * mm, 92 * mm, 12 * mm, 3 * mm, stroke=0, fill=1)
-    c.setFillColor(NAVY); c.setFont("Sans-Bold", 11); c.drawString(M + 6 * mm, 66.2 * mm, "Règles à jour au 4 novembre 2026")
+    c.setFillColor(ORANGE); c.roundRect(M, 62 * mm, 100 * mm, 12 * mm, 3 * mm, stroke=0, fill=1)
+    c.setFillColor(NAVY); c.setFont("Sans-Bold", 11); c.drawString(M + 6 * mm, 66.2 * mm, "Règles vérifiées le 27 décembre 2026")
     c.setFillColor(colors.white); c.setFont("Sans", 10)
     c.drawString(M, 40 * mm, "01 86 04 68 89  ·  supremenergies.com")
     c.setFillColor(colors.HexColor("#9FB2CC")); c.setFont("Sans", 8)
@@ -104,7 +127,7 @@ def page(c, doc):
     c.saveState()
     c.setFillColor(NAVY); c.rect(0, H - 11 * mm, W, 11 * mm, stroke=0, fill=1)
     c.setFillColor(colors.white); c.setFont("Sans-Bold", 9); c.drawString(M, H - 7 * mm, "SupremEnergies")
-    c.setFont("Sans", 8.5); c.drawRightString(W - M, H - 7 * mm, "Guide des aides rénovation 2026")
+    c.setFont("Sans", 8.5); c.drawRightString(W - M, H - 7 * mm, "Guide des aides rénovation 2027")
     c.setStrokeColor(LINE); c.line(M, 15 * mm, W - M, 15 * mm)
     c.setFillColor(GREY); c.setFont("Sans", 7.5)
     c.drawString(M, 10 * mm, "France Rénov' : le service public pour vous informer gratuitement — france-renov.gouv.fr · 0 808 800 700")
@@ -112,8 +135,8 @@ def page(c, doc):
     c.restoreState()
 
 
-doc = BaseDocTemplate(str(OUT), pagesize=A4, title="Guide des aides rénovation 2026", author="SupremEnergies",
-                      subject="MaPrimeRénov', CEE, éco-PTZ, TVA 5,5 % — règles à jour")
+doc = BaseDocTemplate(str(OUT), pagesize=A4, title="Guide des aides rénovation 2027", author="SupremEnergies",
+                      subject="Primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ, TVA 5,5 %")
 frame = Frame(M, 20 * mm, W - 2 * M, H - 38 * mm, id="f")
 doc.addPageTemplates([PageTemplate("cover", frames=[frame], onPage=cover),
                       PageTemplate("page", frames=[frame], onPage=page)])
@@ -122,82 +145,98 @@ from reportlab.platypus import NextPageTemplate
 st = [NextPageTemplate("page"), PageBreak()]
 
 # Page 2 — l'essentiel
-st += [P("L'ESSENTIEL EN 1 PAGE", kicker), P("Ce qui a changé en 2026", h1),
-       P("Le 1er septembre 2026, MaPrimeRénov' a été recentrée sur le chauffage décarboné. "
-         "Beaucoup de guides en ligne sont donc dépassés : voici les règles qui s'appliquent aujourd'hui.")]
+st += [P("L'ESSENTIEL EN 1 PAGE", kicker), P("Ce qui a changé fin 2026", h1),
+       P("Deux réformes se sont succédé : le 1er septembre 2026, MaPrimeRénov' a été recentrée ; le 11 décembre 2026, "
+         "son parcours « par geste » a fermé. Beaucoup de guides en ligne sont donc dépassés : voici les règles "
+         "en vigueur à l'entrée dans 2027.")]
 st += bullets([
-    "<b>MaPrimeRénov' par geste</b> ne finance plus que : pompe à chaleur air/eau, pompe à chaleur géothermique "
-    "ou solarothermique, dépose de cuve à fioul, raccordement à un réseau de chaleur et audit énergétique.",
-    "<b>Ne sont plus aidés en geste seul</b> : isolation (combles, murs, planchers), fenêtres, VMC, poêles et "
-    "chaudières bois, chauffe-eau thermodynamique ou solaire. Ils restent possibles via les primes CEE ou "
-    "dans une rénovation d'ampleur.",
-    "<b>Pompe à chaleur air/air et PAC hybride</b> : aucun forfait MaPrimeRénov'. La PAC air/air reste "
-    "éligible à certaines primes CEE et, sous conditions, à la TVA à 5,5 %.",
-    "<b>Rénovation d'ampleur</b> : réservée aux logements classés E, F ou G ; en maison, plus aucun "
-    "chauffage au gaz ou au fioul ne doit rester après les travaux.",
-    "<b>Profil Rose</b> (revenus supérieurs) : pas de forfait par geste, seulement la rénovation d'ampleur et les CEE.",
-    "<b>Plafond</b> : 20 000 € de forfaits MaPrimeRénov' par geste par logement sur 5 ans.",
+    "<b>MaPrimeRénov' « par geste » est fermée</b> : depuis le 11 décembre 2026, il n'est plus possible de déposer "
+    "un dossier pour un équipement installé seul (ministère de la Transition écologique, 10 décembre 2026).",
+    "<b>Pompe à chaleur air/eau ou géothermique</b> : l'aide passe désormais par les seules primes CEE, renforcées "
+    "par le « Coup de pouce chauffage » quand la pompe à chaleur remplace une chaudière au charbon, au fioul ou au gaz.",
+    "<b>Modèle agréé obligatoire</b> : depuis le 1er septembre 2026, la prime Coup de pouce n'est accordée que pour "
+    "une pompe à chaleur figurant sur la liste des modèles agréés par l'État (à consulter sur bonus-pac.ademe.fr).",
+    "<b>MaPrimeRénov' rénovation d'ampleur</b> continue, pour les logements classés E, F ou G ; en maison, plus aucune "
+    "chaudière au gaz ou au fioul ne doit rester après les travaux.",
+    "<b>Pompe à chaleur air/air</b> : pas d'aide MaPrimeRénov'. Elle reste éligible à certaines primes CEE et, pour "
+    "les modèles les plus performants, à la TVA à 5,5 %.",
+    "<b>Isolation, fenêtres, ventilation, chauffe-eau</b> : aidés par les primes CEE ou dans une rénovation d'ampleur.",
 ])
-st += [Spacer(1, 8), callout("<b>À surveiller :</b> le budget 2027 en discussion prévoit que les pompes à chaleur "
-                             "soient financées uniquement par les primes CEE. Rien n'est encore officiel : si votre projet "
-                             "est prêt, déposer votre dossier en 2026 permet de sécuriser les règles actuelles.")]
+st += [Spacer(1, 8), callout("<b>À surveiller :</b> au 27 décembre 2026, les plafonds de ressources pour 2027 n'étaient pas "
+                             "encore publiés. Le tableau ci-dessous reprend ceux en vigueur depuis le 1er janvier 2026. "
+                             "Vérifiez votre situation sur france-renov.gouv.fr avant de vous engager.")]
 
 # Profils
 st += [P("1. Quel est votre profil ?", h2),
        P("Votre couleur dépend du revenu fiscal de référence (RFR) de votre foyer, indiqué sur votre avis d'imposition, "
-         "et du nombre de personnes qui y vivent. Plafonds 2026 :", body), Spacer(1, 4)]
+         "et du nombre de personnes qui y vivent. Elle joue sur le montant de vos primes CEE et sur le taux de "
+         "MaPrimeRénov' rénovation d'ampleur. Plafonds en vigueur depuis le 1er janvier 2026 :", body), Spacer(1, 4)]
 rfr = [["Foyer", "Bleu<br/>(très modestes)", "Jaune<br/>(modestes)", "Violet<br/>(intermédiaires)", "Rose"],
-       ["1", "≤ 17 363 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 23 768 €</font>", "≤ 22 259 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 28 933 €</font>", "≤ 31 185 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 40 404 €</font>", "au-delà"],
-       ["2", "≤ 25 393 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 34 884 €</font>", "≤ 32 553 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 463 €</font>", "≤ 45 842 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 59 394 €</font>", "au-delà"],
-       ["3", "≤ 30 547 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 41 893 €</font>", "≤ 39 192 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 51 000 €</font>", "≤ 55 129 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 71 060 €</font>", "au-delà"],
-       ["4", "≤ 35 676 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 48 914 €</font>", "≤ 45 735 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 59 549 €</font>", "≤ 64 550 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 83 637 €</font>", "au-delà"],
-       ["5", "≤ 40 821 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 55 961 €</font>", "≤ 52 321 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 68 123 €</font>", "≤ 73 923 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 95 758 €</font>", "au-delà"]]
+       ["1", "≤ 17 363 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 24 031 €</font>", "≤ 22 259 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 29 253 €</font>", "≤ 31 185 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 40 851 €</font>", "au-delà"],
+       ["2", "≤ 25 393 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 35 270 €</font>", "≤ 32 553 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 933 €</font>", "≤ 45 842 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 60 051 €</font>", "au-delà"],
+       ["3", "≤ 30 540 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 357 €</font>", "≤ 39 148 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 51 564 €</font>", "≤ 55 196 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 71 846 €</font>", "au-delà"],
+       ["4", "≤ 35 676 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 49 455 €</font>", "≤ 45 735 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 60 208 €</font>", "≤ 64 550 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 84 562 €</font>", "au-delà"],
+       ["5", "≤ 40 835 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 56 580 €</font>", "≤ 52 348 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 68 877 €</font>", "≤ 73 907 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 96 817 €</font>", "au-delà"]]
 t = table(rfr, [22 * mm, 38 * mm, 38 * mm, 40 * mm, W - 2 * M - 138 * mm])
 t.setStyle(TableStyle([("BACKGROUND", (i + 1, 0), (i + 1, 0), colors.HexColor(v)) for i, v in enumerate(PROFILE.values())]))
-st += [t, P("Par personne en plus : Bleu +5 145 € (IDF +7 038 €), Jaune +6 587 € (IDF +8 568 €), Violet +9 165 € (IDF +12 122 €).", small)]
+st += [t, P("Par personne en plus : Bleu +5 151 € (IDF +7 116 €), Jaune +6 598 € (IDF +8 663 €), Violet +9 357 € (IDF +12 257 €). "
+            "Source : barème France Rénov', consulté le 27 décembre 2026.", small)]
 
 # PAC
-st += [PageBreak(), P("LE GESTE LE PLUS AIDÉ", kicker), P("2. Pompe à chaleur : combien d'aides ?", h1),
-       P("Pour une pompe à chaleur installée dans une résidence principale de plus de 15 ans, en remplacement d'une "
-         "chaudière fioul, gaz ou électrique. Montants maximum par logement :"), Spacer(1, 6)]
-st += [table([["Équipement", "Bleu", "Jaune", "Violet", "Rose"],
-              ["PAC air/eau — MaPrimeRénov'<br/><font size=7.5 color='#5B6573'>dépense retenue max. 12 000 €</font>", "5 000 €", "4 000 €", "3 000 €", "—"],
-              ["PAC géothermique — MaPrimeRénov'<br/><font size=7.5 color='#5B6573'>dépense retenue max. 18 000 €</font>", "11 000 €", "9 000 €", "6 000 €", "—"],
-              ["Prime CEE « Coup de pouce » PAC<br/><font size=7.5 color='#5B6573'>indicatif, varie selon le fournisseur</font>", "≈ 5 000 €", "≈ 4 000 €", "≈ 2 500 €", "≈ 2 500 €"],
-              ["Dépose de cuve à fioul — MaPrimeRénov'", "1 200 €", "800 €", "400 €", "—"],
-              ["PAC air/air", "CEE seulement", "CEE seulement", "CEE seulement", "CEE seulement"]],
-             [70 * mm] + [(W - 2 * M - 70 * mm) / 4] * 4)]
-st += [Spacer(1, 10), P("Exemple : remplacement d'une chaudière fioul par une PAC air/eau", h2)]
-st += [table([["Profil Jaune, maison, devis PAC air/eau 13 000 € TTC", ""],
-              ["MaPrimeRénov' (forfait PAC air/eau)", "– 4 000 €"],
-              ["Prime CEE Coup de pouce (indicatif)", "– 4 000 €"],
-              ["MaPrimeRénov' dépose de cuve fioul", "– 800 €"],
-              ["<b>Reste à charge estimé</b> (finançable par éco-PTZ)", "<b>≈ 4 200 €</b>"]],
-             [W - 2 * M - 40 * mm, 40 * mm])]
-st += [P("Exemple indicatif : les aides cumulées ne peuvent pas dépasser un pourcentage du coût des travaux "
-         "(écrêtement) qui dépend de votre profil. Seul l'accord écrit de l'Anah fait foi.", small)]
+st += [PageBreak(), P("LE PROJET LE PLUS DEMANDÉ", kicker), P("2. Pompe à chaleur : quelles aides ?", h1),
+       P("Depuis le 11 décembre 2026, une pompe à chaleur installée seule n'est plus financée par MaPrimeRénov'. "
+         "Voici ce qui la remplace, et ce qui s'y ajoute."), Spacer(1, 6)]
+st += [table([["Aide", "Pour qui", "À savoir"],
+              ["Prime CEE<br/>« Coup de pouce chauffage »",
+               "Tous les ménages qui remplacent une chaudière au charbon, au fioul ou au gaz par une pompe à chaleur air/eau ou géothermique.",
+               "Montant fixé par le fournisseur d'énergie ou son partenaire, selon vos revenus, votre logement et la performance de l'appareil. Modèle agréé obligatoire."],
+              ["Offre intégrée PAC",
+               "Propriétaires d'une maison, aux revenus modestes ou très modestes, qui remplacent un chauffage au gaz ou au fioul.",
+               "Reste à charge mensualisé sur 3 à 5 ans. Liste des acteurs sur electrifions-la-france.gouv.fr."],
+              ["Pompe à chaleur air/air",
+               "Tous les ménages.",
+               "Pas de MaPrimeRénov'. Primes CEE sous conditions. TVA à 5,5 % si l'appareil est au moins A++ (mono-split) ou A+ (multi-split), jusqu'à 12 kW."],
+              ["Éco-prêt à taux zéro",
+               "Sans condition de revenus.",
+               "Jusqu'à 15 000 € pour une action seule, pour financer le reste à charge sans intérêts."],
+              ["TVA à 5,5 %",
+               "Logement achevé depuis plus de 2 ans.",
+               "Taux réduit, appliqué directement sur la facture."]],
+             [42 * mm, 62 * mm, W - 2 * M - 104 * mm])]
+st += [P("Comment est calculée la prime CEE ?", h2),
+       P("La prime n'est pas un forfait versé par l'État : chaque fournisseur d'énergie fixe son montant. Le calcul part "
+         "de la surface chauffée, de la zone climatique, de la performance de la pompe à chaleur et de vos revenus. "
+         "Deux offres peuvent donc différer : comparez-les avant de signer."), Spacer(1, 6),
+       callout("<b>Attention au cumul :</b> une pompe à chaleur qui a fait l'objet d'une demande d'aide auprès de l'Anah "
+               "ne peut pas recevoir la nouvelle prime CEE, sauf si l'Anah a refusé le dossier ou si vous avez retiré "
+               "votre demande.")]
 
-st += [P("3. La rénovation d'ampleur (parcours accompagné)", h2),
-       P("Pour plusieurs travaux à la fois avec un gain d'au moins deux classes énergétiques. Un Accompagnateur Rénov' "
-         "est obligatoire (en partie pris en charge). Conditions depuis le 1er septembre 2026 :")]
-st += bullets(["Logement classé <b>E, F ou G</b> avant travaux ;",
+st += [P("3. La rénovation d'ampleur (MaPrimeRénov')", h2),
+       P("Pour plusieurs travaux à la fois, avec un gain d'au moins deux classes énergétiques. Conditions en vigueur "
+         "depuis le 1er septembre 2026 :")]
+st += bullets(["logement classé <b>E, F ou G</b> avant travaux ;",
                "au moins deux gestes d'isolation ;",
-               "en maison, <b>chauffage et eau chaude entièrement décarbonés</b> après travaux : ni gaz, ni fioul, ni PAC hybride ;",
-               "taux de prise en charge selon le profil : jusqu'à 80 % (Bleu), 60 % (Jaune), 45 % (Violet), 10 % (Rose)."])
+               "rendez-vous avec un conseiller France Rénov' et accompagnement par <b>Mon Accompagnateur Rénov'</b> obligatoires ;",
+               "en maison, <b>chauffage et eau chaude décarbonés</b> après travaux : aucune chaudière au gaz conservée ou installée, fioul exclu ;",
+               "prise en charge de 80 % (Bleu), 60 % (Jaune), 45 % (Violet) ou 10 % (Rose) d'une dépense plafonnée à "
+               "30 000 € HT pour deux classes gagnées, 40 000 € HT pour trois classes ou plus."])
 
 # Autres aides + démarches
 st += [PageBreak(), P("LES AUTRES COUPS DE POUCE", kicker), P("4. Aides cumulables", h1)]
 st += [table([["Aide", "Pour qui / pour quoi", "Montant"],
-              ["Primes CEE", "Tous les ménages, y compris Rose. Isolation, PAC, chauffe-eau, etc.", "Variable selon le fournisseur"],
-              ["Éco-PTZ", "Prêt sans intérêts, sans condition de revenus, pour financer le reste à charge.", "Jusqu'à 50 000 € (rénovation d'ampleur), 15 000 € pour une action seule"],
-              ["TVA à 5,5 %", "Travaux d'amélioration énergétique dans un logement de plus de 2 ans.", "Au lieu de 20 %, appliquée sur la facture"],
+              ["Éco-PTZ", "Prêt sans intérêts, sans condition de revenus, pour financer le reste à charge.",
+               "7 000 € (fenêtres seules), 15 000 € (autre action seule), 25 000 € (2 travaux), 30 000 € (3 ou plus), jusqu'à 50 000 € (rénovation globale)"],
+              ["TVA à 5,5 %", "Travaux d'amélioration énergétique dans un logement achevé depuis plus de 2 ans. Les chaudières au gaz ou au fioul en sont exclues.",
+               "Taux réduit, appliqué sur la facture"],
               ["Aides locales", "Région, département, commune : selon votre adresse.", "Se renseigner auprès de France Rénov'"]],
              [32 * mm, 85 * mm, W - 2 * M - 117 * mm])]
 st += [P("5. Dans quel ordre faire les démarches ?", h2)]
-steps = [("1", "Faites établir un devis par une entreprise qualifiée pour les travaux concernés."),
-         ("2", "Inscrivez la prime CEE <b>avant de signer le devis</b> : sinon elle est perdue."),
-         ("3", "Déposez votre demande MaPrimeRénov' sur maprimerenov.gouv.fr et <b>attendez l'accord</b> avant le début des travaux."),
-         ("4", "Signez le devis, faites réaliser les travaux, puis envoyez la facture pour le versement des aides.")]
+steps = [("1", "Faites établir un devis par une entreprise qualifiée pour les travaux concernés. Pour une pompe à chaleur, "
+               "vérifiez que le modèle figure sur la liste agréée."),
+         ("2", "Faites votre demande de prime CEE <b>avant de signer le devis</b> : sinon elle est perdue."),
+         ("3", "Pour une rénovation d'ampleur : prenez rendez-vous avec France Rénov', choisissez votre Accompagnateur Rénov' "
+               "et <b>attendez l'accord</b> de l'Anah avant le début des travaux."),
+         ("4", "Signez le devis, faites réaliser les travaux, puis transmettez la facture pour le versement des aides.")]
 for n, txt in steps:
     tt = Table([[P(f"<b>{n}</b>", s(fontName="Sans-Bold", fontSize=13, textColor=colors.white, alignment=1)), P(txt)]],
                colWidths=[10 * mm, W - 2 * M - 10 * mm])
@@ -205,17 +244,20 @@ for n, txt in steps:
                             ("LEFTPADDING", (1, 0), (1, 0), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 6)]))
     st += [tt, Spacer(1, 4)]
 st += [P("6. Les pièges à éviter", h2)]
-st += bullets(["Signer un devis avant d'avoir inscrit la prime CEE.",
-               "Commencer les travaux avant l'accord MaPrimeRénov'.",
+st += bullets(["Signer un devis avant d'avoir fait la demande de prime CEE.",
+               "Choisir une pompe à chaleur qui ne figure pas sur la liste des modèles agréés.",
+               "Compter sur un forfait MaPrimeRénov' pour une pompe à chaleur seule : il n'existe plus depuis le 11 décembre 2026.",
                "Répondre à un démarchage téléphonique « gratuit » : l'administration ne démarche jamais.",
-               "Se fier à un guide daté d'avant septembre 2026 : les règles ont changé."])
+               "Se fier à un guide daté d'avant décembre 2026 : les règles ont changé."])
 st += [Spacer(1, 10), KeepTogether([callout(
     "<b>Besoin d'un chiffrage précis ?</b> SupremEnergies installe des pompes à chaleur partout en France avec ses propres "
     "équipes et calcule vos aides avec vous. Étude et devis gratuits : <b>01 86 04 68 89</b> ou "
-    "<b>supremenergies.com/devis-gratuit</b>. Réponse sous 24 h.", NAVY)])]
-st += [Spacer(1, 8), P("Sources : service-public.gouv.fr (fiche MaPrimeRénov', vérifiée le 1er septembre 2026), Anah, "
-                       "panorama des aides CAPEB octobre 2026. Montants indicatifs, sous réserve d'évolution réglementaire "
-                       "et d'éligibilité ; seul l'accord des organismes financeurs fait foi.", small)]
+    "<b>supremenergies.com/devis-gratuit</b>.", NAVY)])]
+st += [Spacer(1, 8), P("Sources consultées le 27 décembre 2026 : ministère de la Transition écologique (flash info CEE du "
+                       "10 décembre 2026, page « Coup de pouce chauffage »), service-public.gouv.fr (MaPrimeRénov', éco-PTZ, TVA), "
+                       "France Rénov' (barème de ressources, rénovation d'ampleur, offre intégrée PAC). Informations indicatives, "
+                       "sous réserve d'évolution réglementaire et d'éligibilité ; seul l'accord des organismes financeurs fait foi.", small)]
 
 doc.build(st)
-print("PDF généré :", OUT)
+shutil.copyfile(OUT, OLD_NAME)
+print("PDF généré :", OUT, "(copie :", OLD_NAME.name + ")")

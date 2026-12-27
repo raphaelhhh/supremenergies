@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Combien d'économies avec une pompe à chaleur ?",
-    a: "Une PAC air/eau bien dimensionnée réduit la facture de chauffage de 50 à 70 % par rapport à une chaudière fioul, et de 30 à 50 % par rapport au gaz. Économies typiques : 800 à 1 800 €/an.",
+    a: "Selon une étude de l'ADEME menée sur 100 maisons (2025), une pompe à chaleur air/eau bien réglée divise en moyenne la facture de chauffage par deux lorsqu'elle remplace une chaudière, et par trois dans les meilleurs cas. Le résultat dépend du logement, des radiateurs et des réglages.",
   },
   {
     q: "Combien de temps dure l'installation ?",
@@ -212,8 +212,8 @@ const PompeAChaleur2026 = () => (
           <div className="my-8 not-prose">
             <LeadMagnetForm
               source="pillar_pac2026_mid"
-              title="Recevez le détail des aides 2026 par email"
-              subtitle="Barèmes MaPrimeRénov', CEE, éco-PTZ, plafonds et exemples chiffrés. PDF gratuit."
+              title="Recevez le guide des aides 2027 par e-mail"
+              subtitle="Primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ, plafonds de ressources et démarches. PDF gratuit."
             />
           </div>
 

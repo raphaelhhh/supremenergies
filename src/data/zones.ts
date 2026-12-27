@@ -26,7 +26,7 @@ export const zones: Record<string, ZoneData> = {
     intro:
       "SupremEnergies accompagne les Parisiens dans leur rénovation énergétique : pompe à chaleur adaptée aux immeubles haussmanniens, isolation par l'intérieur (ITI) compatible copropriété, panneaux solaires en toiture. Notre équipe maîtrise les contraintes réglementaires de la Ville de Paris (PLU, ABF, copropriétés).",
     housingContext:
-      "À Paris, 65% du parc est constitué d'immeubles collectifs anciens. Les enjeux : remplacement des chaudières gaz/fioul vieillissantes, isolation thermique sans perte de surface, et gestion des copropriétés. Nous proposons des solutions sur-mesure : PAC air/eau haute température, ITI mince, ventilation double flux compacte.",
+      "À Paris, l'essentiel du parc est constitué d'immeubles collectifs, souvent anciens. Les enjeux : remplacement des chaudières gaz/fioul vieillissantes, isolation thermique sans perte de surface, et gestion des copropriétés. Nous proposons des solutions sur-mesure : PAC air/eau haute température, ITI mince, ventilation double flux compacte.",
     localAids: [
       "MaPrimeRénov' (montant selon vos revenus) - cumulable",
       "Éco-PTZ jusqu'à 50 000 € sans intérêts",
@@ -38,7 +38,7 @@ export const zones: Record<string, ZoneData> = {
       { question: "Peut-on installer une pompe à chaleur dans un appartement parisien ?", answer: "Oui, les PAC air/eau haute température remplacent parfaitement une chaudière gaz dans un appartement. Pour les copropriétés, une PAC collective est aussi envisageable. Nous gérons les démarches en AG." },
       { question: "L'isolation par l'extérieur est-elle autorisée à Paris ?", answer: "L'ITE est limitée par les Architectes des Bâtiments de France (ABF) sur les façades patrimoniales. Dans la majorité des cas, nous privilégions l'ITI (isolation par l'intérieur) qui ne modifie pas la façade." },
       { question: "Quelles aides spécifiques à Paris pour la rénovation énergétique ?", answer: "Outre MaPrimeRénov' nationale, la Ville de Paris propose le dispositif « Éco-rénovons Paris+ » pour les copropriétés, avec accompagnement et subventions complémentaires." },
-      { question: "Combien coûte une rénovation énergétique à Paris ?", answer: "Comptez 15 000 à 40 000 € pour une rénovation globale d'appartement. Avec les aides cumulées, le reste à charge peut être divisé par 2 ou 3." },
+      { question: "Combien coûte une rénovation énergétique à Paris ?", answer: "Le coût dépend de la surface et des travaux retenus : il est chiffré après étude du logement. Les aides (MaPrimeRénov', primes CEE) viennent réduire le reste à charge, selon vos revenus." },
     ],
   },
   versailles: {
@@ -79,7 +79,7 @@ export const zones: Record<string, ZoneData> = {
       "Boulogne mêle immeubles haussmanniens, résidences des années 70 et constructions récentes. Nos interventions courantes : remplacement de chaudières collectives, isolation thermique des copropriétés, installation de PAC air/eau ou air/air pour appartements traversants.",
     localAids: [
       "MaPrimeRénov' (montant selon vos revenus)",
-      "MaPrimeRénov' Copropriété (jusqu'à 25% du montant)",
+      "MaPrimeRénov' Copropriété (sous conditions)",
       "Éco-PTZ collectif pour copropriétés",
       "CEE Coup de pouce isolation et chauffage",
       "Aides du Département 92",
@@ -135,10 +135,10 @@ export const zones: Record<string, ZoneData> = {
       "Prime à l'autoconsommation photovoltaïque",
     ],
     faqs: [
-      { question: "Remplacer un chauffage électrique à Nanterre, que choisir ?", answer: "La PAC air/air est la solution la plus économique pour remplacer des convecteurs : économies de 60 à 70% sur la facture électrique. La PAC air/eau si vous installez un plancher chauffant." },
-      { question: "Quel rendement pour les panneaux solaires en Île-de-France ?", answer: "Une installation de 6 kWc à Nanterre produit environ 6 500 kWh/an. Avec l'autoconsommation, vous économisez 1 000 à 1 500 €/an et bénéficiez de la prime à l'investissement." },
+      { question: "Remplacer un chauffage électrique à Nanterre, que choisir ?", answer: "La PAC air/air est souvent la solution la plus simple pour remplacer des convecteurs : elle consomme nettement moins d'électricité qu'un radiateur pour la même chaleur. La PAC air/eau convient si le logement a un circuit d'eau chaude (radiateurs à eau ou plancher chauffant)." },
+      { question: "Quel rendement pour les panneaux solaires en Île-de-France ?", answer: "La production dépend de l'orientation, de l'inclinaison et des ombres sur votre toiture. Elle s'estime pour votre adresse avant tout devis, avec l'économie attendue en autoconsommation." },
       { question: "Faut-il une autorisation pour des panneaux solaires ?", answer: "Oui, déclaration préalable de travaux en mairie. Nous nous occupons de toutes les démarches administratives, y compris le raccordement Enedis." },
-      { question: "Combien de temps pour amortir une PAC ?", answer: "Avec les aides actuelles, le retour sur investissement d'une PAC air/eau est de 5 à 8 ans. Au-delà, ce sont des économies nettes." },
+      { question: "Combien de temps pour amortir une PAC ?", answer: "Selon une étude de l'ADEME menée sur 100 maisons (2025), une pompe à chaleur air/eau est rentabilisée en six à huit ans sans aide, et plus vite avec les aides. Le résultat dépend du logement et des réglages." },
     ],
   },
   montreuil: {
@@ -260,7 +260,7 @@ for (const z of liteZones) {
         ],
     faqs: [
       { question: `Intervenez-vous rapidement à ${z.name} ?`, answer: `Oui, ${z.name} fait partie de notre zone d'intervention principale. Devis gratuit sous 48h, démarrage des travaux sous 2 à 4 semaines en moyenne.` },
-      { question: `Quelles économies avec une pompe à chaleur à ${z.name} ?`, answer: `Une PAC air/eau permet généralement 50 à 75% d'économies par rapport à un chauffage électrique ou au fioul. Pour une maison de 120 m²${isHdF ? " dans le " + z.department : ""}, l'économie annuelle se situe entre 1 200 et 2 000 €.` },
+      { question: `Quelles économies avec une pompe à chaleur à ${z.name} ?`, answer: `Selon une étude de l'ADEME menée sur 100 maisons (2025), une pompe à chaleur air/eau bien réglée divise en moyenne la facture de chauffage par deux lorsqu'elle remplace une chaudière. À ${z.name} comme ailleurs, le résultat dépend du logement, des radiateurs et des réglages : il se chiffre lors de l'étude.` },
       { question: `Combien coûte une isolation des combles à ${z.name} ?`, answer: `Comptez 20 à 60 €/m² selon la technique. Avec MaPrimeRénov' + CEE, le reste à charge peut tomber à moins de 10 €/m² pour les ménages modestes.` },
       { question: `Toutes les démarches d'aides sont-elles incluses ?`, answer: `Oui, nous nous occupons du montage de votre dossier MaPrimeRénov', des CEE${isHdF ? " et des aides régionales Hauts-de-France" : ""} et de toutes les démarches administratives.` },
     ],

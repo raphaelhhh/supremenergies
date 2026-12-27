@@ -37,10 +37,10 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
     name: "Isolation thermique",
     shortName: "Isolation",
     intro:
-      "Isolation des combles, murs (ITE/ITI), planchers et fenêtres. Première étape pour réduire vos factures jusqu'à 30% et améliorer votre confort.",
+      "Isolation des combles, murs (ITE/ITI), planchers et fenêtres. Première étape pour réduire vos besoins de chauffage et améliorer votre confort.",
     keywords: ["isolation combles", "isolation extérieure ITE", "isolation murs"],
     benefits: [
-      "Jusqu'à 30% d'économies sur le chauffage",
+      "Des besoins de chauffage réduits",
       "Reste à charge réduit à 1 € (selon revenus, isolation des combles)",
       "Confort été comme hiver",
       "Valorisation immobilière (étiquette DPE)",
@@ -49,14 +49,14 @@ export const serviceCatalog: Record<string, ServiceMeta> = {
     priceLabel: "20 à 180 €/m² selon technique",
     faqQuestion: "Quelle isolation prioriser dans une maison ?",
     faqAnswer:
-      "Les combles d'abord (jusqu'à 30% de pertes), puis les murs (20-25%), puis les planchers bas. Notre audit gratuit identifie les priorités selon votre logement.",
+      "Cela dépend du logement : toit, murs, planchers bas et fenêtres ne pèsent pas le même poids d'une maison à l'autre. Notre audit gratuit identifie les priorités selon votre logement.",
   },
   "panneaux-solaires": {
     slug: "panneaux-solaires",
     name: "Panneaux solaires",
     shortName: "Photovoltaïque",
     intro:
-      "Installation de panneaux solaires photovoltaïques en autoconsommation ou avec revente. Produisez votre propre électricité et amortissez votre investissement en 8 à 12 ans.",
+      "Installation de panneaux solaires photovoltaïques en autoconsommation ou avec revente. Produisez votre propre électricité et réduisez votre facture ; la rentabilité se calcule au cas par cas, selon votre toiture et votre consommation.",
     keywords: ["panneaux photovoltaïques", "autoconsommation solaire", "installation solaire"],
     benefits: [
       "Économies de 30 à 70% sur la facture électrique",

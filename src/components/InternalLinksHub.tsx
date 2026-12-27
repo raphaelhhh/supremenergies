@@ -15,7 +15,7 @@ interface InternalLinksHubProps {
 }
 
 const DEFAULT_LINKS: LinkItem[] = [
-  { to: "/services/isolation-thermique", label: "Isolation thermique des combles et murs", desc: "Jusqu'à 30% d'économies de chauffage" },
+  { to: "/services/isolation-thermique", label: "Isolation thermique des combles et murs", desc: "Moins de pertes de chaleur, plus de confort" },
   { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur air/eau", desc: "Divisez votre facture de chauffage par 3 à 4" },
   { to: "/services/panneaux-solaires", label: "Panneaux solaires photovoltaïques en autoconsommation", desc: "Produisez votre électricité, revendez le surplus" },
   { to: "/services/renovation-globale", label: "Rénovation énergétique globale clé en main", desc: "Aides MaPrimeRénov' bonifiées jusqu'à 70 000 €" },

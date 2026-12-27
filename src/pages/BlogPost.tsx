@@ -361,8 +361,8 @@ const BlogPost = () => {
             <div className="mt-10">
               <LeadMagnetForm
                 source={`blog_${post.slug}`}
-                title="Vous aimez ce contenu ? Recevez le Guide Aides 2026"
-                subtitle="Le PDF complet avec barèmes, plafonds et exemples chiffrés."
+                title="Vous aimez ce contenu ? Recevez le Guide Aides 2027"
+                subtitle="Le PDF complet : aides en vigueur, plafonds de ressources et démarches."
                 compact
               />
             </div>

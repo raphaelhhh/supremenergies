@@ -5,7 +5,7 @@ const ALL_SERVICES = [
   {
     slug: "isolation-thermique",
     title: "Isolation Thermique",
-    description: "Combles, murs, fenêtres : réduisez vos pertes de chaleur jusqu'à 30%.",
+    description: "Combles, murs, fenêtres : gardez la chaleur à l'intérieur et gagnez en confort.",
     icon: ThermometerSun,
   },
   {
@@ -23,7 +23,7 @@ const ALL_SERVICES = [
   {
     slug: "renovation-globale",
     title: "Rénovation Globale",
-    description: "Tous les travaux en un seul chantier, économies de 60 à 80%.",
+    description: "Isolation, chauffage et ventilation traités ensemble, en un seul chantier.",
     icon: Building,
   },
 ];

@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environnement Python local pour scripts/generate-guide-pdf.py
+.venv-guide
