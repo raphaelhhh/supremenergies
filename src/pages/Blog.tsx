@@ -76,11 +76,11 @@ const Blog = () => {
   return (
     <div>
       <Helmet>
-        <title>Blog Rénovation Énergétique 2026 — Aides, Prix & Conseils</title>
-        <meta name="description" content="Guides 2026 : MaPrimeRénov', prix pompe à chaleur, isolation, panneaux solaires. Conseils d'experts pour réduire vos factures." />
+        <title>Blog Rénovation Énergétique 2027 — Aides, Prix & Conseils</title>
+        <meta name="description" content="Guides 2027 : aides, prix pompe à chaleur, isolation, panneaux solaires. Conseils d'experts pour réduire vos factures." />
         <link rel="canonical" href="https://supremenergies.com/blog" />
-        <meta property="og:title" content="Blog Rénovation Énergétique 2026 — Aides, Prix & Conseils" />
-        <meta property="og:description" content="Guides et conseils 2026 pour réussir votre rénovation énergétique." />
+        <meta property="og:title" content="Blog Rénovation Énergétique 2027 — Aides, Prix & Conseils" />
+        <meta property="og:description" content="Guides et conseils 2027 pour réussir votre rénovation énergétique." />
         <meta property="og:url" content="https://supremenergies.com/blog" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(collectionSchema)}</script>
@@ -217,9 +217,9 @@ const Blog = () => {
         links={[
           { to: "/services/isolation-thermique", label: "Guide complet de l'isolation thermique", desc: "Combles, murs, planchers et menuiseries" },
           { to: "/services/pompe-a-chaleur", label: "Tout savoir sur la pompe à chaleur", desc: "PAC air/eau, air/air, géothermique" },
-          { to: "/services/panneaux-solaires", label: "Installation de panneaux solaires en 2026", desc: "Autoconsommation, revente, rentabilité" },
+          { to: "/services/panneaux-solaires", label: "Installation de panneaux solaires en 2027", desc: "Autoconsommation, revente, rentabilité" },
           { to: "/services/renovation-globale", label: "Rénovation énergétique globale & MaPrimeRénov'", desc: "Bouquet de travaux et Parcours Accompagné" },
-          { to: "/simulateur-aides", label: "Calculer mes aides à la rénovation 2026", desc: "MaPrimeRénov', CEE, Éco-PTZ" },
+          { to: "/simulateur-aides", label: "Calculer mes aides à la rénovation 2027", desc: "MaPrimeRénov', CEE, Éco-PTZ" },
           { to: "/devis-gratuit", label: "Demander un devis travaux gratuit", desc: "Devis personnalisé sous 48h" },
         ]}
       />

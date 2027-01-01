@@ -37,7 +37,7 @@ const NotFound = () => {
           <li><Link to="/services/isolation-thermique" className="text-supreme-primary hover:underline">→ Isolation thermique</Link></li>
           <li><Link to="/services/panneaux-solaires" className="text-supreme-primary hover:underline">→ Panneaux solaires</Link></li>
           <li><Link to="/services/renovation-globale" className="text-supreme-primary hover:underline">→ Rénovation globale</Link></li>
-          <li><Link to="/simulateur-aides" className="text-supreme-primary hover:underline">→ Simulateur d'aides 2026</Link></li>
+          <li><Link to="/simulateur-aides" className="text-supreme-primary hover:underline">→ Simulateur d'aides 2027</Link></li>
           <li><Link to="/contact" className="text-supreme-primary hover:underline">→ Demander un devis</Link></li>
         </ul>
 

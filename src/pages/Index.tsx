@@ -34,8 +34,8 @@ const faqItems = [
     answer: "Le choix dépend de l'isolation, de votre chauffage actuel et des besoins de votre maison. Une pompe à chaleur air/eau peut alimenter des radiateurs ou un plancher chauffant ; une PAC air/air chauffe et peut rafraîchir les pièces. Nos équipes étudient le logement pour proposer un équipement et une puissance adaptés."
   },
   {
-    question: "Quelles aides pour la rénovation énergétique en 2026 ?",
-    answer: "MaPrimeRénov', les primes CEE, l'éco-prêt à taux zéro et la TVA réduite peuvent contribuer au financement de travaux éligibles. Les aides à la rénovation énergétique en 2026 dépendent notamment de vos revenus, du logement, des travaux et des conditions en vigueur. Vérifiez votre éligibilité avant de vous engager : les aides ne sont ni automatiques ni garanties."
+    question: "Quelles aides pour la rénovation énergétique en 2027 ?",
+    answer: "MaPrimeRénov', les primes CEE, l'éco-prêt à taux zéro et la TVA réduite peuvent contribuer au financement de travaux éligibles. Les aides à la rénovation énergétique en 2027 dépendent notamment de vos revenus, du logement, des travaux et des conditions en vigueur. Vérifiez votre éligibilité avant de vous engager : les aides ne sont ni automatiques ni garanties."
   },
   {
     question: "Intervenez-vous en Île-de-France ?",
@@ -332,11 +332,11 @@ const Index = () => {
 
       <section className="section-padding bg-supreme-light" aria-labelledby="home-aides-title">
         <div className="container-custom max-w-4xl">
-          <h2 id="home-aides-title" className="mb-5 text-2xl font-bold md:text-3xl">Quelles aides pour votre rénovation énergétique en 2026 ?</h2>
+          <h2 id="home-aides-title" className="mb-5 text-2xl font-bold md:text-3xl">Quelles aides pour votre rénovation énergétique en 2027 ?</h2>
           <p className="mb-4 leading-relaxed text-muted-foreground">Vous préparez l’installation d’une pompe à chaleur ou une isolation ? MaPrimeRénov’, les primes CEE, l’éco-prêt à taux zéro et la TVA réduite peuvent être étudiés selon votre logement, vos revenus et les travaux envisagés.</p>
           <p className="mb-6 text-sm leading-relaxed text-muted-foreground">Le montant dépend des conditions en vigueur et de l’examen de votre dossier. Une estimation n’est pas une attribution d’aide : vérifiez les critères avant de signer ou de commencer les travaux.</p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild><Link to="/aides-renovation-2026">Comprendre les aides rénovation 2026</Link></Button>
+            <Button asChild><Link to="/aides-renovation-2026">Comprendre les aides rénovation 2027</Link></Button>
             <Button asChild variant="outline"><Link to="/simulateur-aides">Estimer mes aides</Link></Button>
           </div>
         </div>
@@ -515,7 +515,7 @@ const Index = () => {
         <div className="container-custom">
           <SectionHeader 
             title="Questions fréquentes" 
-            subtitle="Pompe à chaleur, aides 2026, zone d'intervention et isolation"
+            subtitle="Pompe à chaleur, aides 2027, zone d'intervention et isolation"
             highlightedWord="fréquentes"
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

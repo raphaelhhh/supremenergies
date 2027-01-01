@@ -13,28 +13,28 @@ export type Region = "idf" | "autres";
 export type HousingType = "maison" | "appartement";
 export type OwnerStatus = "occupant" | "bailleur" | "copro";
 
-// Plafonds de revenu fiscal de référence (RFR) en vigueur depuis le 1er janvier 2026
-// (barème France Rénov' ; ceux de 2027 n'étaient pas publiés au 27 décembre 2026)
+// Plafonds de revenu fiscal de référence (RFR) 2027
+// (service-public.gouv.fr, fiche F35083 « MaPrimeRénov' », vérifiée le 1er janvier 2027, lue le même jour)
 // Hors Île-de-France
 const RFR_AUTRES: Record<number, { bleu: number; jaune: number; violet: number }> = {
-  1: { bleu: 17363, jaune: 22259, violet: 31185 },
-  2: { bleu: 25393, jaune: 32553, violet: 45842 },
-  3: { bleu: 30540, jaune: 39148, violet: 55196 },
-  4: { bleu: 35676, jaune: 45735, violet: 64550 },
-  5: { bleu: 40835, jaune: 52348, violet: 73907 },
+  1: { bleu: 17898, jaune: 22945, violet: 32146 },
+  2: { bleu: 26175, jaune: 33556, violet: 47255 },
+  3: { bleu: 31481, jaune: 40354, violet: 56896 },
+  4: { bleu: 36775, jaune: 47144, violet: 66539 },
+  5: { bleu: 42093, jaune: 53961, violet: 76184 },
 };
 // Île-de-France (plafonds plus élevés)
 const RFR_IDF: Record<number, { bleu: number; jaune: number; violet: number }> = {
-  1: { bleu: 24031, jaune: 29253, violet: 40851 },
-  2: { bleu: 35270, jaune: 42933, violet: 60051 },
-  3: { bleu: 42357, jaune: 51564, violet: 71846 },
-  4: { bleu: 49455, jaune: 60208, violet: 84562 },
-  5: { bleu: 56580, jaune: 68877, violet: 96817 },
+  1: { bleu: 24771, jaune: 30154, violet: 42109 },
+  2: { bleu: 36367, jaune: 44256, violet: 61901 },
+  3: { bleu: 43662, jaune: 53153, violet: 74059 },
+  4: { bleu: 50979, jaune: 62063, violet: 87167 },
+  5: { bleu: 58323, jaune: 70999, violet: 99799 },
 };
 
 // Incrément par personne supplémentaire au-delà de 5
-const RFR_INCR_AUTRES = { bleu: 5151, jaune: 6598, violet: 9357 };
-const RFR_INCR_IDF = { bleu: 7116, jaune: 8663, violet: 12257 };
+const RFR_INCR_AUTRES = { bleu: 5310, jaune: 6802, violet: 9646 };
+const RFR_INCR_IDF = { bleu: 7335, jaune: 8930, violet: 12635 };
 
 export function detectProfile(rfr: number, householdSize: number, region: Region): IncomeProfile {
   const baseTable = region === "idf" ? RFR_IDF : RFR_AUTRES;

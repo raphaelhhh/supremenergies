@@ -496,7 +496,7 @@ const DevisGratuit = () => {
             <div className="hidden lg:block">
               <img
                 src={heroImage}
-                alt="Aides MaPrimeRénov' 2026 rénovation énergétique"
+                alt="Aides à la rénovation énergétique 2027"
                 className="rounded-2xl shadow-2xl w-full mb-6"
               />
               <ul className="space-y-3 mb-6">

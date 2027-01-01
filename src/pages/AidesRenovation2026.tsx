@@ -43,7 +43,7 @@ const AidesRenovation2026 = () => {
     },
     {
       q: "Quel est le barème de ressources par catégorie ?",
-      a: "Les ménages sont classés en 4 catégories : Bleu (très modestes), Jaune (modestes), Violet (intermédiaires), Rose (supérieurs). En Île-de-France, une personne seule est en catégorie Bleu jusqu'à 24 031 € de revenu fiscal de référence, Jaune jusqu'à 29 253 €, Violet jusqu'à 40 851 €. Les plafonds sont plus bas hors Île-de-France. Ce sont ceux en vigueur depuis le 1er janvier 2026 : ceux de 2027 n'étaient pas publiés au 27 décembre 2026.",
+      a: "Les ménages sont classés en 4 catégories : Bleu (très modestes), Jaune (modestes), Violet (intermédiaires), Rose (supérieurs). En Île-de-France, une personne seule est en catégorie Bleu jusqu'à 24 771 € de revenu fiscal de référence, Jaune jusqu'à 30 154 €, Violet jusqu'à 42 109 €. Les plafonds sont plus bas hors Île-de-France. Ce sont les plafonds 2027, publiés sur service-public.gouv.fr.",
     },
     {
       q: "L'éco-PTZ, c'est combien et pour qui ?",
@@ -213,8 +213,8 @@ const AidesRenovation2026 = () => {
           <p className="text-gray-700 mb-6">
             Votre catégorie dépend de votre <strong>revenu fiscal de référence</strong>{" "}
             et de la composition de votre foyer. Elle joue sur vos primes CEE et sur le taux de
-            MaPrimeRénov' rénovation d'ampleur. Voici les plafonds en vigueur depuis le 1er janvier 2026
-            pour l'Île-de-France ; ceux de 2027 n'étaient pas publiés au 27 décembre 2026 :
+            MaPrimeRénov' rénovation d'ampleur. Voici les plafonds 2027
+            pour l'Île-de-France :
           </p>
           <div className="overflow-x-auto bg-white rounded-xl border border-gray-200">
             <table className="w-full text-sm">
@@ -229,11 +229,11 @@ const AidesRenovation2026 = () => {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {[
-                  ["1", "24 031 €", "29 253 €", "40 851 €", "> 40 851 €"],
-                  ["2", "35 270 €", "42 933 €", "60 051 €", "> 60 051 €"],
-                  ["3", "42 357 €", "51 564 €", "71 846 €", "> 71 846 €"],
-                  ["4", "49 455 €", "60 208 €", "84 562 €", "> 84 562 €"],
-                  ["5", "56 580 €", "68 877 €", "96 817 €", "> 96 817 €"],
+                  ["1", "24 771 €", "30 154 €", "42 109 €", "> 42 109 €"],
+                  ["2", "36 367 €", "44 256 €", "61 901 €", "> 61 901 €"],
+                  ["3", "43 662 €", "53 153 €", "74 059 €", "> 74 059 €"],
+                  ["4", "50 979 €", "62 063 €", "87 167 €", "> 87 167 €"],
+                  ["5", "58 323 €", "70 999 €", "99 799 €", "> 99 799 €"],
                 ].map(([n, b, j, v, r]) => (
                   <tr key={n}>
                     <td className="px-4 py-3 font-semibold">{n}</td>
@@ -247,7 +247,7 @@ const AidesRenovation2026 = () => {
             </table>
           </div>
           <p className="text-xs text-gray-500 mt-3">
-            Source : barème France Rénov', consulté le 27 décembre 2026. Plafonds différents hors
+            Source : service-public.gouv.fr (fiche MaPrimeRénov', vérifiée le 1er janvier 2027). Plafonds différents hors
             Île-de-France.
           </p>
         </div>

@@ -222,7 +222,7 @@ const About = () => {
           { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur par nos experts", desc: "Étude thermique gratuite et pose certifiée" },
           { to: "/services/isolation-thermique", label: "Travaux d'isolation thermique des combles", desc: "Reste à charge réduit selon vos revenus" },
           { to: "/temoignages", label: "Avis clients vérifiés sur nos chantiers", desc: "Plus de 500 projets accompagnés" },
-          { to: "/simulateur-aides", label: "Simuler mes aides MaPrimeRénov' 2026", desc: "Estimation personnalisée en 2 minutes" },
+          { to: "/simulateur-aides", label: "Simuler mes aides 2027", desc: "Estimation personnalisée en 2 minutes" },
           { to: "/contact", label: "Contacter un conseiller en rénovation", desc: "Devis gratuit sous 48h" },
         ]}
       />

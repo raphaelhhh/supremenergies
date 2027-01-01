@@ -19,8 +19,8 @@ const ZONE_SLUGS = [
 
 // IMPORTANT : lastmod doit refléter la VRAIE date de dernière modification.
 // Garder synchronisé avec scripts/generate-sitemap.mjs.
-const STATIC_PAGES_LAST_REVIEW = "2026-05-03";
-const ZONES_LAST_REVIEW = "2026-04-15";
+const STATIC_PAGES_LAST_REVIEW = "2027-01-01";
+const ZONES_LAST_REVIEW = "2027-01-01";
 const LEGAL_LAST_REVIEW = "2026-01-10";
 
 const STATIC_URLS: Array<{

@@ -16,7 +16,7 @@ const CLUSTERS: Cluster[] = [
     id: "pac",
     label: "Pompe à chaleur",
     keywords: ["pompe à chaleur", "pac ", "cop", "air/eau", "air/air"],
-    pillar: { to: "/pompe-a-chaleur-2026", label: "Guide complet PAC 2026" },
+    pillar: { to: "/pompe-a-chaleur-2026", label: "Guide complet PAC 2027" },
   },
   {
     id: "isolation",

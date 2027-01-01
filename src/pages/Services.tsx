@@ -53,10 +53,10 @@ const Services = () => {
     <div>
       <Helmet>
         <title>Services Rénovation Énergétique ★ SupremEnergies</title>
-        <meta name="description" content="Pompe à chaleur, isolation, solaire, rénovation globale. Devis gratuit 48h en Île-de-France. Aides MaPrimeRénov' 2026 incluses." />
+        <meta name="description" content="Pompe à chaleur, isolation, solaire, rénovation globale. Devis gratuit 48h en Île-de-France. Étude des aides 2027 sous conditions." />
         <link rel="canonical" href="https://supremenergies.com/services" />
         <meta property="og:title" content="Services Rénovation Énergétique ★ SupremEnergies" />
-        <meta property="og:description" content="Pompe à chaleur, isolation, solaire. Devis gratuit 48h en Île-de-France. Aides MaPrimeRénov' 2026." />
+        <meta property="og:description" content="Pompe à chaleur, isolation, solaire. Devis gratuit 48h en Île-de-France. Étude des aides 2027." />
         <meta property="og:url" content="https://supremenergies.com/services" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify({
@@ -670,7 +670,7 @@ const Services = () => {
           { to: "/services/pompe-a-chaleur", label: "Installation de pompe à chaleur air/eau", desc: "Remplacement chaudière fioul ou gaz" },
           { to: "/services/panneaux-solaires", label: "Panneaux solaires en autoconsommation", desc: "Photovoltaïque 3 à 9 kWc" },
           { to: "/services/renovation-globale", label: "Rénovation énergétique globale", desc: "Parcours Accompagné MaPrimeRénov'" },
-          { to: "/simulateur-aides", label: "Simulateur d'aides à la rénovation 2026", desc: "MaPrimeRénov', CEE, Éco-PTZ" },
+          { to: "/simulateur-aides", label: "Simulateur d'aides à la rénovation 2027", desc: "MaPrimeRénov', CEE, Éco-PTZ" },
           { to: "/temoignages", label: "Avis clients sur nos chantiers", desc: "Témoignages vérifiés de particuliers" },
           { to: "/blog", label: "Guides experts en économies d'énergie", desc: "Articles & études de cas" },
           { to: "/about", label: "Notre équipe et nos qualifications", desc: "Garanties et savoir-faire" },

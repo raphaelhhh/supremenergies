@@ -17,7 +17,7 @@ const RegionHautsDeFrance = () => {
   const services = Object.values(serviceCatalog);
   const canonical = `${SITE}/region/hauts-de-france`;
 
-  const title = "Rénovation énergétique Hauts-de-France | Aides 2026";
+  const title = "Rénovation énergétique Hauts-de-France | Aides 2027";
   const description =
     "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis gratuit sous 48h, étude de vos aides MaPrimeRénov', CEE et régionales.";
 
@@ -94,7 +94,7 @@ const RegionHautsDeFrance = () => {
       <section className="py-14 bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-6">
-            Pourquoi rénover en Hauts-de-France en 2026 ?
+            Pourquoi rénover en Hauts-de-France en 2027 ?
           </h2>
           <div className="grid md:grid-cols-2 gap-6 text-gray-700">
             <div>
@@ -191,7 +191,7 @@ const RegionHautsDeFrance = () => {
           <div className="bg-white rounded-xl p-8 md:p-10 border border-gray-100">
             <div className="flex items-center gap-3 mb-4">
               <Sparkles className="text-supreme-accent" size={28} />
-              <h2 className="text-2xl md:text-3xl font-bold">Aides spécifiques Hauts-de-France 2026</h2>
+              <h2 className="text-2xl md:text-3xl font-bold">Aides à étudier en Hauts-de-France</h2>
             </div>
             <ul className="space-y-3 text-gray-700">
               {[
@@ -219,7 +219,7 @@ const RegionHautsDeFrance = () => {
 
       <CTA
         title="Démarrez votre rénovation en Hauts-de-France"
-        subtitle="Devis gratuit sous 48h, accompagnement aides 2026, chantier clé en main."
+        subtitle="Devis gratuit sous 48h, accompagnement aides 2027, chantier clé en main."
       />
     </div>
   );

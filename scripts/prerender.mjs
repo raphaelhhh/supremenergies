@@ -112,19 +112,19 @@ const routes = [
     path: "/services/isolation-thermique",
     title: "Isolation Thermique en Île-de-France | SupremEnergies",
     description:
-      "Expert en isolation thermique : combles, murs (ITE/ITI), fenêtres, planchers. Réduisez vos factures de 25 à 50%. Devis gratuit, aides MaPrimeRénov' 2026.",
+      "Expert en isolation thermique : combles, murs (ITE/ITI), fenêtres, planchers. Réduisez vos factures de 25 à 50%. Devis gratuit, étude des aides 2027.",
     h1: "Isolation thermique en Île-de-France",
     intro:
       "L'isolation thermique est le premier levier d'économie d'énergie. SupremEnergies réalise l'isolation des combles perdus et aménagés, l'isolation des murs par l'extérieur (ITE) ou par l'intérieur (ITI), le remplacement de fenêtres et l'isolation des planchers bas.",
   },
   {
     path: "/services/pompe-a-chaleur",
-    title: "Pompe à chaleur : installation & aides 2026 | SupremEnergies",
+    title: "Pompe à chaleur : installation & aides 2027 | SupremEnergies",
     description:
-      "Installation de pompe à chaleur partout en France par nos équipes. PAC air/eau ou air/air, devis gratuit et étude des aides 2026 selon votre éligibilité.",
+      "Installation de pompe à chaleur partout en France par nos équipes. PAC air/eau ou air/air, devis gratuit et étude des aides 2027 selon votre éligibilité.",
     h1: "Installation de pompe à chaleur par nos équipes",
     intro:
-      "Une pompe à chaleur air/eau ou air/air adaptée à votre maison, partout en France. SupremEnergies vous accompagne de l'étude du logement à la mise en service et fait le point sur les aides 2026 sous conditions. Le prix dépend du logement, du type de PAC et des travaux nécessaires. Les aides et économies ne sont pas garanties.",
+      "Une pompe à chaleur air/eau ou air/air adaptée à votre maison, partout en France. SupremEnergies vous accompagne de l'étude du logement à la mise en service et fait le point sur les aides 2027 sous conditions. Le prix dépend du logement, du type de PAC et des travaux nécessaires. Les aides et économies ne sont pas garanties.",
   },
   {
     path: "/services/panneaux-solaires",
@@ -164,12 +164,12 @@ const routes = [
   },
   {
     path: "/blog",
-    title: "Blog Rénovation Énergétique 2026 | Conseils & Aides | SupremEnergies",
+    title: "Blog Rénovation Énergétique 2027 | Conseils & Aides | SupremEnergies",
     description:
-      "Articles d'experts sur la rénovation énergétique : pompes à chaleur, isolation, MaPrimeRénov' 2026, panneaux solaires. Conseils pratiques et actualités.",
+      "Articles d'experts sur la rénovation énergétique : pompes à chaleur, isolation, aides 2027, panneaux solaires. Conseils pratiques et actualités.",
     h1: "Le blog SupremEnergies",
     intro:
-      "Retrouvez nos guides, conseils et actualités sur la rénovation énergétique : pompes à chaleur, isolation, aides 2026, économies d'énergie.",
+      "Retrouvez nos guides, conseils et actualités sur la rénovation énergétique : pompes à chaleur, isolation, aides 2027, économies d'énergie.",
   },
   {
     path: "/contact",
@@ -212,7 +212,7 @@ const routes = [
   },
   {
     path: "/region/hauts-de-france",
-    title: "Rénovation énergétique Hauts-de-France | Aides 2026",
+    title: "Rénovation énergétique Hauts-de-France | Aides 2027",
     description:
       "Pompe à chaleur, isolation, solaire dans le Nord, Pas-de-Calais et Somme. Devis gratuit sous 48h, étude de vos aides MaPrimeRénov', CEE et régionales.",
     h1: "Rénovation énergétique en Hauts-de-France",

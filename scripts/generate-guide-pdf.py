@@ -162,25 +162,25 @@ st += bullets([
     "les modèles les plus performants, à la TVA à 5,5 %.",
     "<b>Isolation, fenêtres, ventilation, chauffe-eau</b> : aidés par les primes CEE ou dans une rénovation d'ampleur.",
 ])
-st += [Spacer(1, 8), callout("<b>À surveiller :</b> au 27 décembre 2026, les plafonds de ressources pour 2027 n'étaient pas "
-                             "encore publiés. Le tableau ci-dessous reprend ceux en vigueur depuis le 1er janvier 2026. "
+st += [Spacer(1, 8), callout("<b>À savoir :</b> le tableau ci-dessous reprend les plafonds de ressources 2027, lus sur "
+                             "service-public.gouv.fr le 1er janvier 2027. "
                              "Vérifiez votre situation sur france-renov.gouv.fr avant de vous engager.")]
 
 # Profils
 st += [P("1. Quel est votre profil ?", h2),
        P("Votre couleur dépend du revenu fiscal de référence (RFR) de votre foyer, indiqué sur votre avis d'imposition, "
          "et du nombre de personnes qui y vivent. Elle joue sur le montant de vos primes CEE et sur le taux de "
-         "MaPrimeRénov' rénovation d'ampleur. Plafonds en vigueur depuis le 1er janvier 2026 :", body), Spacer(1, 4)]
+         "MaPrimeRénov' rénovation d'ampleur. Plafonds 2027 :", body), Spacer(1, 4)]
 rfr = [["Foyer", "Bleu<br/>(très modestes)", "Jaune<br/>(modestes)", "Violet<br/>(intermédiaires)", "Rose"],
-       ["1", "≤ 17 363 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 24 031 €</font>", "≤ 22 259 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 29 253 €</font>", "≤ 31 185 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 40 851 €</font>", "au-delà"],
-       ["2", "≤ 25 393 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 35 270 €</font>", "≤ 32 553 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 933 €</font>", "≤ 45 842 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 60 051 €</font>", "au-delà"],
-       ["3", "≤ 30 540 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 357 €</font>", "≤ 39 148 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 51 564 €</font>", "≤ 55 196 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 71 846 €</font>", "au-delà"],
-       ["4", "≤ 35 676 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 49 455 €</font>", "≤ 45 735 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 60 208 €</font>", "≤ 64 550 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 84 562 €</font>", "au-delà"],
-       ["5", "≤ 40 835 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 56 580 €</font>", "≤ 52 348 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 68 877 €</font>", "≤ 73 907 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 96 817 €</font>", "au-delà"]]
+       ["1", "≤ 17 898 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 24 771 €</font>", "≤ 22 945 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 30 154 €</font>", "≤ 32 146 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 42 109 €</font>", "au-delà"],
+       ["2", "≤ 26 175 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 36 367 €</font>", "≤ 33 556 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 44 256 €</font>", "≤ 47 255 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 61 901 €</font>", "au-delà"],
+       ["3", "≤ 31 481 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 43 662 €</font>", "≤ 40 354 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 53 153 €</font>", "≤ 56 896 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 74 059 €</font>", "au-delà"],
+       ["4", "≤ 36 775 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 50 979 €</font>", "≤ 47 144 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 62 063 €</font>", "≤ 66 539 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 87 167 €</font>", "au-delà"],
+       ["5", "≤ 42 093 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 58 323 €</font>", "≤ 53 961 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 70 999 €</font>", "≤ 76 184 €<br/><font size=7.5 color='#5B6573'>IDF ≤ 99 799 €</font>", "au-delà"]]
 t = table(rfr, [22 * mm, 38 * mm, 38 * mm, 40 * mm, W - 2 * M - 138 * mm])
 t.setStyle(TableStyle([("BACKGROUND", (i + 1, 0), (i + 1, 0), colors.HexColor(v)) for i, v in enumerate(PROFILE.values())]))
-st += [t, P("Par personne en plus : Bleu +5 151 € (IDF +7 116 €), Jaune +6 598 € (IDF +8 663 €), Violet +9 357 € (IDF +12 257 €). "
-            "Source : barème France Rénov', consulté le 27 décembre 2026.", small)]
+st += [t, P("Par personne en plus : Bleu +5 151 € (IDF +7 116 €), Jaune +6 598 € (IDF +8 663 €), Violet +9 357 € (IDF +12 635 €). "
+            "Source : service-public.gouv.fr (fiche MaPrimeRénov'), consulté le 1er janvier 2027.", small)]
 
 # PAC
 st += [PageBreak(), P("LE PROJET LE PLUS DEMANDÉ", kicker), P("2. Pompe à chaleur : quelles aides ?", h1),

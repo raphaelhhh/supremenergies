@@ -77,10 +77,10 @@ const BLOG_CATEGORY_SLUGS = [
 // IMPORTANT : lastmod doit refléter la VRAIE date de dernière modification
 // éditoriale de la page. Mettre `today` partout dégrade la confiance de Google.
 // Quand tu modifies réellement le contenu d'une page, mets sa date à jour ici.
-const STATIC_PAGES_LAST_REVIEW = "2026-06-08"; // dernière revue SEO globale
-const HOME_LAST_REVIEW = "2026-12-25"; // accueil : textes, marques et mise en page revus
-const ZONES_LAST_REVIEW = "2026-06-08";
-const SERVICE_CITY_LAST_REVIEW = "2026-06-08";
+const STATIC_PAGES_LAST_REVIEW = "2027-01-01"; // passage à l'année 2027
+const HOME_LAST_REVIEW = "2027-01-01"; // accueil : passage à l'année 2027
+const ZONES_LAST_REVIEW = "2027-01-01";
+const SERVICE_CITY_LAST_REVIEW = "2027-01-01";
 const LEGAL_LAST_REVIEW = "2026-01-10";
 
 const STATIC_URLS = [

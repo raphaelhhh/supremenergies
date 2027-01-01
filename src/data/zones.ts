@@ -241,7 +241,7 @@ for (const z of liteZones) {
     department: z.department,
     population: z.population,
     region: z.region ?? "idf",
-    intro: `SupremEnergies intervient à ${z.name} (${z.department}) pour vos projets de rénovation énergétique : installation de pompe à chaleur, isolation thermique (combles, murs, ITE/ITI), panneaux solaires photovoltaïques et rénovation globale. Nous mobilisons toutes les aides 2026 (MaPrimeRénov', CEE, éco-PTZ) pour réduire votre reste à charge${isHdF ? ", avec une bonne connaissance du parc bâti des Hauts-de-France et de son climat" : ""}.`,
+    intro: `SupremEnergies intervient à ${z.name} (${z.department}) pour vos projets de rénovation énergétique : installation de pompe à chaleur, isolation thermique (combles, murs, ITE/ITI), panneaux solaires photovoltaïques et rénovation globale. Nous étudions avec vous les aides 2027 (primes CEE, MaPrimeRénov' rénovation d'ampleur, éco-PTZ), sous conditions${isHdF ? ", avec une bonne connaissance du parc bâti des Hauts-de-France et de son climat" : ""}.`,
     housingContext: `Le parc immobilier à ${z.name} se compose principalement de ${z.context}. Nos solutions sont adaptées à chaque typologie : remplacement des chaudières fioul/gaz par pompes à chaleur, isolation des combles perdus, ITE des pavillons et installation de panneaux solaires en autoconsommation${isHdF ? ". Dans les Hauts-de-France, l'isolation des murs et combles est particulièrement rentable compte tenu du climat océanique froid et humide" : ""}.`,
     localAids: isHdF
       ? [

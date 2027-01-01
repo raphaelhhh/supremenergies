@@ -505,7 +505,7 @@ const SimulateurAides = () => {
           </div>
 
           <p className="text-xs text-gray-600 text-center mt-4">
-            Sources consultées le 27 décembre 2026 : ministère de la Transition écologique (Coup de pouce chauffage, flash info CEE du 10 décembre 2026), France Rénov' (barème de ressources, rénovation d'ampleur), service-public.gouv.fr.
+            Sources consultées le 27 décembre 2026 : ministère de la Transition écologique (Coup de pouce chauffage, flash info CEE du 10 décembre 2026), France Rénov' (rénovation d'ampleur). Barème de ressources 2027 : service-public.gouv.fr, consulté le 1er janvier 2027.
           </p>
         </div>
       </section>

@@ -50,8 +50,8 @@ const PlanDuSite = () => {
               <li><Link to="/about" className="hover:underline">À propos</Link></li>
               <li><Link to="/services" className="hover:underline">Nos services</Link></li>
               <li><Link to="/simulateur-aides" className="hover:underline">Simulateur d'aides MaPrimeRénov'</Link></li>
-              <li><Link to="/aides-renovation-2026" className="hover:underline">Aides à la rénovation 2026</Link></li>
-              <li><Link to="/pompe-a-chaleur-2026" className="hover:underline">Pompe à chaleur 2026</Link></li>
+              <li><Link to="/aides-renovation-2026" className="hover:underline">Aides à la rénovation 2027</Link></li>
+              <li><Link to="/pompe-a-chaleur-2026" className="hover:underline">Pompe à chaleur 2027</Link></li>
               <li><Link to="/temoignages" className="hover:underline">Témoignages</Link></li>
               <li><Link to="/blog" className="hover:underline">Blog</Link></li>
               <li><Link to="/contact" className="hover:underline">Contact</Link></li>

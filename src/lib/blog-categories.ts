@@ -23,18 +23,18 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     slug: "pompe-a-chaleur",
     name: "Pompe à chaleur",
     shortName: "PAC",
-    metaTitle: "Pompe à chaleur — Guides, prix & aides 2026",
+    metaTitle: "Pompe à chaleur — Guides, prix & aides 2027",
     description:
-      "Tout sur la pompe à chaleur en 2026 : PAC air/eau, air/air, géothermique, prix d'installation, COP, aides MaPrimeRénov' et CEE, entretien et performance énergétique réelle.",
+      "Tout sur la pompe à chaleur en 2027 : PAC air/eau, air/air, géothermique, prix d'installation, COP, primes CEE, entretien et performance énergétique réelle.",
     image: "/images/blog/pompe-a-chaleur.jpg",
   },
   {
     slug: "isolation",
     name: "Isolation thermique",
     shortName: "Isolation",
-    metaTitle: "Isolation thermique — Combles, murs, fenêtres 2026",
+    metaTitle: "Isolation thermique — Combles, murs, fenêtres 2027",
     description:
-      "Guides complets sur l'isolation thermique 2026 : isolation des combles, ITE et ITI, fenêtres double/triple vitrage, VMC double flux, matériaux et aides disponibles.",
+      "Guides complets sur l'isolation thermique 2027 : isolation des combles, ITE et ITI, fenêtres double/triple vitrage, VMC double flux, matériaux et aides disponibles.",
     image: "/images/blog/isolation-thermique.jpg",
   },
   {
@@ -43,16 +43,16 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     shortName: "Solaire",
     metaTitle: "Panneaux solaires — Autoconsommation & rentabilité",
     description:
-      "Installation de panneaux solaires photovoltaïques en 2026 : autoconsommation, revente du surplus, rendement, prix et rentabilité, démarches Consuel et obligations légales.",
+      "Installation de panneaux solaires photovoltaïques en 2027 : autoconsommation, revente du surplus, rendement, prix et rentabilité, démarches Consuel et obligations légales.",
     image: "/images/blog/panneaux-solaires.jpg",
   },
   {
     slug: "aides-financieres",
     name: "Aides financières",
     shortName: "Aides",
-    metaTitle: "Aides rénovation 2026 — MaPrimeRénov', CEE, éco-PTZ",
+    metaTitle: "Aides rénovation 2027 — CEE, MaPrimeRénov', éco-PTZ",
     description:
-      "Toutes les aides à la rénovation énergétique en 2026 : MaPrimeRénov', certificats d'économies d'énergie (CEE), éco-PTZ, TVA 5,5%, plafonds, conditions et démarches.",
+      "Toutes les aides à la rénovation énergétique en 2027 : certificats d'économies d'énergie (CEE), MaPrimeRénov' rénovation d'ampleur, éco-PTZ, TVA 5,5%, plafonds, conditions et démarches.",
     image: "/images/blog/maprimenov-aides.jpg",
   },
   {
@@ -61,7 +61,7 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
     shortName: "Rénovation",
     metaTitle: "Rénovation globale — MaPrimeRénov' Parcours Accompagné",
     description:
-      "Rénovation énergétique globale en 2026 : Parcours Accompagné MaPrimeRénov', audit énergétique, bouquet de travaux, gain de classe DPE et sortie de passoire thermique.",
+      "Rénovation énergétique globale en 2027 : MaPrimeRénov' rénovation d'ampleur, audit énergétique, bouquet de travaux, gain de classe DPE et sortie de passoire thermique.",
     image: "/images/blog/renovation-globale.jpg",
   },
   {

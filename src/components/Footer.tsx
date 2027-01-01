@@ -86,7 +86,7 @@ const Footer = () => {
               {[
                 { to: "/", label: "Accueil" },
                 { to: "/services", label: "Tous nos services" },
-                { to: "/simulateur-aides", label: "Simulateur d'aides 2026" },
+                { to: "/simulateur-aides", label: "Simulateur d'aides 2027" },
                 { to: "/aides-renovation-2026", label: "Guide aides 2027" },
                 { to: "/devis-gratuit", label: "Devis gratuit" },
                 { to: "/temoignages", label: "Témoignages clients" },
@@ -129,11 +129,11 @@ const Footer = () => {
 
           {/* Guides piliers SEO */}
           <div>
-            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Guides 2026</h3>
+            <h3 className="text-xl font-bold mb-3 md:mb-6 text-white">Guides 2027</h3>
             <ul className="space-y-1 md:space-y-3">
               {[
-                { to: "/aides-renovation-2026", label: "Toutes les aides 2026" },
-                { to: "/pompe-a-chaleur-2026", label: "Pompe à chaleur 2026" },
+                { to: "/aides-renovation-2026", label: "Toutes les aides 2027" },
+                { to: "/pompe-a-chaleur-2026", label: "Pompe à chaleur 2027" },
                 { to: "/simulateur-aides", label: "Simulateur d'aides" },
                 { to: "/region/hauts-de-france", label: "Hauts-de-France" },
                 { to: "/blog", label: "Blog rénovation" },
